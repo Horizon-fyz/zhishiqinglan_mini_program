@@ -224,16 +224,28 @@
   margin: 40rpx 0;
 }
 
-.privacy-label {
+.privacy-row {
   display: flex;
-  align-items: flex-start;
-  gap: 16rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.privacy-checkbox-group {
+  display: inline-flex;
+}
+
+.privacy-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.privacy-label checkbox {
+  margin-right: 8rpx;
 }
 
 .privacy-text {
   font-size: 26rpx;
   color: #5c7486;
-  flex: 1;
 }
 
 .privacy-link {

@@ -3,8 +3,10 @@ Page({
     type: 'privacy'
   },
   onLoad(options) {
-    if (options?.type) {
-      this.setData({ type: options.type });
-    }
+    const type = options && options.type === 'agreement' ? 'agreement' : 'privacy';
+    this.setData({ type });
+    wx.setNavigationBarTitle({
+      title: type === 'agreement' ? '用户服务协议' : '隐私政策'
+    });
   }
 });

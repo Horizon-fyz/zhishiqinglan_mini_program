@@ -163,6 +163,13 @@ Page({
   showOpenid() {
     const app = getApp();
     app.waitForOpenid().then(openid => {
+      if (!openid) {
+        wx.showToast({
+          title: '获取失败，请稍后重试',
+          icon: 'none'
+        });
+        return;
+      }
       wx.showModal({
         title: '您的OpenID',
         content: openid,

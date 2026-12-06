@@ -77,22 +77,22 @@ page {
 .stat-item.pending .stat-num {
   background: none;
   -webkit-background-clip: initial;
-  -webkit-text-fill-color: #0E6E9E;
-  color: #0E6E9E;
+  -webkit-text-fill-color: #d97706;
+  color: #d97706;
 }
 
 .stat-item.processed .stat-num {
   background: none;
   -webkit-background-clip: initial;
-  -webkit-text-fill-color: #12A5C8;
-  color: #12A5C8;
+  -webkit-text-fill-color: #0E6E9E;
+  color: #0E6E9E;
 }
 
 .stat-item.done .stat-num {
   background: none;
   -webkit-background-clip: initial;
-  -webkit-text-fill-color: #00C2B2;
-  color: #00C2B2;
+  -webkit-text-fill-color: #00A88A;
+  color: #00A88A;
 }
 
 .stat-label {
@@ -217,13 +217,13 @@ page {
 }
 
 .status-pending {
-  background: rgba(0, 224, 198, 0.14);
-  color: #0E6E9E;
+  background: rgba(250, 140, 22, 0.12);
+  color: #d97706;
 }
 
 .status-processed {
-  background: rgba(10, 61, 122, 0.08);
-  color: #0A3D7A;
+  background: rgba(0, 194, 178, 0.12);
+  color: #0E6E9E;
 }
 
 .status-done {

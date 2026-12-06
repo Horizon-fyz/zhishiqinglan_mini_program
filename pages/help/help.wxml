@@ -5,13 +5,13 @@
       <text>常见问题</text>
     </view>
     <view class="faq-list">
-      <view class="faq-item" wx:for="{{faqs}}" wx:key="question" bindtap="toggleFaq" data-index="{{index}}">
+      <view class="faq-item {{openFaq === index ? 'faq-open' : ''}}" wx:for="{{faqs}}" wx:key="question" bindtap="toggleFaq" data-index="{{index}}">
         <view class="faq-question">
           <text class="question-icon">Q</text>
           <text class="question-text">{{item.question}}</text>
-          <text class="toggle-icon">▼</text>
+          <text class="toggle-icon {{openFaq === index ? 'toggle-open' : ''}}">▼</text>
         </view>
-        <view class="faq-answer">
+        <view class="faq-answer" wx:if="{{openFaq === index}}">
           <text class="answer-icon">A</text>
           <text class="answer-text">{{item.answer}}</text>
         </view>

@@ -28,7 +28,7 @@
   width: 88rpx;
   height: 88rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0A3D7A, #0E5AA8);
+  background: linear-gradient(135deg, #0A3D7A, #0E6E9E);
   display: flex;
   align-items: center;
   justify-content: center;

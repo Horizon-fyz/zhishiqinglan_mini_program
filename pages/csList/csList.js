@@ -11,7 +11,7 @@ function withTimeout(promise) {
 Page({
   data: {
     conversations: [],
-    loading: false
+    loading: true
   },
   onShow() {
     this.load();
@@ -38,6 +38,10 @@ Page({
     }
   },
   async load() {
+    // 列表为空时展示加载态，避免首屏先闪出“暂无用户咨询”
+    if (this.data.conversations.length === 0) {
+      this.setData({ loading: true });
+    }
     try {
       const result = await withTimeout(wx.cloud.callFunction({
         name: 'csGetConversations',

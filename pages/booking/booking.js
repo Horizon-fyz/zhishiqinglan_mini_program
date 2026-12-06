@@ -274,7 +274,7 @@ Page({
     });
   },
   removeImage(e) {
-    const index = e.currentTarget.dataset.index;
+    const index = Number(e.currentTarget.dataset.index);
     const images = this.data.images.filter((_, i) => i !== index);
     this.setData({ images });
   },
@@ -303,7 +303,7 @@ Page({
   },
   checkCanSubmit() {
     const { name, phone, location, itemType, itemTime, agreedPrivacy, submitting, weatherBlocked, weatherChecked } = this.data;
-    const canSubmit = name && phone && location && itemType && itemTime && agreedPrivacy && !submitting && !weatherBlocked && weatherChecked;
+    const canSubmit = !!(name && phone && location && itemType && itemTime && agreedPrivacy && !submitting && !weatherBlocked && weatherChecked);
     this.setData({ canSubmit });
   },
   async uploadImages() {
@@ -389,50 +389,35 @@ Page({
     wx.showLoading({ title: '提交中...', mask: true });
 
     try {
-      let cloudImages = [];
-      let cloudVideo = '';
-      
-      if (this.data.images.length > 0) {
-        const uploadResult = await this.uploadImages();
-        cloudImages = uploadResult.fileIDs;
-        
-        if (!uploadResult.success) {
-          wx.hideLoading();
-          wx.showModal({
-            title: '提示',
-            content: uploadResult.message + '，是否继续提交？',
-            success: (res) => {
-              if (res.confirm) {
-                this.doSubmit(cloudImages, cloudVideo);
-              } else {
-                this.setData({ submitting: false });
-              }
-            }
-          });
-          return;
-        }
+      // 图片和视频都尝试上传，避免其中一项失败时另一项被静默丢弃
+      const uploadResult = await this.uploadImages();
+      const videoUploadResult = await this.uploadVideo();
+      const cloudImages = uploadResult.fileIDs || [];
+      const cloudVideo = videoUploadResult.fileID || '';
+      const failedMessages = [];
+
+      if (this.data.images.length > 0 && !uploadResult.success) {
+        failedMessages.push(uploadResult.message);
+      }
+      if (this.data.video && !videoUploadResult.success) {
+        failedMessages.push(videoUploadResult.message);
       }
 
-      if (this.data.video) {
-        const videoUploadResult = await this.uploadVideo();
-        
-        if (!videoUploadResult.success) {
-          wx.hideLoading();
-          wx.showModal({
-            title: '提示',
-            content: videoUploadResult.message + '，是否继续提交？',
-            success: (res) => {
-              if (res.confirm) {
-                this.doSubmit(cloudImages, cloudVideo);
-              } else {
-                this.setData({ submitting: false });
-              }
+      if (failedMessages.length > 0) {
+        wx.hideLoading();
+        wx.showModal({
+          title: '提示',
+          content: failedMessages.join('；') + '，是否继续提交？',
+          success: (res) => {
+            if (res.confirm) {
+              wx.showLoading({ title: '提交中...', mask: true });
+              this.doSubmit(cloudImages, cloudVideo);
+            } else {
+              this.setData({ submitting: false });
             }
-          });
-          return;
-        }
-        
-        cloudVideo = videoUploadResult.fileID;
+          }
+        });
+        return;
       }
 
       await this.doSubmit(cloudImages, cloudVideo);
@@ -505,6 +490,8 @@ function getDefaultWeather() {
     windLevel: 3,
     windDirection: '东北风',
     humidity: '65%',
-    description: '晴朗'
+    description: '晴朗',
+    // 标记为兜底数据，避免把虚构天气当作实时天气展示
+    fallback: true
   };
 }

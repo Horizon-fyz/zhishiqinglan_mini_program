@@ -24,7 +24,7 @@
       </view>
       <view class="info-row">
         <text class="info-label">电话</text>
-        <text class="info-value {{mode === 'admin' ? 'clickable' : ''}}" bindtap="{{mode === 'admin' ? 'callCustomer' : ''}}">{{booking.phone}}</text>
+        <text class="info-value {{mode === 'admin' ? 'clickable' : ''}}" bindtap="callCustomer">{{booking.phone}}</text>
       </view>
       <view class="info-row">
         <text class="info-label">落水地点</text>

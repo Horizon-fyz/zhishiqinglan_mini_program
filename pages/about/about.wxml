@@ -11,7 +11,7 @@
     <view class="member-card">
       <view class="member-type">指导老师</view>
       <view class="member-names">
-        <text wx:for="{{teachers}}" wx:key="item">{{item}}</text>
+        <text wx:for="{{teachers}}" wx:key="*this">{{item}}</text>
       </view>
     </view>
     <view class="member-card">

@@ -1,3 +1,5 @@
+const { getTempUrl } = require('../../utils/cloudFile.js');
+
 Page({
   data: {
     booking: null,
@@ -9,25 +11,30 @@ Page({
   },
   onLoad(options) {
     const mode = options.mode || 'user';
-    const booking = wx.getStorageSync('currentBooking') || null;
+    const rawBooking = wx.getStorageSync('currentBooking') || null;
+    // 兼容历史数据：images 缺失时补空数组，避免模板访问 length 报错
+    const booking = rawBooking
+      ? Object.assign({}, rawBooking, {
+          images: Array.isArray(rawBooking.images) ? rawBooking.images : []
+        })
+      : null;
     this.setData({
       mode,
       booking,
       currentStatus: booking ? booking.status : ''
     });
-    if (booking && booking.video) {
-      wx.cloud.getTempFileURL({
-        fileList: [booking.video],
-        success: (res) => {
-          const fileList = res.fileList || [];
-          if (fileList[0] && fileList[0].status === 0) {
-            this.setData({ tempVideoUrl: fileList[0].tempFileURL });
-          }
-        },
-        fail: () => {
-          console.error('视频地址解析失败');
-        }
-      });
+    if (booking) {
+      // 管理端查看的是用户上传的文件，客户端直连可能因存储权限失败，统一走带兜底的临时链接
+      if (booking.video) {
+        getTempUrl(booking.video)
+          .then((url) => this.setData({ tempVideoUrl: url }))
+          .catch((err) => console.error('视频地址解析失败', err));
+      }
+      if (booking.images.length > 0) {
+        Promise.all(booking.images.map((src) => getTempUrl(src).catch(() => src)))
+          .then((urls) => this.setData({ 'booking.images': urls }))
+          .catch(() => {});
+      }
     }
     if (!booking) {
       wx.showToast({
@@ -61,7 +68,8 @@ Page({
     });
   },
   callCustomer() {
-    if (!this.data.booking) return;
+    // 仅管理端可拨打完整号码；用户端展示的是脱敏号码
+    if (this.data.mode !== 'admin' || !this.data.booking) return;
     wx.makePhoneCall({
       phoneNumber: this.data.booking.phone
     });

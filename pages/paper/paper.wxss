@@ -1,6 +1,6 @@
 page {
-  --paper-bg: #f4f6fb;
-  --paper-primary: #0A2A5E;
+  --paper-bg: #EAF5F8;
+  --paper-primary: #0A3D7A;
   --paper-accent: #F5B301;
 }
 
@@ -12,7 +12,7 @@ page {
 
 /* 顶部横幅 */
 .hero {
-  background: linear-gradient(135deg, #0A2A5E 0%, #1D4E89 60%, #2E6FB0 100%);
+  background: linear-gradient(135deg, #072B5C 0%, #0A3D7A 55%, #0E6E9E 100%);
   padding: 60rpx 40rpx 64rpx;
   position: relative;
   overflow: hidden;
@@ -66,9 +66,9 @@ page {
 .photo-card {
   margin: -32rpx 24rpx 0;
   background: #ffffff;
-  border-radius: 24rpx;
+  border-radius: 28rpx;
   padding: 16rpx;
-  box-shadow: 0 8rpx 32rpx rgba(10, 42, 94, 0.12);
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.15);
   position: relative;
   z-index: 2;
 }
@@ -76,8 +76,8 @@ page {
 .photo {
   width: 100%;
   height: 380rpx;
-  border-radius: 16rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  background: linear-gradient(160deg, #0A3D7A 0%, #0E6E9E 100%);
 }
 
 .photo-caption {
@@ -87,16 +87,16 @@ page {
 
 .photo-caption-text {
   font-size: 24rpx;
-  color: #999999;
+  color: #9db4c4;
 }
 
 /* 通用区块 */
 .section {
   margin: 24rpx 24rpx 0;
   background: #ffffff;
-  border-radius: 24rpx;
+  border-radius: 28rpx;
   padding: 32rpx;
-  box-shadow: 0 4rpx 20rpx rgba(10, 42, 94, 0.06);
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.08);
 }
 
 .section-header {
@@ -109,9 +109,9 @@ page {
 .section-title {
   font-size: 32rpx;
   font-weight: bold;
-  color: #1a1a1a;
+  color: var(--paper-primary);
   position: relative;
-  padding-left: 20rpx;
+  padding-left: 24rpx;
 }
 
 .section-title::before {
@@ -122,14 +122,14 @@ page {
   transform: translateY(-50%);
   width: 8rpx;
   height: 32rpx;
-  background: linear-gradient(180deg, #0A2A5E, #2E6FB0);
+  background: linear-gradient(180deg, #0A3D7A, #00E0C6);
   border-radius: 4rpx;
 }
 
 .section-badge {
   font-size: 22rpx;
-  color: #0A2A5E;
-  background: rgba(10, 42, 94, 0.08);
+  color: #0E6E9E;
+  background: rgba(0, 224, 198, 0.12);
   border-radius: 20rpx;
   padding: 6rpx 20rpx;
   font-weight: bold;
@@ -137,28 +137,28 @@ page {
 
 /* 论文卡片 */
 .paper-card {
-  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
-  border: 2rpx solid rgba(10, 42, 94, 0.08);
-  border-radius: 16rpx;
+  background: linear-gradient(180deg, #f7fbfc 0%, #ffffff 100%);
+  border: 2rpx solid rgba(0, 194, 178, 0.14);
+  border-radius: 20rpx;
   padding: 28rpx;
 }
 
 .paper-title-en {
   font-size: 28rpx;
-  color: #0A2A5E;
+  color: #0A3D7A;
   font-weight: bold;
   line-height: 1.6;
 }
 
 .divider {
   height: 2rpx;
-  background: linear-gradient(90deg, rgba(10, 42, 94, 0.2), transparent);
+  background: linear-gradient(90deg, rgba(10, 61, 122, 0.2), transparent);
   margin: 20rpx 0;
 }
 
 .paper-title-zh {
   font-size: 28rpx;
-  color: #333333;
+  color: #3d5568;
   line-height: 1.7;
   margin-bottom: 20rpx;
 }
@@ -172,13 +172,13 @@ page {
 
 .author-label {
   font-size: 22rpx;
-  color: #999999;
+  color: #9db4c4;
   margin-bottom: 8rpx;
 }
 
 .author-names {
   font-size: 26rpx;
-  color: #333333;
+  color: #3d5568;
   line-height: 1.6;
 }
 
@@ -207,20 +207,20 @@ page {
 
 .info-label {
   font-size: 22rpx;
-  color: #999999;
+  color: #9db4c4;
   margin-bottom: 6rpx;
 }
 
 .info-value {
   font-size: 28rpx;
-  color: #1a1a1a;
+  color: #233a52;
   line-height: 1.6;
   font-weight: 500;
 }
 
 .info-sub {
   font-size: 24rpx;
-  color: #666666;
+  color: #5c7486;
   margin-top: 6rpx;
 }
 
@@ -240,7 +240,7 @@ page {
   width: 16rpx;
   height: 16rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0A2A5E, #2E6FB0);
+  background: linear-gradient(135deg, #0A3D7A, #00E0C6);
   margin-right: 24rpx;
   flex-shrink: 0;
 }
@@ -252,26 +252,26 @@ page {
 
 .indexed-name {
   font-size: 28rpx;
-  color: #1a1a1a;
+  color: #233a52;
   font-weight: bold;
   margin-bottom: 4rpx;
 }
 
 .indexed-desc {
   font-size: 24rpx;
-  color: #999999;
+  color: #9db4c4;
 }
 
 /* 会议官网 */
 .website-card {
   margin: 24rpx 24rpx 0;
-  background: linear-gradient(135deg, #0A2A5E 0%, #1D4E89 100%);
-  border-radius: 24rpx;
+  background: linear-gradient(135deg, #072B5C 0%, #0A3D7A 50%, #0E6E9E 100%);
+  border-radius: 28rpx;
   padding: 32rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 8rpx 24rpx rgba(10, 42, 94, 0.25);
+  box-shadow: 0 14rpx 36rpx rgba(7, 43, 92, 0.3);
 }
 
 .website-info {
@@ -293,7 +293,7 @@ page {
 }
 
 .website-btn {
-  background: var(--paper-accent);
+  background: linear-gradient(135deg, #00E0C6, #00A8B8);
   border-radius: 30rpx;
   padding: 14rpx 32rpx;
   margin-left: 24rpx;
@@ -301,7 +301,7 @@ page {
 
 .website-btn-text {
   font-size: 26rpx;
-  color: #0A2A5E;
+  color: #072B5C;
   font-weight: bold;
 }
 
@@ -312,5 +312,5 @@ page {
 
 .footer-tip text {
   font-size: 22rpx;
-  color: #b0b8c8;
+  color: #a8c0cc;
 }

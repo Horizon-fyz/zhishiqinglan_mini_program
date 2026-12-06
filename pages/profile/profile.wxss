@@ -215,8 +215,8 @@ page {
 }
 
 .status-done {
-  background: rgba(82, 196, 26, 0.12);
-  color: #52c41a;
+  background: rgba(0, 168, 138, 0.12);
+  color: #00A88A;
 }
 
 .empty-state {
@@ -258,8 +258,8 @@ page {
 }
 
 .menu-arrow {
-  font-size: 28rpx;
-  color: #9db4c4;
+  font-size: 36rpx;
+  color: #b9c4d2;
 }
 
 /* ===== 底部操作 ===== */

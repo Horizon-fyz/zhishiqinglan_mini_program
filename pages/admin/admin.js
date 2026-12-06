@@ -33,6 +33,7 @@ Page({
     if (pwd === ADMIN_PASSWORD) {
       this.setData({ hasPermission: true, checking: false });
       this.loadAllBookings();
+      this.loadCsUnread();
     } else {
       wx.showToast({
         title: '密码错误',

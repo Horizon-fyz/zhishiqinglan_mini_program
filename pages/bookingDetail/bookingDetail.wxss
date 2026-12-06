@@ -62,7 +62,7 @@ page {
 }
 
 .status-processed {
-  background: linear-gradient(135deg, #4D9FFF, #2E6FB0);
+  background: linear-gradient(135deg, #12A5C8, #0E6E9E);
 }
 
 .status-done {

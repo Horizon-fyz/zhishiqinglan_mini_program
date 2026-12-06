@@ -89,7 +89,7 @@ Page({
     // 统计数字滚动：从 from 滚到 target（含 5→0 的回落效果）
     const total = 20; // 20 次 tick × 50ms ≈ 1 秒
     let tick = 0;
-    const timer = setInterval(() => {
+    const timer = this._statsTimer = setInterval(() => {
       tick++;
       const nums = this.data.statsNums.map(item => ({
         pre: item.pre,
@@ -101,6 +101,7 @@ Page({
       this.setData({ statsNums: nums });
       if (tick >= total) {
         clearInterval(timer);
+        this._statsTimer = null;
         this.setData({
           statsNums: this.data.statsNums.map(item => ({
             pre: item.pre, post: item.post, from: item.from, target: item.target, n: item.target
@@ -158,6 +159,7 @@ Page({
     }
   },
   onUnload() {
+    if (this._statsTimer) clearInterval(this._statsTimer);
     if (this._underwaterTimer) clearTimeout(this._underwaterTimer);
     if (this._underwaterHideTimer) clearTimeout(this._underwaterHideTimer);
     if (this._sonarTimer) clearTimeout(this._sonarTimer);

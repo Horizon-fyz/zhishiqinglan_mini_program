@@ -38,7 +38,13 @@ Page({
       phone: '19874336610',
       email: '2104540676@qq.com',
       workingHours: '周一至周日 9:00-21:00'
-    }
+    },
+    // 当前展开的 FAQ 索引，-1 表示全部收起
+    openFaq: 0
+  },
+  toggleFaq(e) {
+    const index = Number(e.currentTarget.dataset.index);
+    this.setData({ openFaq: this.data.openFaq === index ? -1 : index });
   },
   callUs() {
     wx.makePhoneCall({

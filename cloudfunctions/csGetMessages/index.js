@@ -30,12 +30,13 @@ exports.main = async (event, context) => {
       // 会话不存在则忽略
     }
 
-    // 拉取消息
+    // 拉取最近 100 条消息（desc 取最新，再反转为正序展示）
     const msgs = await db.collection('cs_messages')
       .where({ conversationId: convId })
-      .orderBy('createTime', 'asc')
+      .orderBy('createTime', 'desc')
       .limit(100)
       .get();
+    msgs.data.reverse();
 
     // 客服在线状态
     let adminLastActiveAt = null;

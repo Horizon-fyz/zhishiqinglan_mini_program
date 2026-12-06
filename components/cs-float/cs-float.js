@@ -29,7 +29,6 @@ Component({
         }
       }
       this.setData({ x, y, ready: true });
-      this.startFadeTimer();
     },
     detached() {
       this.stopFadeTimer();
@@ -39,24 +38,40 @@ Component({
     onMove(e) {
       const x = e.detail.x;
       const y = e.detail.y;
-      wx.setStorageSync('cs_float_pos', { x, y });
+      this._lastPos = { x, y };
+
+      // 位置持久化节流 300ms，避免拖动时高频同步写 Storage
+      const now = Date.now();
+      if (!this._lastSave || now - this._lastSave >= 300) {
+        this._lastSave = now;
+        wx.setStorageSync('cs_float_pos', { x, y });
+      }
 
       // 拖尾：节流记录轨迹点（球心坐标，球宽约 70px）
-      const now = Date.now();
       if (this._lastTrail && now - this._lastTrail < TRAIL_THROTTLE) return;
       this._lastTrail = now;
       const trails = this.data.trails;
       trails.push({ x: x + 35, y: y + 35, born: now, opacity: 1 });
       if (trails.length > TRAIL_MAX) trails.shift();
       this.setData({ trails });
+      if (!this._fadeTimer) this.startFadeTimer();
     },
-    // 拖尾自动淡出
+    // 拖动结束时补存最终位置，避免节流丢失落点
+    onTouchEnd() {
+      if (this._lastPos) {
+        wx.setStorageSync('cs_float_pos', this._lastPos);
+      }
+    },
+    // 拖尾自动淡出（无粒子时自动停止定时器，避免空转）
     startFadeTimer() {
-      this.stopFadeTimer();
+      if (this._fadeTimer) return;
       this._fadeTimer = setInterval(() => {
         const now = Date.now();
         const trails = this.data.trails;
-        if (!trails.length) return;
+        if (!trails.length) {
+          this.stopFadeTimer();
+          return;
+        }
         const next = [];
         let changed = false;
         for (let i = 0; i < trails.length; i++) {
@@ -74,6 +89,7 @@ Component({
           next.push(t);
         }
         if (changed) this.setData({ trails: next });
+        if (next.length === 0) this.stopFadeTimer();
       }, 80);
     },
     stopFadeTimer() {

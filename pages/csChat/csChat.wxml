@@ -18,7 +18,7 @@
         <view class="msg-avatar">
           <image class="msg-avatar-img" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" />
           <view class="msg-avatar-fallback {{item.from === 'admin' ? 'fa-admin' : 'fa-user'}}" wx:else>
-            {{item.from === 'admin' ? '客' : '我'}}
+            {{item.mine ? '我' : (mode === 'admin' ? '用' : '客')}}
           </view>
         </view>
         <view class="msg-body">

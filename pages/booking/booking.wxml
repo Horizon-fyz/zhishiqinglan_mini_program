@@ -5,7 +5,7 @@
       <text class="form-tip">我们会在24小时内联系您，请填写准确信息</text>
     </view>
 
-    <view class="weather-section" wx:if="{{weatherChecked}}">
+    <view class="weather-section" wx:if="{{weatherChecked && weatherInfo}}">
       <view class="weather-card" wx:if="{{weatherWarning}}" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);">
         <view class="weather-icon">⚠️</view>
         <view class="weather-content">
@@ -16,8 +16,9 @@
       <view class="weather-card safe" wx:else>
         <view class="weather-icon">✅</view>
         <view class="weather-content">
-          <text class="weather-title">天气条件正常</text>
-          <text class="weather-desc">{{weatherInfo.city}} · {{weatherInfo.temperature}}°C · {{weatherInfo.weather}} · {{weatherInfo.windLevel}}级{{weatherInfo.windDirection}}</text>
+          <text class="weather-title">{{weatherInfo.fallback ? '暂未获取实时天气' : '天气条件正常'}}</text>
+          <text class="weather-desc" wx:if="{{weatherInfo.fallback}}">未能获取当前位置的天气，请自行确认现场天气情况</text>
+          <text class="weather-desc" wx:else>{{weatherInfo.city}} · {{weatherInfo.temperature}}°C · {{weatherInfo.weather}} · {{weatherInfo.windLevel}}级{{weatherInfo.windDirection}}</text>
         </view>
       </view>
     </view>
@@ -51,7 +52,7 @@
 
     <view class="form-group">
       <view class="form-label">落水时间 <text class="required">*</text></view>
-      <picker class="picker-field" mode="date" bindchange="onItemTimeChange">
+      <picker class="picker-field" mode="date" start="{{minDate}}" bindchange="onItemTimeChange">
         <view class="picker-value {{itemTime ? '' : 'placeholder'}}">
           {{itemTime || '请选择落水时间'}}
         </view>
@@ -66,7 +67,7 @@
     <view class="form-group">
       <view class="form-label">现场照片</view>
       <view class="image-list">
-        <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
           <image src="{{item}}" mode="aspectFill" />
           <view class="image-remove" bindtap="removeImage" data-index="{{index}}">×</view>
         </view>
@@ -92,15 +93,17 @@
     </view>
 
     <view class="privacy-section">
-      <checkbox-group bindchange="onPrivacyChange">
-        <label class="privacy-label">
-          <checkbox value="agree" color="#0E6E9E" />
-          <text class="privacy-text">我已阅读并同意</text>
-          <text class="privacy-link" bindtap="openAgreement">《用户服务协议》</text>
-          <text class="privacy-text">和</text>
-          <text class="privacy-link" bindtap="openPrivacy">《隐私政策》</text>
-        </label>
-      </checkbox-group>
+      <view class="privacy-row">
+        <checkbox-group class="privacy-checkbox-group" bindchange="onPrivacyChange">
+          <label class="privacy-label">
+            <checkbox value="agree" color="#0E6E9E" />
+            <text class="privacy-text">我已阅读并同意</text>
+          </label>
+        </checkbox-group>
+        <text class="privacy-link" catchtap="openAgreement">《用户服务协议》</text>
+        <text class="privacy-text">和</text>
+        <text class="privacy-link" catchtap="openPrivacy">《隐私政策》</text>
+      </view>
     </view>
 
     <button class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="submitForm">提交预约</button>

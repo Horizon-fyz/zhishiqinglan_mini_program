@@ -14,7 +14,7 @@ page {
 /* 头部 */
 .chat-header {
   flex-shrink: 0;
-  background: linear-gradient(135deg, #0A3D7A, #0E5AA8);
+  background: linear-gradient(135deg, #0A3D7A, #0E6E9E);
   padding: 24rpx 32rpx 20rpx;
   box-shadow: 0 4rpx 16rpx rgba(10, 61, 122, 0.25);
 }
@@ -97,7 +97,7 @@ page {
 /* 彩蛋回复：青绿渐变 + 弹入动画 */
 .msg-egg-text {
   background: linear-gradient(135deg, rgba(0, 224, 198, 0.22), rgba(10, 61, 122, 0.12));
-  color: #0E5AA8;
+  color: #0E6E9E;
   font-weight: 600;
   box-shadow: 0 0 20rpx rgba(0, 224, 198, 0.4);
   animation: eggPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -203,7 +203,7 @@ page {
 }
 
 .bubble-mine {
-  background: linear-gradient(135deg, #0A3D7A, #0E5AA8);
+  background: linear-gradient(135deg, #0A3D7A, #0E6E9E);
   color: #FFFFFF;
   border-radius: 24rpx 24rpx 6rpx 24rpx;
   box-shadow: 0 4rpx 12rpx rgba(10, 61, 122, 0.25);

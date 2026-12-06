@@ -26,6 +26,10 @@ Page({
     const mode = options.mode || 'user';
     const conversationId = options.conversationId || '';
     this.setData({ mode, conversationId });
+    // 管理端与用户端进入同一页面，标题随身份切换
+    wx.setNavigationBarTitle({
+      title: mode === 'admin' ? '用户咨询' : '在线客服'
+    });
   },
   onShow() {
     this.refresh();
