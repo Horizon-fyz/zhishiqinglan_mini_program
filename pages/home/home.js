@@ -1,8 +1,3 @@
-const { getTempUrlSafe } = require('../../utils/cloudFile.js');
-
-// 云端项目宣传片（moov 已前置，可边下边播；文件名含中文与空格，须经 getTempFileURL 转临时链接）
-const PROMO_VIDEO = 'cloud://cloud1-d4gvqtrz26c2ac72a.636c-cloud1-d4gvqtrz26c2ac72a-1436540937/项目宣传片 Vibe版本_faststart.mp4';
-
 Page({
   data: {
     bannerList: [
@@ -12,9 +7,6 @@ Page({
     ],
     currentBanner: 0,
     videoShow: false,
-    promoVideoUrl: '',
-    promoShow: false,
-    promoError: '',
     underwaterShow: false,
     underwaterLeaving: false,
     statsList: [
@@ -45,40 +37,6 @@ Page({
       desc: '团队论文获 IEEE ICACR 2026 国际会议录用',
       badge: 'IEEE Xplore 收录'
     }
-  },
-  onLoad() {
-    this.loadPromoVideo();
-  },
-  // 预解析宣传片临时链接，点击即可播放
-  loadPromoVideo() {
-    getTempUrlSafe(PROMO_VIDEO)
-      .then((url) => this.setData({ promoVideoUrl: url }))
-      .catch((err) => console.error('宣传片地址解析失败', err));
-  },
-  playPromoVideo() {
-    if (this.data.promoShow) return;
-    if (this.data.promoVideoUrl) {
-      this.setData({ promoShow: true, promoError: '' });
-      return;
-    }
-    wx.showLoading({ title: '加载中...', mask: true });
-    getTempUrlSafe(PROMO_VIDEO)
-      .then((url) => {
-        wx.hideLoading();
-        this.setData({ promoVideoUrl: url, promoShow: true, promoError: '' });
-      })
-      .catch((err) => {
-        wx.hideLoading();
-        console.error('宣传片加载失败', err);
-        wx.showToast({ title: '视频加载失败', icon: 'none' });
-      });
-  },
-  closePromoVideo() {
-    this.setData({ promoShow: false });
-  },
-  onPromoVideoError(e) {
-    console.error('宣传片播放失败', e.detail && e.detail.errMsg);
-    this.setData({ promoError: '视频加载失败，请检查云存储权限' });
   },
   onBannerChange(e) {
     this.setData({

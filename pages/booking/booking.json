@@ -1,5 +1,7 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "privacy-popup": "../../components/privacy-popup/privacy-popup"
+  },
   "navigationBarTitleText": "预约打捞",
   "picker-y": 150
 }

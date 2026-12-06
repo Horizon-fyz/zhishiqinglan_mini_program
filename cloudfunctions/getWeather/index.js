@@ -5,7 +5,7 @@ cloud.init({
   env: cloud.DYNAMIC_CURRENT_ENV
 })
 
-const AMAP_KEY = '063d23bc7b1b7406b4ae650e6852a6aa'
+const AMAP_KEY = process.env.AMAP_KEY || ''
 
 exports.main = async (event, context) => {
   const { latitude, longitude } = event

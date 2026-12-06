@@ -1,3 +1,5 @@
+const api = require('../../utils/api.js');
+
 function maskPhone(phone) {
   if (!phone || typeof phone !== 'string' || phone.length !== 11) {
     return '****';
@@ -9,16 +11,21 @@ Page({
   data: {
     userInfo: null,
     hasUserInfo: false,
-    bookingList: [],
-    defaultAvatar: 'cloud://cloud1-d4gvqtrz26c2ac72a.636c-cloud1-d4gvqtrz26c2ac72a-1436540937/images/default-avatar.png'
+    isAdmin: false,
+    bookingList: []
   },
   onShow() {
     this.loadMyBookings();
-    const userInfo = getApp().globalData.userInfo;
+    const app = getApp();
+    const userInfo = app.globalData.userInfo;
     this.setData({
       userInfo: userInfo,
-      hasUserInfo: !!userInfo
+      hasUserInfo: !!userInfo,
+      isAdmin: app.globalData.isAdmin
     });
+    app.waitForOpenid().then(() => {
+      this.setData({ isAdmin: app.globalData.isAdmin });
+    }).catch(() => {});
     // 从云端同步头像昵称（跨设备一致）
     this.loadCloudUserInfo();
   },
@@ -28,10 +35,10 @@ Page({
       p,
       new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), ms))
     ]);
-    withTimeout(wx.cloud.callFunction({ name: 'csGetUserInfo' }), 8000)
+    withTimeout(api.get('/user/profile'), 8000)
       .then((res) => {
-        if (res && res.result && res.result.success) {
-          const c = res.result.data;
+        if (res && res.success) {
+          const c = res.data;
           if (c.avatarUrl || c.nickName) {
             const userInfo = Object.assign({}, this.data.userInfo || {}, {
               avatarUrl: c.avatarUrl || (this.data.userInfo || {}).avatarUrl || '',
@@ -52,16 +59,14 @@ Page({
     if (!tempPath) return;
     wx.showLoading({ title: '上传中...', mask: true });
     try {
-      const ext = (tempPath.split('.').pop() || 'png').toLowerCase();
-      const res = await wx.cloud.uploadFile({
-        cloudPath: 'avatars/' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.' + ext,
-        filePath: tempPath
-      });
-      const userInfo = Object.assign({}, this.data.userInfo || {}, { avatarUrl: res.fileID });
+      const uploaded = await api.uploadFile('avatars', tempPath);
+      const avatarUrl = uploaded.url;
+      this._avatarPath = uploaded.path;
+      const userInfo = Object.assign({}, this.data.userInfo || {}, { avatarUrl });
       getApp().saveUserInfo(userInfo);
       this.setData({ userInfo, hasUserInfo: true });
       // 同步云端，保证任意设备看到一致头像
-      this.syncCsUserInfo(userInfo);
+      this.syncCsUserInfo(userInfo, uploaded.path);
       wx.hideLoading();
       wx.showToast({ title: '头像已更新', icon: 'success' });
     } catch (err) {
@@ -76,33 +81,27 @@ Page({
     const userInfo = Object.assign({}, this.data.userInfo || {}, { nickName });
     getApp().saveUserInfo(userInfo);
     this.setData({ userInfo, hasUserInfo: true });
-    this.syncCsUserInfo(userInfo);
+    this.syncCsUserInfo(userInfo, this._avatarPath);
   },
   // 同步头像昵称到云端（cs_users，按 openid 区分）
-  syncCsUserInfo(userInfo) {
+  syncCsUserInfo(userInfo, avatarPath) {
     const withTimeout = (p, ms) => Promise.race([
       p,
       new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), ms))
     ]);
-    withTimeout(wx.cloud.callFunction({
-      name: 'csUpdateUserInfo',
-      data: {
-        avatarUrl: (userInfo && userInfo.avatarUrl) || '',
-        nickName: (userInfo && userInfo.nickName) || ''
-      }
+    withTimeout(api.put('/user/profile', {
+      avatarUrl: avatarPath || (userInfo && userInfo.avatarUrl) || '',
+      nickName: (userInfo && userInfo.nickName) || ''
     }), 8000).catch((err) => {
       console.error('同步用户信息失败', err);
     });
   },
   async loadMyBookings() {
     try {
-      const result = await wx.cloud.callFunction({
-        name: 'getBookings',
-        data: { type: 'my' }
-      });
+      const result = await api.get('/bookings/mine');
 
-      if (result.result.success) {
-        const maskedList = result.result.data.map(item => ({
+      if (result.success) {
+        const maskedList = result.data.map(item => ({
           ...item,
           phone: maskPhone(item.phone)
         }));
@@ -134,6 +133,59 @@ Page({
       url: '/pages/help/help'
     });
   },
+  goToPrivacy() {
+    wx.navigateTo({
+      url: '/pages/privacy/privacy?type=privacy'
+    });
+  },
+  goToAgreement() {
+    wx.navigateTo({
+      url: '/pages/privacy/privacy?type=agreement'
+    });
+  },
+  deleteAccount() {
+    wx.showModal({
+      title: '注销账号',
+      content: '将删除你的预约记录、聊天记录、头像昵称等全部数据，且无法恢复。确定继续吗？',
+      confirmText: '继续',
+      confirmColor: '#E64340',
+      success: (res) => {
+        if (!res.confirm) return;
+        wx.showModal({
+          title: '再次确认',
+          content: '删除后不可恢复，确定注销吗？',
+          confirmText: '确认注销',
+          confirmColor: '#E64340',
+          success: (res2) => {
+            if (!res2.confirm) return;
+            wx.showLoading({ title: '删除中...', mask: true });
+            api.request('/user/profile', { method: 'DELETE' })
+              .then(() => {
+                wx.hideLoading();
+                getApp().logout();
+                this.setData({
+                  userInfo: null,
+                  hasUserInfo: false,
+                  isAdmin: false,
+                  bookingList: []
+                });
+                wx.showToast({ title: '已注销', icon: 'success' });
+                setTimeout(() => {
+                  wx.switchTab({ url: '/pages/home/home' });
+                }, 800);
+              })
+              .catch((err) => {
+                wx.hideLoading();
+                wx.showToast({
+                  title: (err && err.message) || '注销失败',
+                  icon: 'none'
+                });
+              });
+          }
+        });
+      }
+    });
+  },
   viewBookingDetail(e) {
     const index = e.currentTarget.dataset.index;
     const booking = this.data.bookingList[index];
@@ -145,17 +197,18 @@ Page({
   },
   logout() {
     wx.showModal({
-      title: '提示',
-      content: '确定要退出登录吗？',
+      title: '清除本地登录状态',
+      content: '将清除本机保存的登录状态，下次打开小程序会自动重新登录。确定继续吗？',
       success: (res) => {
         if (res.confirm) {
-          getApp().globalData.userInfo = null;
-          wx.removeStorageSync('userInfo');
+          getApp().logout();
           this.setData({
             userInfo: null,
             hasUserInfo: false,
+            isAdmin: false,
             bookingList: []
           });
+          wx.showToast({ title: '已清除', icon: 'success' });
         }
       }
     });

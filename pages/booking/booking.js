@@ -1,4 +1,5 @@
 const { validatePhone } = require('../../utils/util.js');
+const api = require('../../utils/api.js');
 
 Page({
   data: {
@@ -29,6 +30,9 @@ Page({
   onLoad() {
     this.checkCanSubmit();
     this.setMinDate();
+  },
+  onGetWeather() {
+    if (this.data.weatherChecked) return;
     this.checkWeather();
   },
   async checkWeather() {
@@ -56,43 +60,22 @@ Page({
     }
   },
   async getWeatherData() {
-    return new Promise((resolve, reject) => {
-      wx.showLoading({ title: '获取天气中...' });
-      
-      wx.getFuzzyLocation({
-        success: (locationRes) => {
-          console.log('获取位置成功:', locationRes);
-          
-          wx.cloud.callFunction({
-            name: 'getWeather',
-            data: {
-              latitude: locationRes.latitude,
-              longitude: locationRes.longitude
-            },
-            success: (weatherRes) => {
-              wx.hideLoading();
-              console.log('获取天气成功:', weatherRes);
-              
-              if (weatherRes.result.success && weatherRes.result.data) {
-                resolve(weatherRes.result.data);
-              } else {
-                resolve(getDefaultWeather());
-              }
-            },
-            fail: (err) => {
-              wx.hideLoading();
-              console.error('调用天气云函数失败:', err);
-              resolve(getDefaultWeather());
-            }
-          });
-        },
-        fail: (err) => {
-          wx.hideLoading();
-          console.error('获取位置失败:', err);
-          resolve(getDefaultWeather());
-        }
+    wx.showLoading({ title: '获取天气中...' });
+    try {
+      const locationRes = await new Promise((resolve, reject) => {
+        wx.getFuzzyLocation({ success: resolve, fail: reject });
       });
-    });
+      const result = await api.get('/weather', {
+        latitude: locationRes.latitude,
+        longitude: locationRes.longitude
+      });
+      wx.hideLoading();
+      return result.success && result.data ? result.data : getDefaultWeather();
+    } catch (err) {
+      wx.hideLoading();
+      console.error('获取位置或天气失败', err);
+      return getDefaultWeather();
+    }
   },
   checkWeatherConditions(weather) {
     const windLevel = weather.windLevel || 0;
@@ -201,24 +184,11 @@ Page({
     wx.showLoading({ title: '更新天气中...' });
     
     try {
-      console.log('调用天气云函数，经纬度:', latitude, longitude);
-      const result = await wx.cloud.callFunction({
-        name: 'getWeather',
-        data: { latitude, longitude }
-      });
-      
+      const result = await api.get('/weather', { latitude, longitude });
       wx.hideLoading();
-      console.log('天气云函数返回:', result);
-      
-      if (result.result) {
-        let weatherData = null;
-        
-        if (result.result.success && result.result.data) {
-          weatherData = result.result.data;
-        } else {
-          weatherData = result.result;
-        }
-        
+
+      if (result) {
+        const weatherData = result.success && result.data ? result.data : result;
         console.log('天气数据:', weatherData);
         
         if (weatherData && weatherData.city) {
@@ -227,7 +197,8 @@ Page({
           const warning = this.checkWeatherConditions(weatherData);
           this.setData({ 
             weatherWarning: warning,
-            weatherBlocked: warning !== null
+            weatherBlocked: warning !== null,
+            weatherChecked: true
           });
           
           this.checkCanSubmit();
@@ -314,15 +285,9 @@ Page({
     let failCount = 0;
 
     for (let i = 0; i < images.length; i++) {
-      const ext = images[i].split('.').pop() || 'jpg';
-      const cloudPath = `booking-images/${Date.now()}-${Math.random().toString(36).substr(2)}.${ext}`;
-
       try {
-        const result = await wx.cloud.uploadFile({
-          cloudPath: cloudPath,
-          filePath: images[i]
-        });
-        fileIDs.push(result.fileID);
+        const uploaded = await api.uploadFile('booking-images', images[i]);
+        fileIDs.push(uploaded.path || uploaded.url);
       } catch (err) {
         console.error('图片上传失败', err);
         failCount++;
@@ -330,10 +295,10 @@ Page({
     }
 
     if (failCount > 0) {
-      return { 
-        success: false, 
+      return {
+        success: false,
         message: `${failCount}张图片上传失败`,
-        fileIDs 
+        fileIDs
       };
     }
 
@@ -344,19 +309,13 @@ Page({
     const { video } = this.data;
     if (!video) return { success: true, fileID: '' };
 
-    const ext = video.split('.').pop() || 'mp4';
-    const cloudPath = `booking-videos/${Date.now()}-${Math.random().toString(36).substr(2)}.${ext}`;
-
     try {
-      const result = await wx.cloud.uploadFile({
-        cloudPath: cloudPath,
-        filePath: video
-      });
-      return { success: true, fileID: result.fileID };
+      const uploaded = await api.uploadFile('booking-videos', video);
+      return { success: true, fileID: uploaded.path || uploaded.url };
     } catch (err) {
       console.error('视频上传失败', err);
-      return { 
-        success: false, 
+      return {
+        success: false,
         message: '视频上传失败'
       };
     }
@@ -433,24 +392,21 @@ Page({
   },
   async doSubmit(cloudImages, cloudVideo) {
     try {
-      const result = await wx.cloud.callFunction({
-        name: 'addBooking',
-        data: {
-          name: this.data.name,
-          phone: this.data.phone,
-          location: this.data.location,
-          itemType: this.data.itemType,
-          itemTime: this.data.itemTime,
-          itemDesc: this.data.itemDesc,
-          images: cloudImages,
-          video: cloudVideo
-        }
+      const result = await api.post('/bookings', {
+        name: this.data.name,
+        phone: this.data.phone,
+        location: this.data.location,
+        itemType: this.data.itemType,
+        itemTime: this.data.itemTime,
+        itemDesc: this.data.itemDesc,
+        images: cloudImages,
+        video: cloudVideo
       });
 
       wx.hideLoading();
       this.setData({ submitting: false });
 
-      if (result.result.success) {
+      if (result.success) {
         // 彩蛋：全屏水泡庆祝动画，点击任意处返回（4秒后自动返回）
         this.setData({ celebrate: true });
         if (this._celebrateTimer) clearTimeout(this._celebrateTimer);
@@ -459,7 +415,7 @@ Page({
         }, 4000);
       } else {
         wx.showToast({
-          title: result.result.message || '提交失败',
+          title: result.message || '提交失败',
           icon: 'none'
         });
       }

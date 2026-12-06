@@ -1,0 +1,81 @@
+.privacy-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 18, 38, 0.55);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.privacy-card {
+  width: 100%;
+  max-width: 620rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 44rpx 36rpx 32rpx;
+  box-sizing: border-box;
+  box-shadow: 0 24rpx 60rpx rgba(4, 18, 38, 0.28);
+}
+
+.privacy-icon {
+  text-align: center;
+  font-size: 56rpx;
+  line-height: 1;
+}
+
+.privacy-title {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #0A3D7A;
+}
+
+.privacy-text {
+  margin-top: 24rpx;
+  font-size: 27rpx;
+  line-height: 1.7;
+  color: #435568;
+}
+
+.privacy-link {
+  color: #0E6E9E;
+  font-weight: 500;
+}
+
+.privacy-actions {
+  margin-top: 36rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.privacy-btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+  border-radius: 999rpx;
+  margin: 0;
+  padding: 0;
+}
+
+.privacy-btn::after {
+  border: none;
+}
+
+.privacy-btn.ghost {
+  background: #F1F6FA;
+  color: #5B7086;
+}
+
+.privacy-btn.primary {
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
+  color: #ffffff;
+  font-weight: 500;
+}

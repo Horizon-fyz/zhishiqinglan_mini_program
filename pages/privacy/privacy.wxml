@@ -2,80 +2,138 @@
   <view class="content">
     <view wx:if="{{type === 'privacy'}}" class="policy">
       <view class="title">隐私政策</view>
+
       <view class="section">
-        <view class="section-title">一、信息收集</view>
+        <view class="section-title">一、运营者与联系方式</view>
         <view class="section-content">
-          <text>我们尊重您的隐私，在您使用我们的服务时，我们可能会收集以下信息：</text>
-          <text>1. 个人身份信息：姓名、电话号码等，用于预约服务和联系您。</text>
-          <text>2. 位置信息：用于获取您的服务地点，以便我们提供更准确的服务。</text>
-          <text>3. 设备信息：手机型号、操作系统等，用于优化我们的服务体验。</text>
+          <text>本小程序由智拾清澜团队（深圳市第二高级中学创客团队）运营。</text>
+          <text>联系电话：19874336610</text>
+          <text>联系邮箱：2104540676@qq.com</text>
+          <text>我们深知个人信息对你的重要性，并将按照《中华人民共和国个人信息保护法》等法律法规处理你的信息。</text>
         </view>
       </view>
+
       <view class="section">
-        <view class="section-title">二、信息使用</view>
+        <view class="section-title">二、我们收集的信息</view>
         <view class="section-content">
-          <text>我们收集的信息将用于以下目的：</text>
-          <text>1. 提供和维护我们的服务。</text>
-          <text>2. 处理您的预约请求。</text>
-          <text>3. 与您沟通服务相关的信息。</text>
-          <text>4. 改进我们的服务质量。</text>
+          <text>1. 微信账号标识（openid）：用于识别用户身份、关联你的预约和客服会话。</text>
+          <text>2. 头像和昵称：仅在你主动设置时收集，用于在页面和客服会话中展示。</text>
+          <text>3. 预约信息：姓名、手机号码、服务地点、物品类型、落水时间、物品描述。</text>
+          <text>4. 现场照片和视频：仅在你主动上传时收集，用于判断打捞需求。</text>
+          <text>5. 位置信息：仅在你主动点击“获取天气”或“选择地址”时，获取模糊位置或你在地图上选择的地址。</text>
+          <text>6. 客服聊天内容：你主动发送的消息内容。</text>
+          <text>7. 访问日志：服务器记录的访问时间、IP 地址、错误日志，用于安全防护和故障排查。</text>
         </view>
       </view>
+
       <view class="section">
-        <view class="section-title">三、信息保护</view>
+        <view class="section-title">三、信息使用目的</view>
         <view class="section-content">
-          <text>我们采取合理的安全措施保护您的信息，防止未经授权的访问、使用或泄露。</text>
+          <text>1. 提供和维护水下打捞预约服务。</text>
+          <text>2. 处理你的预约请求，并在必要时与你联系。</text>
+          <text>3. 判断天气和水域条件是否适合作业。</text>
+          <text>4. 回复你的在线咨询。</text>
+          <text>5. 保障服务安全、排查故障、改进服务质量。</text>
+          <text>我们不会将你的信息用于上述目的以外的用途。</text>
         </view>
       </view>
+
       <view class="section">
-        <view class="section-title">四、信息共享</view>
+        <view class="section-title">四、第三方服务</view>
         <view class="section-content">
-          <text>我们不会向第三方出售、出租或分享您的个人信息，除非：</text>
-          <text>1. 获得您的明确同意。</text>
-          <text>2. 法律要求或政府部门的合法请求。</text>
-          <text>3. 为了提供服务而必须与合作伙伴共享（如地图服务提供商）。</text>
+          <text>为实现服务，我们可能使用以下第三方能力：</text>
+          <text>1. 微信登录与隐私授权：由微信提供，用于获取 openid 和完成隐私授权。</text>
+          <text>2. 云服务器、数据库和文件存储服务商：用于存储预约数据、聊天记录和上传文件。</text>
+          <text>3. 高德地图天气接口：在你主动获取天气时，使用经纬度查询当地天气。</text>
+          <text>我们不会向第三方出售、出租你的个人信息；除取得你的同意或法律法规要求外，不会对外共享。</text>
         </view>
       </view>
+
       <view class="section">
-        <view class="section-title">五、您的权利</view>
+        <view class="section-title">五、存储与保护</view>
         <view class="section-content">
-          <text>您有权访问、更正或删除您的个人信息。如需帮助，请联系我们。</text>
+          <text>1. 你的信息存储在中华人民共和国境内的服务器。</text>
+          <text>2. 保存期限：账号存续期间及服务所必需的合理期限；你注销账号后，我们将删除或匿名化处理你的个人信息。</text>
+          <text>3. 安全措施：全站 HTTPS 加密传输、服务端访问控制、管理员 openid 白名单、上传文件随机命名等。</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">六、你的权利</view>
+        <view class="section-content">
+          <text>1. 你有权访问、更正你的个人信息。</text>
+          <text>2. 你可以在“我的”页面点击“注销账号并删除我的数据”，删除预约、聊天记录、头像昵称等信息。</text>
+          <text>3. 你也可以通过上述电话或邮箱联系我们，申请查阅、更正或删除信息。</text>
+          <text>4. 你可以在微信客户端的隐私设置中撤回对本小程序的隐私授权。</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">七、未成年人保护</view>
+        <view class="section-content">
+          <text>若你未满 14 周岁，应在监护人同意和指导下使用本服务。若我们发现未经监护人同意收集了未成年人信息，将尽快删除。</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">八、政策更新</view>
+        <view class="section-content">
+          <text>本政策更新日期：2026 年 12 月 6 日。</text>
+          <text>如政策发生重大变更，我们会在小程序内显著位置提示你。</text>
         </view>
       </view>
     </view>
 
     <view wx:else class="policy">
       <view class="title">用户服务协议</view>
+
       <view class="section">
         <view class="section-title">一、服务内容</view>
         <view class="section-content">
           <text>我们提供水下物品打捞服务，包括但不限于手机、金饰、手表、车钥匙等物品的打捞。</text>
+          <text>具体服务范围、时间和费用以双方实际沟通确认为准。</text>
         </view>
       </view>
+
       <view class="section">
         <view class="section-title">二、用户义务</view>
         <view class="section-content">
           <text>1. 提供真实、准确的个人信息。</text>
           <text>2. 如实描述打捞物品的情况和位置。</text>
           <text>3. 遵守我们的服务流程和相关规定。</text>
+          <text>4. 不得提交违法、侵权或与打捞服务无关的内容。</text>
         </view>
       </view>
+
       <view class="section">
         <view class="section-title">三、服务费用</view>
         <view class="section-content">
-          <text>服务费用根据打捞物品类型和难度而定，具体价格请参考服务介绍页面。费用需在服务完成后支付。</text>
+          <text>服务费用根据打捞物品类型、水域难度和实际工作量确定，具体价格以沟通确认结果为准。</text>
+          <text>本小程序不直接收取费用，费用支付方式以双方约定为准。</text>
         </view>
       </view>
+
       <view class="section">
         <view class="section-title">四、服务保障</view>
         <view class="section-content">
-          <text>我们承诺尽最大努力打捞物品，但由于水下环境复杂，无法保证100%成功打捞。如打捞失败，我们将退还已支付的费用。</text>
+          <text>我们承诺尽最大努力打捞物品，但水下环境复杂，无法保证 100% 成功打捞。</text>
+          <text>如因客观原因打捞失败，双方按事先约定处理相关费用。</text>
         </view>
       </view>
+
       <view class="section">
         <view class="section-title">五、免责声明</view>
         <view class="section-content">
-          <text>对于因不可抗力或用户提供信息不准确导致的服务失败，我们不承担责任。</text>
+          <text>对于因不可抗力、恶劣天气或用户提供信息不准确导致的服务失败，我们不承担责任。</text>
+          <text>请在确保自身安全的前提下使用本服务。</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">六、协议更新与联系方式</view>
+        <view class="section-content">
+          <text>本协议更新日期：2026 年 12 月 6 日。</text>
+          <text>如对本协议有疑问，请联系：19874336610 / 2104540676@qq.com。</text>
         </view>
       </view>
     </view>

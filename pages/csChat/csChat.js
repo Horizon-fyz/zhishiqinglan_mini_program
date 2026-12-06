@@ -1,3 +1,5 @@
+const api = require('../../utils/api.js');
+
 const POLL_INTERVAL = 3000;
 const HEARTBEAT_INTERVAL = 30000;
 const TIMEOUT = 8000;
@@ -72,21 +74,17 @@ Page({
     }
   },
   heartbeat() {
-    wx.cloud.callFunction({
-      name: 'csHeartbeat',
-      data: { role: 'admin' }
-    }).catch(err => {
+    api.post('/cs/heartbeat').catch(err => {
       console.error('心跳失败', err);
     });
   },
   async refresh() {
     try {
-      const result = await withTimeout(wx.cloud.callFunction({
-        name: 'csGetMessages',
-        data: { mode: this.data.mode, conversationId: this.data.conversationId }
+      const result = await withTimeout(api.get('/cs/messages', {
+        conversationId: this.data.conversationId
       }));
-      if (result.result && result.result.success) {
-        const data = result.result.data;
+      if (result && result.success) {
+        const data = result.data;
         this.updateMessages(data.messages || []);
         // 云端用户头像昵称（跨设备一致；用户端查自己，管理端查对端）
         this.setData({
@@ -172,17 +170,13 @@ Page({
     if (!text || this.data.sending) return;
     this.setData({ sending: true, inputText: '' });
     try {
-      const result = await withTimeout(wx.cloud.callFunction({
-        name: 'csSend',
-        data: {
-          content: text,
-          role: this.data.mode === 'user' ? 'user' : 'admin',
-          conversationId: this.data.conversationId,
-          avatarUrl: (getApp().globalData.userInfo || {}).avatarUrl || '',
-          nickName: (getApp().globalData.userInfo || {}).nickName || ''
-        }
+      const result = await withTimeout(api.post('/cs/messages', {
+        content: text,
+        conversationId: this.data.conversationId,
+        avatarUrl: (getApp().globalData.userInfo || {}).avatarUrl || '',
+        nickName: (getApp().globalData.userInfo || {}).nickName || ''
       }));
-      if (result.result && result.result.success) {
+      if (result && result.success) {
         const now = Date.now();
         const own = this.enrich({
           _id: 'local-' + now,
@@ -191,23 +185,23 @@ Page({
           createTime: ''
         });
         const list = [...this.data.messages, own];
-        if (result.result.data.autoReply) {
+        if (result.data.autoReply) {
           list.push(this.enrich({
             _id: 'local-' + (now + 1),
             from: 'system',
-            content: result.result.data.autoReply,
+            content: result.data.autoReply,
             createTime: ''
           }));
         }
         this.setData({ messages: list }, () => this.scrollToBottom());
-        if (this.data.mode === 'user' && result.result.data.adminOnline) {
+        if (this.data.mode === 'user' && result.data.adminOnline) {
           this.setData({ statusText: '客服在线' });
         }
         this.refresh();
       } else {
         this.setData({ inputText: text });
         wx.showToast({
-          title: (result.result && result.result.message) || '发送失败',
+          title: (result && result.message) || '发送失败',
           icon: 'none'
         });
       }

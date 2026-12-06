@@ -16,7 +16,6 @@
     "pages/csChat/csChat",
     "pages/csList/csList"
   ],
-  "cloud": true,
   "permission": {
     "scope.userLocation": {
       "desc": "您的位置信息将用于获取预约服务的位置"

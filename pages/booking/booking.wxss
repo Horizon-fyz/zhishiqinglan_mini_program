@@ -56,6 +56,17 @@
   box-shadow: 0 10rpx 24rpx rgba(0, 194, 178, 0.25);
 }
 
+.weather-card.prompt {
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
+  box-shadow: 0 10rpx 24rpx rgba(10, 61, 122, 0.22);
+}
+
+.weather-arrow {
+  font-size: 40rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: 12rpx;
+}
+
 .weather-icon {
   font-size: 48rpx;
   margin-right: 20rpx;

@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "cs-float": "../../components/cs-float/cs-float"
+    "cs-float": "../../components/cs-float/cs-float",
+    "privacy-popup": "../../components/privacy-popup/privacy-popup"
   },
   "navigationBarTitleText": "我的"
 }

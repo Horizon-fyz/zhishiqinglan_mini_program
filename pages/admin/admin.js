@@ -1,4 +1,4 @@
-const ADMIN_PASSWORD = 'ZSQL';
+const api = require('../../utils/api.js');
 
 Page({
   data: {
@@ -10,48 +10,41 @@ Page({
     pendingCount: 0,
     processedCount: 0,
     doneCount: 0,
-    password: '',
-    showPwd: false,
     hasPermission: false,
-    checking: false,
     csUnreadCount: 0
   },
   onShow() {
-    if (this.data.hasPermission) {
-      this.loadAllBookings();
-      this.loadCsUnread();
-    }
+    this.checkPermission();
   },
-  togglePwd() {
-    this.setData({ showPwd: !this.data.showPwd });
-  },
-  onPasswordInput(e) {
-    this.setData({ password: e.detail.value });
-  },
-  verifyPassword() {
-    const pwd = (this.data.password || '').trim();
-    if (pwd === ADMIN_PASSWORD) {
-      this.setData({ hasPermission: true, checking: false });
-      this.loadAllBookings();
-      this.loadCsUnread();
-    } else {
-      wx.showToast({
-        title: '密码错误',
-        icon: 'none'
+  checkPermission() {
+    const app = getApp();
+    app.waitForOpenid()
+      .then(() => {
+        const isAdmin = !!app.globalData.isAdmin;
+        this.setData({ hasPermission: isAdmin });
+        if (isAdmin) {
+          this.loadAllBookings();
+          this.loadCsUnread();
+        }
+      })
+      .catch(() => {
+        this.setData({ hasPermission: false });
       });
-      this.setData({ password: '' });
-    }
+  },
+  goBack() {
+    wx.navigateBack({
+      fail() {
+        wx.switchTab({ url: '/pages/profile/profile' });
+      }
+    });
   },
   async loadAllBookings() {
+    if (!this.data.hasPermission) return;
     this.setData({ loading: true });
     try {
-      const result = await wx.cloud.callFunction({
-        name: 'getAllBookings',
-        data: { type: 'all' }
-      });
-
-      if (result.result.success) {
-        const list = result.result.data;
+      const result = await api.get('/bookings/all');
+      if (result.success) {
+        const list = result.data || [];
         this.setData({
           bookingList: list,
           loading: false,
@@ -62,17 +55,15 @@ Page({
         this.applyFilter();
       } else {
         this.setData({ loading: false });
-        const msg = result.result.message || '';
         wx.showToast({
-          title: msg.includes('无权限') ? '云函数未更新，请重新部署 getAllBookings' : (msg || '加载失败'),
-          icon: 'none',
-          duration: 2500
+          title: result.message || '加载失败',
+          icon: 'none'
         });
       }
     } catch (err) {
       this.setData({ loading: false });
       wx.showToast({
-        title: '加载失败',
+        title: err.statusCode === 403 ? '无管理员权限' : '加载失败',
         icon: 'none'
       });
       console.error('加载预约列表失败', err);
@@ -103,13 +94,11 @@ Page({
     });
   },
   async loadCsUnread() {
+    if (!this.data.hasPermission) return;
     try {
-      const result = await wx.cloud.callFunction({
-        name: 'csGetConversations',
-        data: {}
-      });
-      if (result.result && result.result.success) {
-        const list = result.result.data || [];
+      const result = await api.get('/cs/conversations');
+      if (result.success) {
+        const list = result.data || [];
         const total = list.reduce((sum, c) => sum + (c.unreadAdmin || 0), 0);
         this.setData({ csUnreadCount: total });
       }
@@ -123,7 +112,9 @@ Page({
     });
   },
   async onPullDownRefresh() {
-    await this.loadAllBookings();
+    if (this.data.hasPermission) {
+      await this.loadAllBookings();
+    }
     wx.stopPullDownRefresh();
   }
 });

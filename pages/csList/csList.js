@@ -1,3 +1,5 @@
+const api = require('../../utils/api.js');
+
 const POLL_INTERVAL = 10000;
 const TIMEOUT = 8000;
 
@@ -43,12 +45,9 @@ Page({
       this.setData({ loading: true });
     }
     try {
-      const result = await withTimeout(wx.cloud.callFunction({
-        name: 'csGetConversations',
-        data: {}
-      }));
-      if (result.result && result.result.success) {
-        this.setData({ conversations: (result.result.data || []).map(c => this.enrich(c)) });
+      const result = await withTimeout(api.get('/cs/conversations'));
+      if (result && result.success) {
+        this.setData({ conversations: (result.data || []).map(c => this.enrich(c)) });
       }
       this.setData({ loading: false });
     } catch (err) {

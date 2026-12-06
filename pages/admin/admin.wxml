@@ -1,35 +1,18 @@
 <view class="container">
-  <view class="loading" wx:if="{{checking}}">
-    <text>验证中...</text>
-  </view>
-
-  <!-- 密码验证表单 -->
-  <view class="auth-box" wx:if="{{!checking && !hasPermission}}">
+  <!-- 无权限提示 -->
+  <view class="auth-box" wx:if="{{!hasPermission}}">
     <view class="auth-card">
       <view class="auth-icon">
-        <text>🔐</text>
+        <text>🔒</text>
       </view>
-      <text class="auth-title">管理员验证</text>
-      <text class="auth-desc">请输入管理员密码进入后台</text>
-      <view class="input-wrap">
-        <input
-          class="auth-input"
-          password="{{!showPwd}}"
-          placeholder="请输入管理员密码"
-          placeholder-class="auth-placeholder"
-          value="{{password}}"
-          bindinput="onPasswordInput"
-          confirm-type="done"
-          bindconfirm="verifyPassword"
-        />
-        <text class="eye-btn" bindtap="togglePwd">{{showPwd ? '🙈' : '👁'}}</text>
-      </view>
-      <button class="auth-btn" bindtap="verifyPassword">进入管理后台</button>
+      <text class="auth-title">无访问权限</text>
+      <text class="auth-desc">当前微信账号不是管理员</text>
+      <button class="auth-btn" bindtap="goBack">返回</button>
     </view>
   </view>
 
   <!-- 后台内容 -->
-  <view wx:if="{{!checking && hasPermission}}">
+  <view wx:if="{{hasPermission}}">
     <view class="filter-section">
       <picker mode="selector" range="{{filterOptions}}" bindchange="onFilterChange">
         <view class="filter-btn">

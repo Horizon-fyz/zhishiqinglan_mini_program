@@ -1,4 +1,11 @@
-const { getTempUrl } = require('../../utils/cloudFile.js');
+const api = require('../../utils/api.js');
+
+function maskPhone(phone) {
+  if (!phone || typeof phone !== 'string' || phone.length !== 11) {
+    return '****';
+  }
+  return phone.substring(0, 3) + '****' + phone.substring(7);
+}
 
 Page({
   data: {
@@ -24,17 +31,23 @@ Page({
       currentStatus: booking ? booking.status : ''
     });
     if (booking) {
-      // 管理端查看的是用户上传的文件，客户端直连可能因存储权限失败，统一走带兜底的临时链接
-      if (booking.video) {
-        getTempUrl(booking.video)
-          .then((url) => this.setData({ tempVideoUrl: url }))
-          .catch((err) => console.error('视频地址解析失败', err));
-      }
-      if (booking.images.length > 0) {
-        Promise.all(booking.images.map((src) => getTempUrl(src).catch(() => src)))
-          .then((urls) => this.setData({ 'booking.images': urls }))
-          .catch(() => {});
-      }
+      this.setData({
+        tempVideoUrl: booking.video || ''
+      });
+    }
+    // 管理端入口可能被手动打开，校验服务端管理员身份，避免普通用户看到完整手机号
+    if (mode === 'admin') {
+      const app = getApp();
+      app.waitForOpenid().then(() => {
+        if (app.globalData.isAdmin) return;
+        wx.removeStorageSync('currentBooking');
+        const b = this.data.booking;
+        this.setData({
+          mode: 'user',
+          booking: b ? Object.assign({}, b, { phone: maskPhone(b.phone) }) : b
+        });
+        wx.showToast({ title: '无管理员权限', icon: 'none' });
+      }).catch(() => {});
     }
     if (!booking) {
       wx.showToast({
@@ -89,14 +102,10 @@ Page({
     const { booking, currentStatus } = this.data;
     if (!booking || !currentStatus) return;
     try {
-      const result = await wx.cloud.callFunction({
-        name: 'updateStatus',
-        data: {
-          bookingId: booking._id,
-          status: currentStatus
-        }
+      const result = await api.patch('/bookings/' + booking._id + '/status', {
+        status: currentStatus
       });
-      if (result.result.success) {
+      if (result.success) {
         wx.showToast({
           title: '状态更新成功',
           icon: 'success'
@@ -109,7 +118,7 @@ Page({
         wx.setStorageSync('currentBooking', updated);
       } else {
         wx.showToast({
-          title: result.result.message || '更新失败',
+          title: result.message || '更新失败',
           icon: 'none'
         });
       }

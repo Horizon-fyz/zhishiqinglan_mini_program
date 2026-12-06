@@ -1,6 +1,5 @@
 {
   "miniprogramRoot": "./",
-  "cloudfunctionRoot": "cloudfunctions/",
   "appid": "wx891b193ac9fab269",
   "projectname": "智拾清澜",
   "compileType": "miniprogram",
@@ -56,8 +55,16 @@
   },
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "value": "server",
+        "type": "folder"
+      },
+      {
+        "value": "cloudfunctions",
+        "type": "folder"
+      }
+    ],
     "include": []
-  },
-  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
+  }
 }

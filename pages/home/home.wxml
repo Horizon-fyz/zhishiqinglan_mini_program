@@ -42,24 +42,6 @@
     </view>
   </view>
 
-  <!-- 项目宣传片（云端视频，点击播放） -->
-  <view class="card promo-section" bindtap="playPromoVideo">
-    <view class="promo-cover">
-      <image class="promo-cover-img" mode="aspectFill" src="/pages/images/banner3.jpg" />
-      <view class="promo-mask"></view>
-      <view class="promo-play">
-        <view class="promo-play-icon"></view>
-      </view>
-    </view>
-    <view class="promo-info">
-      <view class="promo-title-row">
-        <text class="promo-title">项目宣传片</text>
-        <view class="promo-badge">VIBE</view>
-      </view>
-      <text class="promo-desc">点击查看智拾清澜完整宣传片</text>
-    </view>
-  </view>
-
   <!-- 推荐案例 -->
   <view class="card case-section" bindtap="viewCaseDetail">
     <view class="case-header">
@@ -111,14 +93,6 @@
       <text class="paper-entry-desc">{{paperEntry.desc}}</text>
     </view>
     <view class="paper-entry-arrow">›</view>
-  </view>
-
-  <!-- 项目宣传片播放层 -->
-  <view class="promo-overlay" wx:if="{{promoShow}}" catchtap="closePromoVideo">
-    <video class="promo-video" wx:if="{{promoVideoUrl}}" src="{{promoVideoUrl}}" autoplay controls
-           object-fit="contain" binderror="onPromoVideoError" />
-    <text class="promo-error" wx:if="{{promoError}}">{{promoError}}</text>
-    <view class="promo-close" catchtap="closePromoVideo">✕</view>
   </view>
 
   <!-- 彩蛋：按住标语 3 秒弹出隐藏视频，播放完自动退出 -->

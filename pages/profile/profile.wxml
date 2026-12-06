@@ -2,7 +2,8 @@
   <view class="user-section">
     <view class="user-info">
       <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-        <image class="avatar" src="{{userInfo.avatarUrl || defaultAvatar}}" mode="aspectFill" />
+        <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-placeholder">👤</view>
         <view class="avatar-edit">更换头像</view>
       </button>
       <input class="nickname-input" type="nickname" placeholder="点击设置昵称"
@@ -32,7 +33,7 @@
   </view>
 
   <view class="menu-section">
-    <view class="menu-item" bindtap="goToAdmin">
+    <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goToAdmin">
       <text class="menu-icon">📊</text>
       <text class="menu-text">管理后台</text>
       <text class="menu-arrow">›</text>
@@ -47,6 +48,16 @@
       <text class="menu-text">帮助中心</text>
       <text class="menu-arrow">›</text>
     </view>
+    <view class="menu-item" bindtap="goToPrivacy">
+      <text class="menu-icon">🔒</text>
+      <text class="menu-text">隐私政策</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToAgreement">
+      <text class="menu-icon">📄</text>
+      <text class="menu-text">用户服务协议</text>
+      <text class="menu-arrow">›</text>
+    </view>
     <view class="menu-item" bindtap="goToAbout">
       <text class="menu-icon">ℹ️</text>
       <text class="menu-text">关于我们</text>
@@ -55,9 +66,11 @@
   </view>
 
   <view class="logout-section">
-    <button class="logout-btn" bindtap="logout">退出登录</button>
+    <button class="logout-btn" bindtap="logout">清除本地登录状态</button>
     <button class="openid-btn" bindtap="showOpenid">查看OpenID</button>
+    <button class="delete-btn" bindtap="deleteAccount">注销账号并删除我的数据</button>
   </view>
 
+  <privacy-popup />
   <cs-float />
 </view>

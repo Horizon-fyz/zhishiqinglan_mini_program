@@ -5,6 +5,17 @@
       <text class="form-tip">我们会在24小时内联系您，请填写准确信息</text>
     </view>
 
+    <view class="weather-section" wx:if="{{!weatherChecked}}">
+      <view class="weather-card prompt" bindtap="onGetWeather">
+        <view class="weather-icon">🌤️</view>
+        <view class="weather-content">
+          <text class="weather-title">获取当地天气与作业预警</text>
+          <text class="weather-desc">点击获取当前位置天气，用于判断是否适合下水作业</text>
+        </view>
+        <text class="weather-arrow">›</text>
+      </view>
+    </view>
+
     <view class="weather-section" wx:if="{{weatherChecked && weatherInfo}}">
       <view class="weather-card" wx:if="{{weatherWarning}}" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);">
         <view class="weather-icon">⚠️</view>
@@ -128,4 +139,6 @@
     </view>
     <view class="bk-hint">点击任意处返回</view>
   </view>
+
+  <privacy-popup />
 </view>

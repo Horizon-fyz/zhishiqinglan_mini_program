@@ -50,7 +50,7 @@ Component({
       // 拖尾：节流记录轨迹点（球心坐标，球宽约 70px）
       if (this._lastTrail && now - this._lastTrail < TRAIL_THROTTLE) return;
       this._lastTrail = now;
-      const trails = this.data.trails;
+      const trails = this.data.trails.slice();
       trails.push({ x: x + 35, y: y + 35, born: now, opacity: 1 });
       if (trails.length > TRAIL_MAX) trails.shift();
       this.setData({ trails });
