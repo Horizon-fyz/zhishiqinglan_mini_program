@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="content">
+    <view wx:if="{{type === 'privacy'}}" class="policy">
+      <view class="title">隐私政策</view>
+      <view class="section">
+        <view class="section-title">一、信息收集</view>
+        <view class="section-content">
+          <text>我们尊重您的隐私，在您使用我们的服务时，我们可能会收集以下信息：</text>
+          <text>1. 个人身份信息：姓名、电话号码等，用于预约服务和联系您。</text>
+          <text>2. 位置信息：用于获取您的服务地点，以便我们提供更准确的服务。</text>
+          <text>3. 设备信息：手机型号、操作系统等，用于优化我们的服务体验。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">二、信息使用</view>
+        <view class="section-content">
+          <text>我们收集的信息将用于以下目的：</text>
+          <text>1. 提供和维护我们的服务。</text>
+          <text>2. 处理您的预约请求。</text>
+          <text>3. 与您沟通服务相关的信息。</text>
+          <text>4. 改进我们的服务质量。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">三、信息保护</view>
+        <view class="section-content">
+          <text>我们采取合理的安全措施保护您的信息，防止未经授权的访问、使用或泄露。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">四、信息共享</view>
+        <view class="section-content">
+          <text>我们不会向第三方出售、出租或分享您的个人信息，除非：</text>
+          <text>1. 获得您的明确同意。</text>
+          <text>2. 法律要求或政府部门的合法请求。</text>
+          <text>3. 为了提供服务而必须与合作伙伴共享（如地图服务提供商）。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">五、您的权利</view>
+        <view class="section-content">
+          <text>您有权访问、更正或删除您的个人信息。如需帮助，请联系我们。</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="policy">
+      <view class="title">用户服务协议</view>
+      <view class="section">
+        <view class="section-title">一、服务内容</view>
+        <view class="section-content">
+          <text>我们提供水下物品打捞服务，包括但不限于手机、金饰、手表、车钥匙等物品的打捞。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">二、用户义务</view>
+        <view class="section-content">
+          <text>1. 提供真实、准确的个人信息。</text>
+          <text>2. 如实描述打捞物品的情况和位置。</text>
+          <text>3. 遵守我们的服务流程和相关规定。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">三、服务费用</view>
+        <view class="section-content">
+          <text>服务费用根据打捞物品类型和难度而定，具体价格请参考服务介绍页面。费用需在服务完成后支付。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">四、服务保障</view>
+        <view class="section-content">
+          <text>我们承诺尽最大努力打捞物品，但由于水下环境复杂，无法保证100%成功打捞。如打捞失败，我们将退还已支付的费用。</text>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-title">五、免责声明</view>
+        <view class="section-content">
+          <text>对于因不可抗力或用户提供信息不准确导致的服务失败，我们不承担责任。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

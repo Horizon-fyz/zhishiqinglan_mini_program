@@ -1,0 +1,9 @@
+{
+  "name": "getAssetUrl",
+  "version": "1.0.0",
+  "description": "云函数获取云存储文件临时链接（绕过客户端读权限限制）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

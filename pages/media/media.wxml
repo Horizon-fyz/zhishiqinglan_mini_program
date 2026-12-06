@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 顶部 -->
+  <view class="hero">
+    <view class="hero-source">📺 {{report.source}}</view>
+    <text class="hero-title">{{report.title}}</text>
+    <text class="hero-date">{{report.date}} · 专题采访报道</text>
+  </view>
+
+  <!-- 封面 -->
+  <view class="cover-card" bindtap="previewCover">
+    <image class="cover-image" mode="aspectFill" src="{{report.cover}}" />
+    <view class="cover-mask">
+      <text class="cover-text">点击查看大图</text>
+    </view>
+  </view>
+
+  <!-- 报道详情 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">报道详情</text>
+    </view>
+    <text class="report-desc">{{report.desc}}</text>
+  </view>
+
+  <!-- 亮点 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">报道亮点</text>
+    </view>
+    <view class="highlight-list">
+      <view class="highlight-item" wx:for="{{report.highlights}}" wx:key="*this">
+        <view class="highlight-dot"></view>
+        <text class="highlight-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 观看完整报道 -->
+  <view class="watch-card" bindtap="copyReportLink">
+    <view class="watch-info">
+      <text class="watch-label">观看完整视频报道</text>
+      <text class="watch-tip">小程序内无法直接打开外部网页，复制链接后在浏览器中观看</text>
+    </view>
+    <view class="watch-btn">
+      <text class="watch-btn-text">复制链接</text>
+    </view>
+  </view>
+
+  <view class="footer-tip">
+    <text>—— 智拾清澜 · 用科技守护水域安全 ——</text>
+  </view>
+</view>

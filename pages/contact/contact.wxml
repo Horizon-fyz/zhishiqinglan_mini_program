@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="contact-section">
+    <view class="section-title">联系方式</view>
+    <view class="contact-list">
+      <view class="contact-item">
+        <text class="contact-label">项目负责人</text>
+        <text class="contact-value">{{contactInfo.leader}}</text>
+      </view>
+      <view class="contact-item" bindtap="callLeader">
+        <text class="contact-label">联系电话</text>
+        <text class="contact-value phone">{{contactInfo.phone}}</text>
+      </view>
+      <view class="contact-item">
+        <text class="contact-label">电子邮箱</text>
+        <text class="contact-value">{{contactInfo.email}}</text>
+      </view>
+      <view class="contact-item">
+        <text class="contact-label">团队地址</text>
+        <text class="contact-value">{{contactInfo.address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="qrcode-section">
+    <view class="section-title">扫码联系</view>
+    <view class="qrcode-wrapper">
+      <image class="qrcode" mode="aspectFit" src="{{qrCode}}" />
+      <text class="qrcode-tip">扫码添加客服，获取更多信息</text>
+    </view>
+  </view>
+
+  <view class="map-section">
+    <button class="map-btn" bindtap="openMap">
+      <text class="map-icon">📍</text>
+      <text>查看位置</text>
+    </button>
+  </view>
+
+  <cs-float />
+</view>

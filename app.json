@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/service/service",
+    "pages/about/about",
+    "pages/profile/profile",
+    "pages/booking/booking",
+    "pages/contact/contact",
+    "pages/admin/admin",
+    "pages/privacy/privacy",
+    "pages/case/case",
+    "pages/help/help",
+    "pages/paper/paper",
+    "pages/media/media",
+    "pages/bookingDetail/bookingDetail",
+    "pages/csChat/csChat",
+    "pages/csList/csList"
+  ],
+  "cloud": true,
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于获取预约服务的位置"
+    },
+    "scope.userFuzzyLocation": {
+      "desc": "您的位置信息将用于获取当地天气情况"
+    }
+  },
+  "requiredPrivateInfos": ["chooseLocation", "getFuzzyLocation"],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0A3D7A",
+    "navigationBarTitleText": "智拾清澜",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#0E6E9E",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "pages/icons/home.png",
+        "selectedIconPath": "pages/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/service/service",
+        "text": "服务介绍",
+        "iconPath": "pages/icons/service.png",
+        "selectedIconPath": "pages/icons/service-active.png"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "关于我们",
+        "iconPath": "pages/icons/user.png",
+        "selectedIconPath": "pages/icons/user-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "pages/icons/profile.png",
+        "selectedIconPath": "pages/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

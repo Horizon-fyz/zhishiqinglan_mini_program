@@ -1,0 +1,375 @@
+/* ===== 科技深海风 · 关于我们 ===== */
+page {
+  --ocean-deep: #0A3D7A;
+  --ocean-mid: #0E6E9E;
+  --ocean-cyan: #00E0C6;
+  --ocean-bg: #EAF5F8;
+}
+
+.container {
+  background: var(--ocean-bg);
+  padding-bottom: 60rpx;
+}
+
+/* ===== 团队介绍 ===== */
+.team-section {
+  margin: 24rpx 24rpx 0;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.10);
+}
+
+.team-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(160deg, #0A3D7A 0%, #0E6E9E 60%, #12A5C8 100%);
+  margin-bottom: 24rpx;
+  box-shadow: 0 10rpx 28rpx rgba(10, 61, 122, 0.25);
+}
+
+.team-intro {
+  font-size: 28rpx;
+  color: #3d5568;
+  line-height: 1.6;
+}
+
+/* ===== 通用区块 ===== */
+.section {
+  margin: 24rpx 24rpx 0;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.08);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0A3D7A;
+  position: relative;
+  padding-left: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #0A3D7A, #00E0C6);
+  border-radius: 4rpx;
+}
+
+/* ===== 成员卡片 ===== */
+.member-card {
+  background: linear-gradient(135deg, #f0fafc 0%, #eaf5f8 100%);
+  border: 2rpx solid rgba(0, 194, 178, 0.18);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.member-type {
+  font-size: 24rpx;
+  color: #0E6E9E;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.member-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.member-names text {
+  font-size: 28rpx;
+  color: #233a52;
+  font-weight: 500;
+}
+
+/* ===== 项目历程 ===== */
+.timeline {
+  position: relative;
+  padding-left: 40rpx;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: 8rpx;
+  bottom: 0;
+  width: 4rpx;
+  border-radius: 2rpx;
+  background: linear-gradient(180deg, #0A3D7A, #00E0C6);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 40rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -36rpx;
+  top: 8rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0A3D7A, #00E0C6);
+  border: 4rpx solid #ffffff;
+  box-shadow: 0 0 0 2rpx rgba(0, 194, 178, 0.6);
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.timeline-date {
+  font-size: 26rpx;
+  color: #0E6E9E;
+  font-weight: bold;
+}
+
+.timeline-event {
+  font-size: 28rpx;
+  color: #3d5568;
+  line-height: 1.5;
+}
+
+/* ===== 发明历程（详细版，内嵌展示） ===== */
+.gen-card {
+  position: relative;
+  background: linear-gradient(180deg, #f7fbfc 0%, #ffffff 100%);
+  border: 2rpx solid rgba(0, 194, 178, 0.14);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 28rpx;
+  opacity: 0;
+  transform: translateY(40rpx);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.gen-card.gen-in {
+  opacity: 1;
+  transform: none;
+}
+
+.gen-card:last-child {
+  margin-bottom: 0;
+}
+
+.gen-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #eef4f8;
+}
+
+.gen-no {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 20rpx rgba(10, 61, 122, 0.28);
+}
+
+.gen-titles {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gen-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0A3D7A;
+  margin-bottom: 8rpx;
+}
+
+.gen-tag {
+  font-size: 22rpx;
+  color: #00A8B8;
+  line-height: 1.5;
+}
+
+.gen-para {
+  position: relative;
+  margin-bottom: 20rpx;
+  padding-left: 24rpx;
+}
+
+.gen-para:last-child {
+  margin-bottom: 0;
+}
+
+.gen-para::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0A3D7A, #00E0C6);
+}
+
+.gen-para-text {
+  font-size: 28rpx;
+  color: #3d5568;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+.gen-photos {
+  margin-top: 12rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx dashed #e6eef3;
+}
+
+.gen-photo {
+  margin-bottom: 24rpx;
+}
+
+.gen-photo:last-child {
+  margin-bottom: 0;
+}
+
+.gen-photo-img {
+  width: 100%;
+  border-radius: 20rpx;
+  background: linear-gradient(160deg, #0A3D7A 0%, #0E6E9E 100%);
+  box-shadow: 0 10rpx 28rpx rgba(10, 61, 122, 0.18);
+}
+
+.gen-photo-caption {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: #9db4c4;
+  margin-top: 10rpx;
+}
+
+/* ===== 成果入口 ===== */
+.achieve-card {
+  position: relative;
+  margin: 24rpx 24rpx 0;
+  background: linear-gradient(135deg, #072B5C 0%, #0A3D7A 45%, #0E6E9E 100%);
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 14rpx 36rpx rgba(7, 43, 92, 0.30);
+}
+
+.achieve-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, transparent, #00E0C6, transparent);
+}
+
+.achieve-icon {
+  font-size: 56rpx;
+  margin-right: 20rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.achieve-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.achieve-title {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.achieve-desc {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.achieve-arrow {
+  font-size: 44rpx;
+  color: rgba(0, 224, 198, 0.9);
+  margin-left: 16rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 使命区块 ===== */
+.mission-section {
+  padding: 24rpx 24rpx 0;
+}
+
+.mission-card {
+  position: relative;
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 60%, #12A5C8 120%);
+  border-radius: 28rpx;
+  padding: 48rpx 32rpx;
+  text-align: center;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 14rpx 36rpx rgba(7, 43, 92, 0.25);
+}
+
+.mission-card::before {
+  content: '';
+  position: absolute;
+  right: -60rpx;
+  top: -60rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: rgba(0, 224, 198, 0.12);
+}
+
+.mission-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.mission-label {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 16rpx;
+}
+
+.mission-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  line-height: 1.6;
+}

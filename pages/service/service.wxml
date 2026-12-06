@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="product-section">
+    <image class="product-image" mode="aspectFit" src="{{productImage}}" />
+    <view class="product-info">
+      <text class="product-title">分体式全水域无人打捞潜航器</text>
+      <text class="product-desc">采用水上船体+水下潜航器分体设计，搭载AI识别、GPS定位，支持0.5-5米全水域作业。</text>
+    </view>
+  </view>
+
+  <view class="section-title">核心优势</view>
+  <view class="advantages-grid">
+    <view class="advantage-card" wx:for="{{advantages}}" wx:key="title">
+      <view class="advantage-icon">
+        <text wx:if="{{item.icon === 'safe'}}">🛡️</text>
+        <text wx:if="{{item.icon === 'efficient'}}">⚡</text>
+        <text wx:if="{{item.icon === 'cost'}}">💰</text>
+        <text wx:if="{{item.icon === 'adapt'}}">🌊</text>
+      </view>
+      <text class="advantage-title">{{item.title}}</text>
+      <text class="advantage-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">服务范围</view>
+  <view class="services-list">
+    <view class="service-item" wx:for="{{services}}" wx:key="name">
+      <view class="service-left">
+        <text class="service-name">{{item.name}}</text>
+      </view>
+      <text class="service-price">{{item.price}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-action">
+    <button class="btn-primary fixed-bottom-btn" bindtap="goToBooking">立即预约</button>
+  </view>
+
+  <cs-float />
+</view>

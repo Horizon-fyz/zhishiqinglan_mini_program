@@ -1,0 +1,104 @@
+<view class="container">
+  <!-- 顶部横幅 -->
+  <view class="hero">
+    <view class="hero-accepted">
+      <text class="hero-accepted-text">ACCEPTED ✓</text>
+    </view>
+    <text class="hero-title">学术成果</text>
+    <text class="hero-sub">团队论文获 IEEE ICACR 2026 国际会议录用</text>
+  </view>
+
+  <!-- 会议现场照片 -->
+  <view class="photo-card">
+    <image class="photo" mode="aspectFill" src="{{photo}}" bindtap="previewPhoto" />
+    <view class="photo-caption">
+      <text class="photo-caption-text">ICACR 2026 会议现场 · 东南大学</text>
+    </view>
+  </view>
+
+  <!-- 论文信息 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">论文信息</text>
+      <view class="section-badge">Paper ID {{paper.id}}</view>
+    </view>
+    <view class="info-card paper-card">
+      <text class="paper-title-en">{{paper.titleEn}}</text>
+      <view class="divider"></view>
+      <text class="paper-title-zh">{{paper.titleZh}}</text>
+      <view class="author-row">
+        <text class="author-label">作者</text>
+        <text class="author-names">{{paper.authorsText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会议信息 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">会议信息</text>
+    </view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-icon">🏛️</text>
+        <view class="info-body">
+          <text class="info-label">会议名称</text>
+          <text class="info-value">{{conference.nameEn}}</text>
+          <text class="info-sub">{{conference.nameZh}}</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="info-icon">🗓️</text>
+        <view class="info-body">
+          <text class="info-label">会议时间</text>
+          <text class="info-value">{{conference.date}}</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="info-icon">📍</text>
+        <view class="info-body">
+          <text class="info-label">会议地点</text>
+          <text class="info-value">{{conference.location}}</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="info-icon">🤝</text>
+        <view class="info-body">
+          <text class="info-label">主办单位</text>
+          <text class="info-value">{{conference.sponsors}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收录信息 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">论文收录</text>
+    </view>
+    <view class="indexed-list">
+      <view class="indexed-item" wx:for="{{indexed}}" wx:key="name">
+        <view class="indexed-dot"></view>
+        <view class="indexed-body">
+          <text class="indexed-name">{{item.name}}</text>
+          <text class="indexed-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会议官网 -->
+  <view class="website-card" bindtap="copyWebsite">
+    <view class="website-info">
+      <text class="website-label">会议官网</text>
+      <text class="website-url">{{conference.website}}</text>
+    </view>
+    <view class="website-btn">
+      <text class="website-btn-text">复制链接</text>
+    </view>
+  </view>
+
+  <view class="footer-tip">
+    <text>—— 智拾清澜 · 用科技守护水域安全 ——</text>
+  </view>
+</view>

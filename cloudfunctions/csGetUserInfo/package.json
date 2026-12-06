@@ -1,0 +1,9 @@
+{
+  "name": "csGetUserInfo",
+  "version": "1.0.0",
+  "description": "读取用户云端头像昵称",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

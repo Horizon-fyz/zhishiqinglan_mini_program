@@ -1,0 +1,117 @@
+<view class="container">
+  <view class="loading" wx:if="{{checking}}">
+    <text>验证中...</text>
+  </view>
+
+  <!-- 密码验证表单 -->
+  <view class="auth-box" wx:if="{{!checking && !hasPermission}}">
+    <view class="auth-card">
+      <view class="auth-icon">
+        <text>🔐</text>
+      </view>
+      <text class="auth-title">管理员验证</text>
+      <text class="auth-desc">请输入管理员密码进入后台</text>
+      <view class="input-wrap">
+        <input
+          class="auth-input"
+          password="{{!showPwd}}"
+          placeholder="请输入管理员密码"
+          placeholder-class="auth-placeholder"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+          confirm-type="done"
+          bindconfirm="verifyPassword"
+        />
+        <text class="eye-btn" bindtap="togglePwd">{{showPwd ? '🙈' : '👁'}}</text>
+      </view>
+      <button class="auth-btn" bindtap="verifyPassword">进入管理后台</button>
+    </view>
+  </view>
+
+  <!-- 后台内容 -->
+  <view wx:if="{{!checking && hasPermission}}">
+    <view class="filter-section">
+      <picker mode="selector" range="{{filterOptions}}" bindchange="onFilterChange">
+        <view class="filter-btn">
+          <text>筛选：{{filterStatus}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-num">{{bookingList.length}}</text>
+        <text class="stat-label">总预约</text>
+      </view>
+      <view class="stat-item pending">
+        <text class="stat-num">{{pendingCount}}</text>
+        <text class="stat-label">待联系</text>
+      </view>
+      <view class="stat-item processed">
+        <text class="stat-num">{{processedCount}}</text>
+        <text class="stat-label">已处理</text>
+      </view>
+      <view class="stat-item done">
+        <text class="stat-num">{{doneCount}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+    </view>
+
+    <view class="cs-entry" bindtap="goToCsList">
+      <view class="cs-entry-left">
+        <view class="cs-entry-icon">
+          <text>💬</text>
+        </view>
+        <view class="cs-entry-info">
+          <text class="cs-entry-title">用户咨询解答</text>
+          <text class="cs-entry-desc">实时回复用户的在线咨询</text>
+        </view>
+      </view>
+      <view class="cs-entry-right">
+        <view class="cs-unread-badge" wx:if="{{csUnreadCount > 0}}">{{csUnreadCount > 99 ? '99+' : csUnreadCount}}</view>
+        <text class="cs-entry-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="booking-list" wx:else>
+      <view class="booking-card" wx:for="{{filteredList}}" wx:key="_id">
+        <view class="card-header">
+          <text class="booking-name">{{item.name}}</text>
+          <view class="status-badge {{item.status === '已完成' ? 'status-done' : (item.status === '已处理' ? 'status-processed' : 'status-pending')}}">
+            {{item.status}}
+          </view>
+        </view>
+        <view class="card-body">
+          <view class="info-row">
+            <text class="label">电话：</text>
+            <text class="value">{{item.phone}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">地点：</text>
+            <text class="value">{{item.location}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">物品：</text>
+            <text class="value">{{item.itemType}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">时间：</text>
+            <text class="value">{{item.itemTime}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <button class="action-btn call" bindtap="viewDetail" data-index="{{index}}">查看详情</button>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{filteredList.length === 0}}">
+        <text>暂无预约记录</text>
+      </view>
+    </view>
+  </view>
+</view>

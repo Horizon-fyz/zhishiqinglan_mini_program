@@ -1,0 +1,40 @@
+<view class="chat-page">
+  <view class="chat-header">
+    <view class="chat-header-row">
+      <text class="chat-title">{{mode === 'admin' ? '用户咨询' : '在线客服'}}</text>
+    </view>
+    <view class="chat-status" wx:if="{{mode === 'user'}}">
+      <view class="status-dot {{adminOnline ? 'dot-on' : 'dot-off'}}"></view>
+      <text class="status-text">{{statusText}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+    <view class="msg-row" wx:for="{{messages}}" wx:key="_id" id="msg-{{item._id}}">
+      <view class="msg-system" wx:if="{{item.from === 'system'}}">
+        <text class="msg-system-text {{item.egg ? 'msg-egg-text' : ''}}">{{item.content}}</text>
+      </view>
+      <view class="msg-item {{item.mine ? 'msg-mine' : 'msg-other'}}" wx:else>
+        <view class="msg-avatar">
+          <image class="msg-avatar-img" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view class="msg-avatar-fallback {{item.from === 'admin' ? 'fa-admin' : 'fa-user'}}" wx:else>
+            {{item.from === 'admin' ? '客' : '我'}}
+          </view>
+        </view>
+        <view class="msg-body">
+          <view class="msg-bubble {{item.mine ? 'bubble-mine' : 'bubble-other'}}">
+            <text class="msg-content">{{item.content}}</text>
+          </view>
+          <text class="msg-time" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="msg-list-end" id="msg-end"></view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input class="input-box" value="{{inputText}}" bindinput="onInput" confirm-type="send"
+           bindconfirm="sendMessage" placeholder="请输入消息..." placeholder-class="input-placeholder" />
+    <button class="send-btn {{sending ? 'send-disabled' : ''}}" bindtap="sendMessage">发送</button>
+  </view>
+</view>

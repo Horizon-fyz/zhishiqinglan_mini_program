@@ -1,0 +1,82 @@
+<view class="container">
+  <view class="team-section">
+    <image class="team-image" mode="aspectFill" src="{{teamImage}}" />
+    <view class="team-info">
+      <text class="team-intro">我们是深圳市第二高级中学创客团队，15人学生团队，专注于用科技解决水域安全问题。</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">核心成员</view>
+    <view class="member-card">
+      <view class="member-type">指导老师</view>
+      <view class="member-names">
+        <text wx:for="{{teachers}}" wx:key="item">{{item}}</text>
+      </view>
+    </view>
+    <view class="member-card">
+      <view class="member-type">项目负责人</view>
+      <view class="member-names">
+        <text wx:for="{{leaders}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">项目历程</view>
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{timeline}}" wx:key="date">
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <text class="timeline-date">{{item.date}}</text>
+          <text class="timeline-event">{{item.event}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">发明历程</view>
+    <view class="gen-card {{genVisible[gi] ? 'gen-in' : ''}}" data-gi="{{gi}}"
+          wx:for="{{generations}}" wx:key="no" wx:for-item="gen" wx:for-index="gi">
+      <view class="gen-header">
+        <view class="gen-no">{{gen.no}}</view>
+        <view class="gen-titles">
+          <text class="gen-title">{{gen.title}}</text>
+          <text class="gen-tag">{{gen.tag}}</text>
+        </view>
+      </view>
+      <view class="gen-paragraphs">
+        <view class="gen-para" wx:for="{{gen.paragraphs}}" wx:for-item="para" wx:key="*this">
+          <text class="gen-para-text">{{para}}</text>
+        </view>
+      </view>
+      <view class="gen-photos" wx:if="{{gen.photos.length > 0}}">
+        <view class="gen-photo" wx:for="{{gen.photos}}" wx:key="src" wx:for-item="photo" wx:for-index="pi"
+              bindtap="previewJourneyPhoto" data-gen="{{gi}}" data-index="{{pi}}">
+          <image class="gen-photo-img" src="{{photo.src}}" mode="widthFix" bindload="onGenPhotoLoad" />
+          <text class="gen-photo-caption">{{photo.caption}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="achieve-card" bindtap="goToPaper">
+    <view class="achieve-icon">🎓</view>
+    <view class="achieve-info">
+      <text class="achieve-title">论文成果 · IEEE ICACR 2026</text>
+      <text class="achieve-desc">团队论文《无人水下打捞机器人》获国际会议录用，收录于 IEEE Xplore</text>
+    </view>
+    <view class="achieve-arrow">›</view>
+  </view>
+
+  <view class="mission-section">
+    <view class="mission-card">
+      <view class="mission-icon">🎯</view>
+      <view class="mission-label">我们的使命</view>
+      <text class="mission-text">{{mission}}</text>
+    </view>
+  </view>
+
+  <cs-float />
+</view>

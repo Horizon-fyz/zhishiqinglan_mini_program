@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="user-section">
+    <view class="user-info">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{userInfo.avatarUrl || defaultAvatar}}" mode="aspectFill" />
+        <view class="avatar-edit">更换头像</view>
+      </button>
+      <input class="nickname-input" type="nickname" placeholder="点击设置昵称"
+             placeholder-class="nickname-placeholder"
+             value="{{userInfo.nickName || ''}}" bindblur="onNicknameInput" />
+    </view>
+  </view>
+
+  <view class="booking-section">
+    <view class="section-header">
+      <text class="section-title">我的预约</text>
+    </view>
+    <view class="booking-list" wx:if="{{bookingList.length > 0}}">
+      <view class="booking-item" wx:for="{{bookingList}}" wx:key="_id" bindtap="viewBookingDetail" data-index="{{index}}">
+        <view class="booking-info">
+          <text class="booking-location">{{item.location}}</text>
+          <text class="booking-time">{{item.itemTime}}</text>
+        </view>
+        <view class="booking-status {{item.status === '已完成' ? 'status-done' : (item.status === '已处理' ? 'status-processed' : 'status-pending')}}">
+          {{item.status}}
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text>暂无预约记录</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToAdmin">
+      <text class="menu-icon">📊</text>
+      <text class="menu-text">管理后台</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToContact">
+      <text class="menu-icon">📞</text>
+      <text class="menu-text">联系客服</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToHelp">
+      <text class="menu-icon">❓</text>
+      <text class="menu-text">帮助中心</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+    <button class="openid-btn" bindtap="showOpenid">查看OpenID</button>
+  </view>
+
+  <cs-float />
+</view>

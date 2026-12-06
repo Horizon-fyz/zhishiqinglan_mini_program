@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "cs-float": "../../components/cs-float/cs-float"
+  },
+  "navigationBarTitleText": "智拾清澜"
+}

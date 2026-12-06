@@ -1,0 +1,146 @@
+<view class="container">
+  <!-- 顶部轮播：圆角卡片 -->
+  <view class="hero">
+    <swiper class="banner" autoplay interval="3000" circular bindchange="onBannerChange">
+      <swiper-item wx:for="{{bannerList}}" wx:key="id">
+        <view class="banner-item">
+          <image mode="aspectFill" src="{{item.image}}" />
+          <view class="banner-overlay"></view>
+          <view class="bubble b1"></view>
+          <view class="bubble b2"></view>
+          <view class="bubble b3"></view>
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 指示点 -->
+  <view class="indicator-dots">
+    <view wx:for="{{bannerList}}" wx:key="id" class="dot {{currentBanner === index ? 'active' : ''}}"></view>
+  </view>
+
+  <!-- 标语（长按3秒=彩蛋视频；连点5次=水下世界） -->
+  <view class="slogan-card" bindtouchstart="triggerSonarStart" bindtouchend="triggerSonarEnd" bindtouchcancel="triggerSonarEnd" bindtap="onSloganTap">
+    <text class="slogan-main">智拾清澜</text>
+    <text class="slogan-sub">低成本、低风险、全水域，让水下打捞不再难</text>
+    <text class="slogan-team">深圳市第二高级中学创客团队</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="btn-primary" bindtap="goToBooking">立即预约打捞</button>
+    <button class="btn-secondary" bindtap="callUs">电话联系我们</button>
+  </view>
+
+  <!-- 数据卡片 -->
+  <view class="stats-section">
+    <view class="stats-card" wx:for="{{statsList}}" wx:key="label" wx:for-index="si">
+      <text class="stats-value"><text wx:if="{{statsNums[si].pre}}">{{statsNums[si].pre}}</text>{{statsNums[si].n}}{{statsNums[si].post}}</text>
+      <text class="stats-unit">{{item.unit}}</text>
+      <text class="stats-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 项目宣传片（云端视频，点击播放） -->
+  <view class="card promo-section" bindtap="playPromoVideo">
+    <view class="promo-cover">
+      <image class="promo-cover-img" mode="aspectFill" src="/pages/images/banner3.jpg" />
+      <view class="promo-mask"></view>
+      <view class="promo-play">
+        <view class="promo-play-icon"></view>
+      </view>
+    </view>
+    <view class="promo-info">
+      <view class="promo-title-row">
+        <text class="promo-title">项目宣传片</text>
+        <view class="promo-badge">VIBE</view>
+      </view>
+      <text class="promo-desc">点击查看智拾清澜完整宣传片</text>
+    </view>
+  </view>
+
+  <!-- 推荐案例 -->
+  <view class="card case-section" bindtap="viewCaseDetail">
+    <view class="case-header">
+      <text class="case-title">推荐案例</text>
+    </view>
+    <view class="case-content">
+      <image class="case-image" mode="aspectFill" src="{{caseStudy.image}}" />
+      <view class="case-info">
+        <text class="case-name">{{caseStudy.title}}</text>
+        <text class="case-desc">{{caseStudy.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 媒体报道 -->
+  <view class="card media-section">
+    <view class="media-header">
+      <text class="media-title">媒体报道</text>
+    </view>
+    <view class="media-cover" bindtap="previewMediaImage">
+      <image class="media-cover-image" mode="aspectFill" src="{{mediaReport.coverImage}}" />
+      <view class="media-cover-mask">
+        <text class="media-cover-text">点击查看大图</text>
+      </view>
+    </view>
+    <view class="media-info">
+      <view class="media-source-tag">
+        <text class="media-source">{{mediaReport.source}}</text>
+      </view>
+      <text class="media-name">{{mediaReport.title}}</text>
+      <text class="media-desc">{{mediaReport.desc}}</text>
+      <view class="media-link-row" bindtap="openMediaReport">
+        <text class="media-link-icon">📺</text>
+        <text class="media-link-text">观看完整报道</text>
+        <text class="media-link-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学术成果入口 -->
+  <view class="paper-entry" bindtap="goToPaper">
+    <view class="paper-entry-glow"></view>
+    <view class="paper-entry-icon">🎓</view>
+    <view class="paper-entry-info">
+      <view class="paper-entry-title-row">
+        <text class="paper-entry-title">{{paperEntry.title}}</text>
+        <view class="paper-entry-badge">{{paperEntry.badge}}</view>
+      </view>
+      <text class="paper-entry-desc">{{paperEntry.desc}}</text>
+    </view>
+    <view class="paper-entry-arrow">›</view>
+  </view>
+
+  <!-- 项目宣传片播放层 -->
+  <view class="promo-overlay" wx:if="{{promoShow}}" catchtap="closePromoVideo">
+    <video class="promo-video" wx:if="{{promoVideoUrl}}" src="{{promoVideoUrl}}" autoplay controls
+           object-fit="contain" binderror="onPromoVideoError" />
+    <text class="promo-error" wx:if="{{promoError}}">{{promoError}}</text>
+    <view class="promo-close" catchtap="closePromoVideo">✕</view>
+  </view>
+
+  <!-- 彩蛋：按住标语 3 秒弹出隐藏视频，播放完自动退出 -->
+  <view class="video-overlay" wx:if="{{videoShow}}" catchtap="closeEggVideo">
+    <video class="egg-video" src="/pages/images/egg-video.mp4" autoplay controls
+           bindended="closeEggVideo" binderror="onEggVideoError" object-fit="contain" />
+  </view>
+
+  <!-- 彩蛋：连点 5 次标语触发水下世界（动画期间点击不退出，播放完自动淡出） -->
+  <view class="underwater-overlay {{underwaterLeaving ? 'ub-leaving' : ''}}" wx:if="{{underwaterShow}}">
+    <view class="ub-bubble ub1"></view>
+    <view class="ub-bubble ub2"></view>
+    <view class="ub-bubble ub3"></view>
+    <view class="ub-bubble ub4"></view>
+    <view class="ub-bubble ub5"></view>
+    <view class="ub-bubble ub6"></view>
+    <view class="ub-sub"></view>
+    <view class="ub-text-wrap">
+      <text class="ub-title">🌊 智拾清澜</text>
+      <text class="ub-subtitle">科技赋能打捞，清澜守护心安</text>
+    </view>
+  </view>
+
+  <cs-float />
+</view>

@@ -1,0 +1,128 @@
+<view class="container">
+  <view class="form-section">
+    <view class="form-header">
+      <text class="form-title">水下打捞服务预约</text>
+      <text class="form-tip">我们会在24小时内联系您，请填写准确信息</text>
+    </view>
+
+    <view class="weather-section" wx:if="{{weatherChecked}}">
+      <view class="weather-card" wx:if="{{weatherWarning}}" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);">
+        <view class="weather-icon">⚠️</view>
+        <view class="weather-content">
+          <text class="weather-title">天气预警</text>
+          <text class="weather-desc">{{weatherWarning}}</text>
+        </view>
+      </view>
+      <view class="weather-card safe" wx:else>
+        <view class="weather-icon">✅</view>
+        <view class="weather-content">
+          <text class="weather-title">天气条件正常</text>
+          <text class="weather-desc">{{weatherInfo.city}} · {{weatherInfo.temperature}}°C · {{weatherInfo.weather}} · {{weatherInfo.windLevel}}级{{weatherInfo.windDirection}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">姓名 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入您的姓名" value="{{name}}" bindinput="onNameChange" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">联系电话 <text class="required">*</text></view>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号码" value="{{phone}}" bindinput="onPhoneChange" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">落水地点 <text class="required">*</text></view>
+      <view class="location-row">
+        <input class="form-input location-input" placeholder="请输入或选择位置" value="{{location}}" bindinput="onLocationChange" />
+        <button class="location-btn" bindtap="chooseLocation">选择地址</button>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">掉落物品类型 <text class="required">*</text></view>
+      <picker class="picker-field" mode="selector" range="{{itemTypes}}" bindchange="onItemTypeChange">
+        <view class="picker-value {{itemType ? '' : 'placeholder'}}">
+          {{itemType || '请选择物品类型'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">落水时间 <text class="required">*</text></view>
+      <picker class="picker-field" mode="date" bindchange="onItemTimeChange">
+        <view class="picker-value {{itemTime ? '' : 'placeholder'}}">
+          {{itemTime || '请选择落水时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">物品描述</view>
+      <textarea class="form-textarea" placeholder="请描述物品细节（颜色、品牌等）" value="{{itemDesc}}" bindinput="onItemDescChange" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">现场照片</view>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{images}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="image-remove" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="image-add" bindtap="chooseImage" wx:if="{{images.length < 3}}">
+          <text>+</text>
+          <text class="image-tip">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">现场视频 <text class="tip">(限100MB以内)</text></view>
+      <view class="video-section">
+        <view class="video-item" wx:if="{{video}}">
+          <video src="{{video}}" class="video-preview" show-center-play-btn controls />
+          <view class="video-remove" bindtap="removeVideo">×</view>
+        </view>
+        <view class="video-add" bindtap="chooseVideo" wx:if="{{!video}}">
+          <text>+</text>
+          <text class="video-tip">添加视频</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="privacy-section">
+      <checkbox-group bindchange="onPrivacyChange">
+        <label class="privacy-label">
+          <checkbox value="agree" color="#0E6E9E" />
+          <text class="privacy-text">我已阅读并同意</text>
+          <text class="privacy-link" bindtap="openAgreement">《用户服务协议》</text>
+          <text class="privacy-text">和</text>
+          <text class="privacy-link" bindtap="openPrivacy">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <button class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="submitForm">提交预约</button>
+  </view>
+
+  <!-- 彩蛋：预约成功水泡庆祝 -->
+  <view class="celebrate-overlay" wx:if="{{celebrate}}" catchtap="closeCelebrate">
+    <view class="bk-bubble bk1"></view>
+    <view class="bk-bubble bk2"></view>
+    <view class="bk-bubble bk3"></view>
+    <view class="bk-bubble bk4"></view>
+    <view class="bk-bubble bk5"></view>
+    <view class="bk-bubble bk6"></view>
+    <view class="bk-bubble bk7"></view>
+    <view class="bk-sub"></view>
+    <view class="bk-text-wrap">
+      <text class="bk-title">🎉 预约成功！</text>
+      <text class="bk-subtitle">我们将在24小时内联系您</text>
+      <view class="bk-badge">
+        <text class="bk-badge-text">已收到您的打捞需求</text>
+      </view>
+    </view>
+    <view class="bk-hint">点击任意处返回</view>
+  </view>
+</view>

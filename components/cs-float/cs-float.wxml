@@ -1,0 +1,17 @@
+<movable-area class="cs-area">
+  <!-- 拖尾粒子：新点小贴球，旧点变大变淡直至消失 -->
+  <view class="cs-trail" wx:for="{{trails}}" wx:key="born"
+        style="left: {{item.x}}px; top: {{item.y}}px; width: {{18 + (1 - item.opacity) * 30}}rpx; height: {{18 + (1 - item.opacity) * 30}}rpx; opacity: {{item.opacity}};">
+  </view>
+
+  <movable-view class="cs-ball" direction="all" x="{{x}}" y="{{y}}"
+                bindchange="onMove" catchtap="onTap">
+    <view class="cs-glow"></view>
+    <view class="cs-ball-inner">
+      <view class="cs-shine"></view>
+      <view class="cs-icon">
+        <view class="cs-icon-tail"></view>
+      </view>
+    </view>
+  </movable-view>
+</movable-area>
