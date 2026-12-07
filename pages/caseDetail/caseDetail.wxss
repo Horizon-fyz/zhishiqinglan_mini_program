@@ -1,0 +1,151 @@
+/* ===== 科技深海风 · 案例详情 ===== */
+.container {
+  min-height: 100vh;
+  background-color: #EAF5F8;
+}
+
+.case-header {
+  width: 100%;
+  height: 400rpx;
+  padding: 24rpx 24rpx 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.case-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 28rpx;
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.18);
+}
+
+.case-info {
+  padding: 30rpx;
+  background: #ffffff;
+  margin: -40rpx 24rpx 24rpx;
+  border-radius: 28rpx;
+  position: relative;
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.10);
+}
+
+.case-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #233a52;
+  margin-bottom: 30rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid rgba(14, 110, 158, 0.12);
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #6b8798;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #233a52;
+  font-weight: 500;
+}
+
+.section {
+  margin-top: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0A3D7A;
+  margin-bottom: 20rpx;
+  position: relative;
+  padding-left: 24rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #0A3D7A, #00E0C6);
+  border-radius: 4rpx;
+}
+
+.section-content {
+  font-size: 28rpx;
+  color: #5c7486;
+  line-height: 1.8;
+  display: block;
+}
+
+.step-list {
+  margin-top: 20rpx;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30rpx;
+}
+
+.step-num {
+  width: 48rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #0A3D7A 0%, #00C2B2 100%);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  box-shadow: 0 6rpx 14rpx rgba(10, 61, 122, 0.3);
+}
+
+.step-info {
+  flex: 1;
+}
+
+.step-title {
+  font-size: 28rpx;
+  color: #233a52;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.step-desc {
+  font-size: 26rpx;
+  color: #6b8798;
+  display: block;
+}
+
+.book-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
+  color: #ffffff;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40rpx;
+  border: none;
+  box-shadow: 0 10rpx 24rpx rgba(10, 61, 122, 0.35);
+}
+
+.book-btn::after {
+  border: none;
+}

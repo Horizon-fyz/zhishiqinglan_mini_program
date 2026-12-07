@@ -87,7 +87,7 @@ page {
 
 .photo-caption-text {
   font-size: 24rpx;
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 /* 通用区块 */
@@ -172,7 +172,7 @@ page {
 
 .author-label {
   font-size: 22rpx;
-  color: #9db4c4;
+  color: #6b8798;
   margin-bottom: 8rpx;
 }
 
@@ -207,7 +207,7 @@ page {
 
 .info-label {
   font-size: 22rpx;
-  color: #9db4c4;
+  color: #6b8798;
   margin-bottom: 6rpx;
 }
 
@@ -259,7 +259,7 @@ page {
 
 .indexed-desc {
   font-size: 24rpx;
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 /* 会议官网 */

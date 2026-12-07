@@ -1,9 +1,14 @@
+const api = require('../../utils/api.js');
+const { ACTIVE_STATUSES, decorateList, CONTACT } = require('../../utils/constants.js');
+
 Page({
   data: {
+    activeBooking: null,
+    activeLoading: false,
     bannerList: [
       { id: 1, image: '/pages/images/banner1.jpeg', title: '产品实拍图' },
       { id: 2, image: '/pages/images/banner2.jpg', title: '团队测试图' },
-      { id: 3, image: '/pages/images/banner3.jpg', title: '项目宣传图' }
+      { id: 3, image: '/pages/images/team.jpg', title: '项目宣传图' }
     ],
     currentBanner: 0,
     videoShow: false,
@@ -43,30 +48,57 @@ Page({
       currentBanner: e.detail.current
     });
   },
+  onShow() {
+    this.loadActiveBooking();
+  },
+  async loadActiveBooking() {
+    this.setData({ activeLoading: true });
+    try {
+      const result = await api.get('/bookings/mine');
+      if (result && result.success) {
+        const list = decorateList(result.data || []);
+        const activeBooking = list.find((item) => ACTIVE_STATUSES.includes(item.status)) || null;
+        if (activeBooking) {
+          activeBooking.itemTimeText = String(activeBooking.itemTime || '').slice(0, 10);
+        }
+        this.setData({ activeBooking, activeLoading: false });
+        return;
+      }
+      this.setData({ activeLoading: false });
+    } catch (err) {
+      this.setData({ activeLoading: false });
+    }
+  },
+  goToActiveBooking() {
+    const booking = this.data.activeBooking;
+    if (!booking) return;
+    wx.setStorageSync('currentBooking', booking);
+    wx.navigateTo({
+      url: '/pages/bookingDetail/bookingDetail?mode=user&id=' + booking._id
+    });
+  },
+  goToMyBookings() {
+    wx.switchTab({ url: '/pages/profile/profile' });
+  },
   onReady() {
     // 统计数字滚动：从 from 滚到 target（含 5→0 的回落效果）
-    const total = 20; // 20 次 tick × 50ms ≈ 1 秒
+    const total = 10; // 10 次 tick × 90ms ≈ 0.9 秒
     let tick = 0;
     const timer = this._statsTimer = setInterval(() => {
       tick++;
-      const nums = this.data.statsNums.map(item => ({
-        pre: item.pre,
-        post: item.post,
-        from: item.from,
-        target: item.target,
-        n: item.target + Math.round((item.from - item.target) * (total - tick) / total)
-      }));
-      this.setData({ statsNums: nums });
+      const updates = {};
+      this.data.statsNums.forEach((item, i) => {
+        const n = tick >= total
+          ? item.target
+          : item.target + Math.round((item.from - item.target) * (total - tick) / total);
+        if (n !== item.n) updates['statsNums[' + i + '].n'] = n;
+      });
+      if (Object.keys(updates).length) this.setData(updates);
       if (tick >= total) {
         clearInterval(timer);
         this._statsTimer = null;
-        this.setData({
-          statsNums: this.data.statsNums.map(item => ({
-            pre: item.pre, post: item.post, from: item.from, target: item.target, n: item.target
-          }))
-        });
       }
-    }, 50);
+    }, 90);
   },
   // 彩蛋：按住标语 3 秒触发隐藏视频播放（播放完自动退出）
   triggerSonarStart() {
@@ -85,8 +117,6 @@ Page({
   },
   // 关闭彩蛋视频（播放完自动调用，或点遮罩关闭）
   closeEggVideo() {
-    if (this._eggCloseTimer) clearTimeout(this._eggCloseTimer);
-    if (this._eggVideoCtx) this._eggVideoCtx.stop();
     this.setData({ videoShow: false });
   },
   // 视频加载失败：不自动关闭，便于排查
@@ -121,7 +151,6 @@ Page({
     if (this._underwaterTimer) clearTimeout(this._underwaterTimer);
     if (this._underwaterHideTimer) clearTimeout(this._underwaterHideTimer);
     if (this._sonarTimer) clearTimeout(this._sonarTimer);
-    if (this._eggCloseTimer) clearTimeout(this._eggCloseTimer);
   },
   goToBooking() {
     wx.navigateTo({
@@ -135,12 +164,12 @@ Page({
   },
   callUs() {
     wx.makePhoneCall({
-      phoneNumber: '19874336610'
+      phoneNumber: CONTACT.phone
     });
   },
   viewCaseDetail() {
     wx.navigateTo({
-      url: '/pages/case/case'
+      url: '/pages/caseDetail/caseDetail?id=shenzhen-bay'
     });
   },
   previewMediaImage() {

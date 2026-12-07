@@ -1,3 +1,5 @@
+const { CONTACT } = require('../../utils/constants.js');
+
 Page({
   data: {
     faqs: [
@@ -7,7 +9,7 @@ Page({
       },
       {
         question: '多久能响应？',
-        answer: '接到预约后，我们通常会在24小时内与您联系确认，并尽快安排人员前往现场；具体到达时间以沟通结果为准。'
+        answer: '提交预约后，我们通常会在 24 小时内与您联系确认；深圳市内到达现场的时间以电话沟通结果为准。'
       },
       {
         question: '打捞成功率如何？',
@@ -34,11 +36,7 @@ Page({
         answer: '打捞成功后，我们会第一时间与您联系，当面归还物品。您也可以选择快递邮寄（邮费到付）。'
       }
     ],
-    contactInfo: {
-      phone: '19874336610',
-      email: '2104540676@qq.com',
-      workingHours: '周一至周日 9:00-21:00'
-    },
+    contactInfo: CONTACT,
     // 当前展开的 FAQ 索引，-1 表示全部收起
     openFaq: 0
   },
@@ -54,6 +52,20 @@ Page({
   goToBooking() {
     wx.navigateTo({
       url: '/pages/booking/booking'
+    });
+  },
+  copyEmail() {
+    wx.setClipboardData({
+      data: this.data.contactInfo.email,
+      success: () => {
+        wx.hideToast();
+        wx.showToast({ title: '邮箱已复制', icon: 'none' });
+      }
+    });
+  },
+  goToCsChat() {
+    wx.navigateTo({
+      url: '/pages/csChat/csChat?mode=user'
     });
   }
 });

@@ -8,7 +8,7 @@ page {
 
 .container {
   background: var(--ocean-bg);
-  padding-bottom: 60rpx;
+  padding-bottom: 200rpx;
 }
 
 /* ===== 团队介绍 ===== */
@@ -267,7 +267,7 @@ page {
   display: block;
   text-align: center;
   font-size: 22rpx;
-  color: #9db4c4;
+  color: #6b8798;
   margin-top: 10rpx;
 }
 

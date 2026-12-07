@@ -31,7 +31,7 @@ page {
 }
 
 .arrow {
-  color: #9db4c4;
+  color: #6b8798;
   font-size: 24rpx;
 }
 
@@ -97,7 +97,7 @@ page {
 
 .stat-label {
   font-size: 22rpx;
-  color: #9db4c4;
+  color: #6b8798;
   margin-top: 8rpx;
 }
 
@@ -145,7 +145,7 @@ page {
 
 .cs-entry-desc {
   font-size: 22rpx;
-  color: #9db4c4;
+  color: #6b8798;
   margin-top: 6rpx;
 }
 
@@ -176,7 +176,7 @@ page {
 .loading {
   text-align: center;
   padding: 48rpx;
-  color: #9db4c4;
+  color: #6b8798;
   font-size: 28rpx;
 }
 
@@ -242,7 +242,7 @@ page {
 
 .info-row .label {
   font-size: 26rpx;
-  color: #9db4c4;
+  color: #6b8798;
   width: 140rpx;
 }
 
@@ -279,7 +279,7 @@ page {
 .empty-state {
   text-align: center;
   padding: 80rpx 0;
-  color: #9db4c4;
+  color: #6b8798;
   font-size: 28rpx;
 }
 
@@ -340,7 +340,7 @@ page {
 
 .auth-desc {
   font-size: 26rpx;
-  color: #9db4c4;
+  color: #6b8798;
   margin-bottom: 48rpx;
 }
 
@@ -394,4 +394,306 @@ page {
 
 .auth-btn::after {
   border: none;
+}
+
+/* ===== 新版筛选工具栏 ===== */
+.toolbar {
+  background: #ffffff;
+  margin: 24rpx 32rpx 0;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.08);
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  background: #f2fafc;
+  border: 2rpx solid rgba(0, 194, 178, 0.25);
+  border-radius: 38rpx;
+  padding: 0 24rpx;
+}
+
+.search-icon {
+  font-size: 32rpx;
+  color: #0E6E9E;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #233a52;
+}
+
+.search-clear {
+  font-size: 36rpx;
+  color: #8a94a6;
+  padding: 0 8rpx;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.date-chip {
+  min-width: 180rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  background: #f2fafc;
+  border: 2rpx solid rgba(14, 110, 158, 0.18);
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #8a94a6;
+}
+
+.date-chip.filled {
+  color: #0E6E9E;
+  border-color: rgba(14, 110, 158, 0.45);
+}
+
+.date-sep {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+
+.date-clear {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: #E64340;
+}
+
+/* ===== 状态分栏 ===== */
+.status-tabs {
+  white-space: nowrap;
+  margin: 20rpx 24rpx 0;
+  width: auto;
+}
+
+.status-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-right: 16rpx;
+  padding: 14rpx 26rpx;
+  background: #ffffff;
+  border: 2rpx solid rgba(14, 110, 158, 0.12);
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #5c7486;
+  box-shadow: 0 4rpx 12rpx rgba(7, 43, 92, 0.04);
+}
+
+.status-tab.active {
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.tab-count {
+  font-size: 20rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  text-align: center;
+  border-radius: 15rpx;
+  background: rgba(14, 110, 158, 0.12);
+  color: #0E6E9E;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+}
+
+.status-tab.active .tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 32rpx 0;
+}
+
+.summary-text {
+  font-size: 24rpx;
+  color: #6b8798;
+}
+
+.summary-refresh {
+  font-size: 24rpx;
+  color: #0E6E9E;
+}
+
+/* ===== 咨询入口图标 ===== */
+.cs-entry-bubble {
+  position: relative;
+  width: 36rpx;
+  height: 30rpx;
+  border: 3rpx solid #ffffff;
+  border-radius: 8rpx;
+}
+
+.cs-entry-bubble::after {
+  content: '';
+  position: absolute;
+  left: 7rpx;
+  bottom: -9rpx;
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-top: 8rpx solid #ffffff;
+}
+
+/* ===== 加载骨架 ===== */
+.loading {
+  padding: 8rpx 32rpx;
+}
+
+.skeleton-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-line {
+  height: 22rpx;
+  border-radius: 11rpx;
+  margin-bottom: 16rpx;
+  background: linear-gradient(90deg, #eef4f8 25%, #e3edf3 50%, #eef4f8 75%);
+  background-size: 200% 100%;
+  animation: adminShine 1.4s ease-in-out infinite;
+}
+
+.skeleton-line:last-child {
+  margin-bottom: 0;
+}
+
+.w40 { width: 40%; }
+.w60 { width: 60%; }
+.w80 { width: 80%; }
+
+@keyframes adminShine {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ===== 新版卡片 ===== */
+.name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.booking-no {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+
+.status-contacted,
+.status-scheduled {
+  background: rgba(14, 110, 158, 0.12);
+  color: #0E6E9E;
+}
+
+.status-in_progress {
+  background: rgba(0, 194, 178, 0.14);
+  color: #00A88A;
+}
+
+.status-completed {
+  background: rgba(0, 168, 138, 0.12);
+  color: #00A88A;
+}
+
+.status-cancelled {
+  background: rgba(138, 148, 166, 0.14);
+  color: #7a8798;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  flex: 0 0 auto;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 24rpx;
+  border-radius: 30rpx;
+  background: #f2fafc;
+  color: #0E6E9E;
+  border: 2rpx solid rgba(14, 110, 158, 0.18);
+  font-size: 24rpx;
+}
+
+.mini-btn::after {
+  border: none;
+}
+
+.mini-btn.primary {
+  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.load-more {
+  text-align: center;
+  padding: 24rpx 0 40rpx;
+  font-size: 24rpx;
+  color: #8a94a6;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 40rpx;
+  color: #6b8798;
+}
+
+.empty-icon {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: rgba(14, 110, 158, 0.08);
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.empty-icon::before {
+  content: '';
+  position: absolute;
+  left: 32rpx;
+  top: 38rpx;
+  width: 48rpx;
+  height: 32rpx;
+  border: 4rpx solid #0E6E9E;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #233a52;
+}
+
+.empty-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8a94a6;
 }

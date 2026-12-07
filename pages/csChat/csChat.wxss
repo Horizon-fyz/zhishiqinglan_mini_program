@@ -217,7 +217,7 @@ page {
 }
 
 .msg-time {
-  color: #9AA7B8;
+  color: #6B7A8C;
   font-size: 20rpx;
   margin-top: 6rpx;
 }
@@ -248,7 +248,7 @@ page {
 }
 
 .input-placeholder {
-  color: #9AA7B8;
+  color: #6B7A8C;
 }
 
 .send-btn {
@@ -270,4 +270,167 @@ page {
 
 .send-disabled {
   opacity: 0.5;
+}
+
+.plus-btn {
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #EAF5F8;
+  color: #0E6E9E;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 加载更早 ===== */
+.load-older {
+  text-align: center;
+  padding: 12rpx 0 20rpx;
+  font-size: 22rpx;
+  color: #0E6E9E;
+}
+
+/* ===== 首次进入快捷问题 ===== */
+.quick-welcome {
+  margin: 12rpx 32rpx 28rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 43, 92, 0.06);
+}
+
+.welcome-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #233a52;
+}
+
+.welcome-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6B7A8C;
+  line-height: 1.5;
+}
+
+.welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+
+.quick-chip {
+  padding: 12rpx 22rpx;
+  background: #EAF5F8;
+  border: 1rpx solid rgba(14, 110, 158, 0.2);
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  color: #0E6E9E;
+}
+
+/* ===== 图片与位置消息 ===== */
+.msg-image {
+  max-width: 420rpx;
+  border-radius: 18rpx;
+  background: #D7E7EC;
+}
+
+.msg-location {
+  width: 400rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1rpx solid #D7E7EC;
+  border-radius: 18rpx;
+  padding: 20rpx;
+}
+
+.loc-title {
+  display: block;
+  font-size: 26rpx;
+  color: #233a52;
+  line-height: 1.5;
+}
+
+.loc-tip {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #0E6E9E;
+}
+
+/* ===== 新消息提示 ===== */
+.new-msg-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(180rpx + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 10rpx 26rpx;
+  border-radius: 28rpx;
+  background: #0E6E9E;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  box-shadow: 0 8rpx 20rpx rgba(10, 61, 122, 0.3);
+}
+
+/* ===== 管理端快捷回复 ===== */
+.quick-reply-bar {
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12rpx 24rpx;
+  background: #FFFFFF;
+  border-top: 1rpx solid #D7E7EC;
+  white-space: nowrap;
+}
+
+.quick-reply {
+  display: inline-block;
+  margin-right: 12rpx;
+  padding: 12rpx 22rpx;
+  background: #EAF5F8;
+  border-radius: 28rpx;
+  font-size: 22rpx;
+  color: #0E6E9E;
+}
+
+/* ===== 附件面板 ===== */
+.action-panel {
+  flex-shrink: 0;
+  display: flex;
+  gap: 48rpx;
+  padding: 24rpx 40rpx;
+  background: #FFFFFF;
+  border-top: 1rpx solid #D7E7EC;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.action-icon {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  background: #EAF5F8;
+  color: #0E6E9E;
+  font-size: 30rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-text {
+  font-size: 22rpx;
+  color: #5c7486;
 }

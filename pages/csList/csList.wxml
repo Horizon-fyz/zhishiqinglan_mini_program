@@ -1,13 +1,29 @@
 <view class="list-page">
+  <view class="cs-toolbar">
+    <view class="cs-search">
+      <text class="cs-search-icon">⌕</text>
+      <input class="cs-search-input" value="{{keyword}}" bindinput="onSearchInput"
+             placeholder="搜索昵称或用户" placeholder-class="cs-search-placeholder" />
+      <text class="cs-search-clear" wx:if="{{keyword}}" bindtap="clearKeyword">×</text>
+    </view>
+    <view class="unread-toggle {{onlyUnread ? 'active' : ''}}" bindtap="toggleUnread">未读优先</view>
+  </view>
+
   <view class="loading" wx:if="{{loading && conversations.length === 0}}">
-    <text>加载中...</text>
+    <view class="skeleton-item" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+      <view class="skeleton-avatar"></view>
+      <view class="skeleton-main">
+        <view class="skeleton-line skeleton-line--short"></view>
+        <view class="skeleton-line"></view>
+      </view>
+    </view>
   </view>
 
   <view class="conversation-item" wx:for="{{conversations}}" wx:key="_id"
         bindtap="openChat" data-index="{{index}}">
     <view class="conv-avatar">
-      <image class="conv-avatar-img" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" />
-      <text wx:else>👤</text>
+      <image class="conv-avatar-img" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load aria-label="用户头像" />
+      <text class="conv-avatar-text" wx:else>{{item.initial}}</text>
       <view class="unread-badge" wx:if="{{item.unreadAdmin > 0}}">{{item.unreadAdmin > 99 ? '99+' : item.unreadAdmin}}</view>
     </view>
     <view class="conv-main">
@@ -23,6 +39,9 @@
   </view>
 
   <view class="empty-state" wx:if="{{!loading && conversations.length === 0}}">
-    <text>暂无用户咨询</text>
+    <view class="empty-icon"></view>
+    <text class="empty-title">暂无用户咨询</text>
+    <text class="empty-desc">用户在小程序内发起咨询后，会出现在这里</text>
+    <button class="empty-btn" bindtap="refresh">刷新列表</button>
   </view>
 </view>

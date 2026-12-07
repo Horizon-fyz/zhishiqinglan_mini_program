@@ -1,60 +1,31 @@
-<view class="container">
-  <view class="case-header">
-    <image class="case-image" mode="aspectFill" src="{{caseData.image}}" />
+<view class="case-page">
+  <view class="case-hero">
+    <text class="hero-title">真实服务案例</text>
+    <text class="hero-desc">景区、公园、河道水域的物品打捞记录</text>
   </view>
 
-  <view class="case-info">
-    <view class="case-title">{{caseData.title}}</view>
-
-    <view class="info-row">
-      <text class="info-label">服务地点</text>
-      <text class="info-value">{{caseData.location}}</text>
-    </view>
-
-    <view class="info-row">
-      <text class="info-label">服务时间</text>
-      <text class="info-value">{{caseData.date}}</text>
-    </view>
-
-    <view class="section">
-      <view class="section-title">案例描述</view>
-      <text class="section-content">{{caseData.desc}}</text>
-    </view>
-
-    <view class="section">
-      <view class="section-title">服务流程</view>
-      <view class="step-list">
-        <view class="step-item">
-          <view class="step-num">1</view>
-          <view class="step-info">
-            <text class="step-title">预约下单</text>
-            <text class="step-desc">用户通过小程序提交预约申请</text>
-          </view>
+  <view class="case-list">
+    <view class="case-card" wx:for="{{cases}}" wx:key="id"
+          bindtap="goToDetail" data-id="{{item.id}}">
+      <image class="case-cover" src="{{item.image}}" mode="aspectFill" lazy-load aria-label="案例封面" />
+      <view class="case-body">
+        <view class="case-meta">
+          <text class="case-tag">{{item.tag}}</text>
+          <text class="case-date">{{item.date}}</text>
         </view>
-        <view class="step-item">
-          <view class="step-num">2</view>
-          <view class="step-info">
-            <text class="step-title">快速响应</text>
-            <text class="step-desc">团队30分钟内到达现场</text>
-          </view>
-        </view>
-        <view class="step-item">
-          <view class="step-num">3</view>
-          <view class="step-info">
-            <text class="step-title">专业打捞</text>
-            <text class="step-desc">使用专业设备进行打捞</text>
-          </view>
-        </view>
-        <view class="step-item">
-          <view class="step-num">4</view>
-          <view class="step-info">
-            <text class="step-title">完璧归赵</text>
-            <text class="step-desc">物品完好归还用户</text>
-          </view>
+        <text class="case-title">{{item.title}}</text>
+        <text class="case-desc">{{item.desc}}</text>
+        <view class="case-footer">
+          <text class="case-location">{{item.location}}</text>
+          <text class="case-arrow">查看详情 ›</text>
         </view>
       </view>
     </view>
+  </view>
 
-    <button class="book-btn" bindtap="goToBooking">立即预约服务</button>
+  <view class="case-footer-tip">以上为部分服务案例，更多案例持续整理中</view>
+
+  <view class="case-cta">
+    <button class="btn-primary" bindtap="goToBooking">立即预约打捞</button>
   </view>
 </view>

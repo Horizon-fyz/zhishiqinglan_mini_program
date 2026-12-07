@@ -1,120 +1,271 @@
 const api = require('../../utils/api.js');
+const { STATUS, STATUS_FLOW, decorateList, decorateBooking } = require('../../utils/constants.js');
+
+const ADVANCE = {
+  pending: 'contacted',
+  contacted: 'scheduled',
+  scheduled: 'in_progress',
+  in_progress: 'completed'
+};
 
 Page({
   data: {
     bookingList: [],
-    filteredList: [],
     loading: false,
-    filterStatus: '全部',
-    filterOptions: ['全部', '待联系', '已处理', '已完成'],
-    pendingCount: 0,
-    processedCount: 0,
-    doneCount: 0,
+    loadingMore: false,
     hasPermission: false,
+    statusTabs: [],
+    activeStatus: 'all',
+    keyword: '',
+    dateFrom: '',
+    dateTo: '',
+    page: 1,
+    pageSize: 20,
+    total: 0,
+    hasMore: false,
+    counts: {},
     csUnreadCount: 0
   },
+
   onShow() {
     this.checkPermission();
+    this.startCsPolling();
   },
-  checkPermission() {
+  onHide() {
+    this.stopCsPolling();
+  },
+  onUnload() {
+    this.stopCsPolling();
+    if (this._searchTimer) clearTimeout(this._searchTimer);
+  },
+
+  async checkPermission() {
     const app = getApp();
-    app.waitForOpenid()
-      .then(() => {
-        const isAdmin = !!app.globalData.isAdmin;
-        this.setData({ hasPermission: isAdmin });
-        if (isAdmin) {
-          this.loadAllBookings();
-          this.loadCsUnread();
-        }
-      })
-      .catch(() => {
-        this.setData({ hasPermission: false });
-      });
+    try {
+      await app.waitForOpenid();
+      const isAdmin = !!app.globalData.isAdmin;
+      this.setData({ hasPermission: isAdmin });
+      if (isAdmin) {
+        this.loadBookings(true);
+        this.loadCsUnread();
+      }
+    } catch (err) {
+      this.setData({ hasPermission: false });
+    }
   },
+
+  buildTabs(counts) {
+    const safeCounts = counts || {};
+    const all = Object.keys(safeCounts).reduce((sum, key) => sum + Number(safeCounts[key] || 0), 0);
+    return [{ code: 'all', label: '全部', count: all }].concat(
+      STATUS_FLOW.concat(['cancelled']).map((code) => ({
+        code,
+        label: STATUS[code].label,
+        count: Number(safeCounts[code] || 0)
+      }))
+    );
+  },
+
+  async loadBookings(reset) {
+    if (!this.data.hasPermission) return;
+    const page = reset ? 1 : this.data.page + 1;
+    if (reset) this.setData({ loading: true });
+    else this.setData({ loadingMore: true });
+
+    try {
+      const result = await api.get('/bookings/all', {
+        status: this.data.activeStatus === 'all' ? 'all' : this.data.activeStatus,
+        keyword: this.data.keyword,
+        dateFrom: this.data.dateFrom,
+        dateTo: this.data.dateTo,
+        page,
+        pageSize: this.data.pageSize
+      });
+      const list = decorateList(result.data || []).map((item) => {
+        const next = ADVANCE[item.status];
+        return Object.assign({}, item, {
+          itemTimeText: String(item.itemTime || '').slice(0, 10),
+          nextLabel: next ? STATUS[next].label : ''
+        });
+      });
+      const merged = reset ? list : this.data.bookingList.concat(list);
+      const counts = result.counts || {};
+      this.setData({
+        bookingList: merged,
+        counts,
+        statusTabs: this.buildTabs(counts),
+        total: Number(result.total || 0),
+        hasMore: !!result.hasMore,
+        page,
+        loading: false,
+        loadingMore: false
+      });
+    } catch (err) {
+      this.setData({ loading: false, loadingMore: false });
+      wx.showToast({
+        title: err.statusCode === 403 ? '无管理员权限' : (err.message || '加载失败'),
+        icon: 'none'
+      });
+      console.error('加载预约列表失败', err);
+    }
+  },
+
+  refresh() {
+    this.loadBookings(true);
+    this.loadCsUnread();
+  },
+
+  onPullDownRefresh() {
+    if (!this.data.hasPermission) {
+      wx.stopPullDownRefresh();
+      return;
+    }
+    this.loadBookings(true).finally(() => wx.stopPullDownRefresh());
+  },
+  onReachBottom() {
+    if (this.data.hasMore && !this.data.loading && !this.data.loadingMore) {
+      this.loadBookings(false);
+    }
+  },
+
+  onStatusTab(e) {
+    const code = e.currentTarget.dataset.code;
+    if (code === this.data.activeStatus) return;
+    this.setData({ activeStatus: code });
+    this.loadBookings(true);
+  },
+
+  onSearchInput(e) {
+    this.setData({ keyword: e.detail.value.trim() });
+    if (this._searchTimer) clearTimeout(this._searchTimer);
+    this._searchTimer = setTimeout(() => this.loadBookings(true), 400);
+  },
+  clearSearch() {
+    this.setData({ keyword: '' });
+    this.loadBookings(true);
+  },
+  onDateFromChange(e) {
+    this.setData({ dateFrom: e.detail.value });
+    this.loadBookings(true);
+  },
+  onDateToChange(e) {
+    this.setData({ dateTo: e.detail.value });
+    this.loadBookings(true);
+  },
+  clearDates() {
+    this.setData({ dateFrom: '', dateTo: '' });
+    this.loadBookings(true);
+  },
+
+  viewDetail(e) {
+    const id = e.currentTarget.dataset.id;
+    const booking = this.data.bookingList.find((item) => item._id === String(id));
+    if (!booking) return;
+    wx.setStorageSync('currentBooking', booking);
+    wx.navigateTo({
+      url: '/pages/bookingDetail/bookingDetail?mode=admin&id=' + id
+    });
+  },
+
+  callCustomer(e) {
+    const phone = e.currentTarget.dataset.phone;
+    if (!phone) return;
+    wx.makePhoneCall({ phoneNumber: phone });
+  },
+
+  copyAddress(e) {
+    const address = e.currentTarget.dataset.address;
+    if (!address) return;
+    wx.setClipboardData({
+      data: address,
+      success: () => {
+        wx.hideToast();
+        wx.showToast({ title: '地址已复制', icon: 'none' });
+      }
+    });
+  },
+
+  openMap(e) {
+    const { lat, lng, address } = e.currentTarget.dataset;
+    if (!lat || !lng) {
+      wx.showToast({ title: '该预约没有坐标，请复制地址', icon: 'none' });
+      return;
+    }
+    wx.openLocation({
+      latitude: Number(lat),
+      longitude: Number(lng),
+      name: address || '落水点',
+      scale: 18
+    });
+  },
+
+  quickAdvance(e) {
+    const { id, status } = e.currentTarget.dataset;
+    const next = ADVANCE[status];
+    if (!id || !next) return;
+    wx.showModal({
+      title: '更新状态',
+      content: '将预约状态更新为「' + STATUS[next].label + '」？',
+      success: (res) => {
+        if (!res.confirm) return;
+        this.patchStatus(id, next);
+      }
+    });
+  },
+
+  async patchStatus(id, status) {
+    wx.showLoading({ title: '更新中...', mask: true });
+    try {
+      const result = await api.patch('/bookings/' + id + '/status', { status });
+      wx.hideLoading();
+      if (result && result.success) {
+        const updated = decorateBooking(result.data);
+        const list = this.data.bookingList.map((item) => (item._id === updated._id ? updated : item));
+        this.setData({ bookingList: list });
+        wx.showToast({ title: '状态已更新', icon: 'success' });
+        this.loadBookings(true);
+      } else {
+        wx.showToast({ title: (result && result.message) || '更新失败', icon: 'none' });
+      }
+    } catch (err) {
+      wx.hideLoading();
+      wx.showToast({ title: (err && err.message) || '更新失败', icon: 'none' });
+    }
+  },
+
+  async loadCsUnread() {
+    if (!this.data.hasPermission) return;
+    try {
+      const result = await api.get('/cs/conversations');
+      if (result && result.success) {
+        const total = (result.data || []).reduce((sum, c) => sum + (c.unreadAdmin || 0), 0);
+        if (total !== this.data.csUnreadCount) this.setData({ csUnreadCount: total });
+      }
+    } catch (err) {
+      console.error('加载咨询未读数失败', err);
+    }
+  },
+
+  startCsPolling() {
+    this.stopCsPolling();
+    this._csTimer = setInterval(() => this.loadCsUnread(), 15000);
+  },
+  stopCsPolling() {
+    if (this._csTimer) {
+      clearInterval(this._csTimer);
+      this._csTimer = null;
+    }
+  },
+
+  goToCsList() {
+    wx.navigateTo({ url: '/pages/csList/csList' });
+  },
+
   goBack() {
     wx.navigateBack({
       fail() {
         wx.switchTab({ url: '/pages/profile/profile' });
       }
     });
-  },
-  async loadAllBookings() {
-    if (!this.data.hasPermission) return;
-    this.setData({ loading: true });
-    try {
-      const result = await api.get('/bookings/all');
-      if (result.success) {
-        const list = result.data || [];
-        this.setData({
-          bookingList: list,
-          loading: false,
-          pendingCount: list.filter(item => item.status === '待联系').length,
-          processedCount: list.filter(item => item.status === '已处理').length,
-          doneCount: list.filter(item => item.status === '已完成').length
-        });
-        this.applyFilter();
-      } else {
-        this.setData({ loading: false });
-        wx.showToast({
-          title: result.message || '加载失败',
-          icon: 'none'
-        });
-      }
-    } catch (err) {
-      this.setData({ loading: false });
-      wx.showToast({
-        title: err.statusCode === 403 ? '无管理员权限' : '加载失败',
-        icon: 'none'
-      });
-      console.error('加载预约列表失败', err);
-    }
-  },
-  onFilterChange(e) {
-    const index = e.detail.value;
-    this.setData({ filterStatus: this.data.filterOptions[index] });
-    this.applyFilter();
-  },
-  applyFilter() {
-    const { bookingList, filterStatus } = this.data;
-    if (filterStatus === '全部') {
-      this.setData({ filteredList: bookingList });
-    } else {
-      this.setData({
-        filteredList: bookingList.filter(item => item.status === filterStatus)
-      });
-    }
-  },
-  viewDetail(e) {
-    const index = e.currentTarget.dataset.index;
-    const list = this.data.filteredList;
-    if (index < 0 || index >= list.length) return;
-    wx.setStorageSync('currentBooking', list[index]);
-    wx.navigateTo({
-      url: '/pages/bookingDetail/bookingDetail?mode=admin'
-    });
-  },
-  async loadCsUnread() {
-    if (!this.data.hasPermission) return;
-    try {
-      const result = await api.get('/cs/conversations');
-      if (result.success) {
-        const list = result.data || [];
-        const total = list.reduce((sum, c) => sum + (c.unreadAdmin || 0), 0);
-        this.setData({ csUnreadCount: total });
-      }
-    } catch (err) {
-      console.error('加载咨询未读数失败', err);
-    }
-  },
-  goToCsList() {
-    wx.navigateTo({
-      url: '/pages/csList/csList'
-    });
-  },
-  async onPullDownRefresh() {
-    if (this.data.hasPermission) {
-      await this.loadAllBookings();
-    }
-    wx.stopPullDownRefresh();
   }
 });

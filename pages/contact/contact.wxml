@@ -3,28 +3,49 @@
     <view class="section-title">联系方式</view>
     <view class="contact-list">
       <view class="contact-item">
-        <text class="contact-label">项目负责人</text>
-        <text class="contact-value">{{contactInfo.leader}}</text>
+        <view class="contact-main">
+          <text class="contact-label">项目负责人</text>
+          <text class="contact-value">{{contactInfo.leader}}</text>
+        </view>
       </view>
-      <view class="contact-item" bindtap="callLeader">
-        <text class="contact-label">联系电话</text>
-        <text class="contact-value phone">{{contactInfo.phone}}</text>
+      <view class="contact-item contact-item--tap" bindtap="callLeader">
+        <view class="contact-main">
+          <text class="contact-label">联系电话</text>
+          <text class="contact-value phone">{{contactInfo.phone}}</text>
+        </view>
+        <text class="contact-action">拨打 ›</text>
       </view>
-      <view class="contact-item">
-        <text class="contact-label">电子邮箱</text>
-        <text class="contact-value">{{contactInfo.email}}</text>
+      <view class="contact-item contact-item--tap" bindtap="copyEmail">
+        <view class="contact-main">
+          <text class="contact-label">电子邮箱</text>
+          <text class="contact-value">{{contactInfo.email}}</text>
+        </view>
+        <text class="contact-action">复制 ›</text>
       </view>
-      <view class="contact-item">
-        <text class="contact-label">团队地址</text>
-        <text class="contact-value">{{contactInfo.address}}</text>
+      <view class="contact-item contact-item--tap" bindtap="openMap">
+        <view class="contact-main">
+          <text class="contact-label">团队地址</text>
+          <text class="contact-value">{{contactInfo.address}}</text>
+        </view>
+        <text class="contact-action">导航 ›</text>
       </view>
     </view>
+  </view>
+
+  <view class="chat-section">
+    <button class="chat-btn" bindtap="goToCsChat">
+      <view class="chat-btn-main">
+        <text class="chat-btn-title">在线咨询</text>
+        <text class="chat-btn-desc">客服在线时优先回复，也可以直接留言</text>
+      </view>
+      <text class="chat-btn-arrow">›</text>
+    </button>
   </view>
 
   <view class="qrcode-section">
     <view class="section-title">扫码联系</view>
     <view class="qrcode-wrapper">
-      <image class="qrcode" mode="aspectFit" src="{{qrCode}}" />
+      <image class="qrcode" mode="aspectFit" src="{{qrCode}}" lazy-load aria-label="联系二维码" />
       <text class="qrcode-tip">扫码添加客服，获取更多信息</text>
     </view>
   </view>
@@ -35,6 +56,4 @@
       <text>查看位置</text>
     </button>
   </view>
-
-  <cs-float />
 </view>

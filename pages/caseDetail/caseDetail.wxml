@@ -1,0 +1,39 @@
+<view class="container" wx:if="{{caseData}}">
+  <view class="case-header">
+    <image class="case-image" mode="aspectFill" src="{{caseData.image}}" aria-label="案例图片" />
+  </view>
+
+  <view class="case-info">
+    <view class="case-title">{{caseData.title}}</view>
+
+    <view class="info-row">
+      <text class="info-label">服务地点</text>
+      <text class="info-value">{{caseData.location}}</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">服务时间</text>
+      <text class="info-value">{{caseData.date}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">案例描述</view>
+      <text class="section-content">{{caseData.desc}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">服务流程</view>
+      <view class="step-list">
+        <view class="step-item" wx:for="{{steps}}" wx:key="title">
+          <view class="step-num">{{index + 1}}</view>
+          <view class="step-info">
+            <text class="step-title">{{item.title}}</text>
+            <text class="step-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="book-btn" bindtap="goToBooking">立即预约服务</button>
+  </view>
+</view>

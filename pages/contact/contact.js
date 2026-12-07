@@ -1,16 +1,30 @@
+const { CONTACT } = require('../../utils/constants.js');
+
 Page({
   data: {
-    contactInfo: {
-      leader: '汤镕彰、张昊然',
-      phone: '19874336610',
-      email: '2104540676@qq.com',
-      address: '广东省深圳市南山区深圳市第二高级中学'
-    },
+    contactInfo: CONTACT,
     qrCode: '/pages/images/erweima.png'
   },
   callLeader() {
     wx.makePhoneCall({
       phoneNumber: this.data.contactInfo.phone
+    });
+  },
+  copyEmail() {
+    wx.setClipboardData({
+      data: this.data.contactInfo.email,
+      success: () => {
+        wx.hideToast();
+        wx.showToast({
+          title: '邮箱已复制',
+          icon: 'none'
+        });
+      }
+    });
+  },
+  goToCsChat() {
+    wx.navigateTo({
+      url: '/pages/csChat/csChat?mode=user'
     });
   },
   openMap() {

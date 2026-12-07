@@ -1,20 +1,29 @@
+const { CASES, findCase } = require('../../utils/cases.js');
+
 Page({
   data: {
-    caseData: null
+    cases: CASES
   },
-  onLoad(options) {
-    const caseData = {
-      title: '深圳湾公园手机打捞',
-      location: '深圳湾公园',
-      date: '2025年5月',
-      desc: '游客手机不慎落入水中，团队接到预约后30分钟内完成打捞，手机完好无损归还失主。',
-      image: '/pages/images/case.jpg'
-    };
-    this.setData({ caseData });
+  goToDetail(e) {
+    const id = e.currentTarget.dataset.id;
+    const item = findCase(id);
+    wx.navigateTo({ url: '/pages/caseDetail/caseDetail?id=' + item.id });
   },
   goToBooking() {
-    wx.navigateTo({
-      url: '/pages/booking/booking'
-    });
+    wx.navigateTo({ url: '/pages/booking/booking' });
+  },
+  onShareAppMessage() {
+    return {
+      title: '智拾清澜 - 真实打捞服务案例',
+      desc: '景区、公园、河道水域打捞案例',
+      path: '/pages/case/case'
+    };
+  },
+  onShareTimeline() {
+    return {
+      title: '智拾清澜 - 真实打捞服务案例',
+      imageUrl: '/pages/images/case.jpg',
+      query: ''
+    };
   }
 });

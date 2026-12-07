@@ -12,39 +12,44 @@
   </view>
 
   <!-- 后台内容 -->
-  <view wx:if="{{hasPermission}}">
-    <view class="filter-section">
-      <picker mode="selector" range="{{filterOptions}}" bindchange="onFilterChange">
-        <view class="filter-btn">
-          <text>筛选：{{filterStatus}}</text>
-          <text class="arrow">▼</text>
-        </view>
-      </picker>
+  <block wx:if="{{hasPermission}}">
+    <view class="toolbar">
+      <view class="search-row">
+        <text class="search-icon">⌕</text>
+        <input class="search-input" placeholder="搜索姓名 / 电话 / 地点"
+               value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" />
+        <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</text>
+      </view>
+      <view class="date-row">
+        <picker mode="date" value="{{dateFrom}}" bindchange="onDateFromChange">
+          <view class="date-chip {{dateFrom ? 'filled' : ''}}">{{dateFrom || '开始日期'}}</view>
+        </picker>
+        <text class="date-sep">至</text>
+        <picker mode="date" value="{{dateTo}}" bindchange="onDateToChange">
+          <view class="date-chip {{dateTo ? 'filled' : ''}}">{{dateTo || '结束日期'}}</view>
+        </picker>
+        <text class="date-clear" wx:if="{{dateFrom || dateTo}}" bindtap="clearDates">清除</text>
+      </view>
     </view>
 
-    <view class="stats-bar">
-      <view class="stat-item">
-        <text class="stat-num">{{bookingList.length}}</text>
-        <text class="stat-label">总预约</text>
+    <scroll-view class="status-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="status-tab {{activeStatus === item.code ? 'active' : ''}}"
+            wx:for="{{statusTabs}}" wx:key="code"
+            bindtap="onStatusTab" data-code="{{item.code}}">
+        <text>{{item.label}}</text>
+        <text class="tab-count">{{item.count}}</text>
       </view>
-      <view class="stat-item pending">
-        <text class="stat-num">{{pendingCount}}</text>
-        <text class="stat-label">待联系</text>
-      </view>
-      <view class="stat-item processed">
-        <text class="stat-num">{{processedCount}}</text>
-        <text class="stat-label">已处理</text>
-      </view>
-      <view class="stat-item done">
-        <text class="stat-num">{{doneCount}}</text>
-        <text class="stat-label">已完成</text>
-      </view>
+    </scroll-view>
+
+    <view class="summary-row">
+      <text class="summary-text">共 {{total}} 条预约</text>
+      <text class="summary-refresh" bindtap="refresh">刷新</text>
     </view>
 
     <view class="cs-entry" bindtap="goToCsList">
       <view class="cs-entry-left">
         <view class="cs-entry-icon">
-          <text>💬</text>
+          <view class="cs-entry-bubble"></view>
         </view>
         <view class="cs-entry-info">
           <text class="cs-entry-title">用户咨询解答</text>
@@ -58,43 +63,65 @@
     </view>
 
     <view class="loading" wx:if="{{loading}}">
-      <text>加载中...</text>
+      <view class="skeleton-card" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+        <view class="skeleton-line w40"></view>
+        <view class="skeleton-line w80"></view>
+        <view class="skeleton-line w60"></view>
+      </view>
     </view>
 
     <view class="booking-list" wx:else>
-      <view class="booking-card" wx:for="{{filteredList}}" wx:key="_id">
+      <view class="booking-card" wx:for="{{bookingList}}" wx:key="_id">
         <view class="card-header">
-          <text class="booking-name">{{item.name}}</text>
-          <view class="status-badge {{item.status === '已完成' ? 'status-done' : (item.status === '已处理' ? 'status-processed' : 'status-pending')}}">
-            {{item.status}}
+          <view class="name-group">
+            <text class="booking-name">{{item.name}}</text>
+            <text class="booking-no">#{{item._id}}</text>
           </view>
+          <view class="status-badge {{item.statusClass}}">{{item.statusLabel}}</view>
         </view>
         <view class="card-body">
           <view class="info-row">
-            <text class="label">电话：</text>
+            <text class="label">电话</text>
             <text class="value">{{item.phone}}</text>
           </view>
           <view class="info-row">
-            <text class="label">地点：</text>
-            <text class="value">{{item.location}}</text>
+            <text class="label">地点</text>
+            <text class="value">{{item.addressName || item.location}}</text>
           </view>
           <view class="info-row">
-            <text class="label">物品：</text>
+            <text class="label">物品</text>
             <text class="value">{{item.itemType}}</text>
           </view>
           <view class="info-row">
-            <text class="label">时间：</text>
-            <text class="value">{{item.itemTime}}</text>
+            <text class="label">落水</text>
+            <text class="value">{{item.itemTimeText || item.itemTime}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">紧急</text>
+            <text class="value">{{item.urgencyLabel}}</text>
           </view>
         </view>
-        <view class="card-footer">
-          <button class="action-btn call" bindtap="viewDetail" data-index="{{index}}">查看详情</button>
+        <view class="card-actions">
+          <view class="mini-btn" bindtap="callCustomer" data-phone="{{item.phone}}">电话</view>
+          <view class="mini-btn" bindtap="copyAddress" data-address="{{item.addressName || item.location}}">复制</view>
+          <view class="mini-btn" bindtap="openMap"
+                  data-lat="{{item.latitude}}" data-lng="{{item.longitude}}"
+                  data-address="{{item.addressName || item.location}}">导航</view>
+          <view class="mini-btn primary" wx:if="{{item.nextLabel}}"
+                  bindtap="quickAdvance" data-id="{{item._id}}" data-status="{{item.status}}">{{item.nextLabel}}</view>
+          <view class="mini-btn" bindtap="viewDetail" data-id="{{item._id}}">详情</view>
         </view>
       </view>
 
-      <view class="empty-state" wx:if="{{filteredList.length === 0}}">
-        <text>暂无预约记录</text>
+      <view class="empty-state" wx:if="{{bookingList.length === 0}}">
+        <view class="empty-icon"></view>
+        <text class="empty-title">暂无预约记录</text>
+        <text class="empty-desc">调整筛选条件，或下拉刷新</text>
+      </view>
+
+      <view class="load-more" wx:if="{{bookingList.length > 0}}">
+        {{loadingMore ? '加载中...' : (hasMore ? '上拉加载更多' : '已加载全部')}}
       </view>
     </view>
-  </view>
+  </block>
 </view>

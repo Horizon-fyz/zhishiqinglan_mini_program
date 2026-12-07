@@ -134,7 +134,7 @@ function uploadFile(type, filePath) {
       filePath,
       name: 'file',
       header: token ? { Authorization: 'Bearer ' + token } : {},
-      timeout: 120000,
+      timeout: 300000,
       success(res) {
         let body = null;
         try {

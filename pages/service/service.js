@@ -1,5 +1,8 @@
+const { SERVICE } = require('../../utils/constants.js');
+
 Page({
   data: {
+    promise: SERVICE,
     productImage: '/pages/images/product.png',
     advantages: [
       { icon: 'safe', title: '安全无忧', desc: '人员无需下水，从源头规避溺水风险' },

@@ -82,53 +82,38 @@ Page({
     genVisible: {}
   },
   onReady() {
-    const that = this;
-    this._genOffsets = null;
-    this._scrollTop = 0;
-    this._refreshGenOffsets();
-    // 兜底：位置查询失败（异常机型）时强制全部显示，保证内容不消失
-    setTimeout(() => {
-      if (!that._genOffsets) {
-        that.setData({ genVisible: { 0: true, 1: true, 2: true, 3: true } });
-      }
-    }, 3000);
+    this.observeGenCards();
   },
-  // 滚动时判断哪些卡片进入视口，依次渐入
-  onPageScroll(e) {
-    if (!this._genOffsets) return;
-    this._scrollTop = e.scrollTop;
-    const winHeight = this._winHeight();
-    const updates = {};
-    for (let i = 0; i < this._genOffsets.length; i++) {
-      if (!this.data.genVisible[i] && this._genOffsets[i] - e.scrollTop < winHeight) {
-        updates['genVisible[' + i + ']'] = true;
-      }
+  onUnload() {
+    if (this._genObserver) {
+      this._genObserver.disconnect();
+      this._genObserver = null;
     }
-    if (Object.keys(updates).length) this.setData(updates);
   },
-  // 卡片内图片加载会改变卡片高度，加载完成后重查位置并点亮进入视口的卡片
-  onGenPhotoLoad() {
-    if (this._photoLoadTimer) clearTimeout(this._photoLoadTimer);
-    this._photoLoadTimer = setTimeout(() => this._refreshGenOffsets(), 200);
-  },
-  _refreshGenOffsets() {
-    const that = this;
-    wx.createSelectorQuery().in(this).selectAll('.gen-card').boundingClientRect(rects => {
-      if (!rects || !rects.length) return;
-      const winHeight = that._winHeight();
-      that._genOffsets = rects.map(r => r.top + (that._scrollTop || 0));
-      const updates = {};
-      for (let i = 0; i < rects.length; i++) {
-        if (!that.data.genVisible[i] && that._genOffsets[i] - (that._scrollTop || 0) < winHeight) {
-          updates['genVisible[' + i + ']'] = true;
+  // 卡片进入视口时渐入：用 IntersectionObserver 替代 onPageScroll + setData
+  observeGenCards() {
+    try {
+      const observer = this._genObserver = wx.createIntersectionObserver(this, { observeAll: true });
+      observer.relativeToViewport({ bottom: 80 }).observe('.gen-card', (res) => {
+        const list = Array.isArray(res) ? res : [res];
+        const updates = {};
+        list.forEach((item) => {
+          const gi = item.dataset && item.dataset.gi;
+          if (item.intersectionRatio > 0 && gi !== undefined && !this.data.genVisible[gi]) {
+            updates['genVisible[' + gi + ']'] = true;
+          }
+        });
+        if (!Object.keys(updates).length) return;
+        this.setData(updates);
+        if (Object.keys(this.data.genVisible).length >= this.data.generations.length) {
+          observer.disconnect();
+          this._genObserver = null;
         }
-      }
-      if (Object.keys(updates).length) that.setData(updates);
-    }).exec();
-  },
-  _winHeight() {
-    if (wx.getWindowInfo) return wx.getWindowInfo().windowHeight;
-    return wx.getSystemInfoSync().windowHeight;
+      });
+    } catch (e) {
+      // 异常机型兜底：直接全部显示，保证内容不消失
+      this.setData({ genVisible: { 0: true, 1: true, 2: true, 3: true } });
+    }
   },
   previewJourneyPhoto(e) {
     const gi = e.currentTarget.dataset.gen;

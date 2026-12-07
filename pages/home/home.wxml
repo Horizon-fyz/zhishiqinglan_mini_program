@@ -4,7 +4,7 @@
     <swiper class="banner" autoplay interval="3000" circular bindchange="onBannerChange">
       <swiper-item wx:for="{{bannerList}}" wx:key="id">
         <view class="banner-item">
-          <image mode="aspectFill" src="{{item.image}}" />
+          <image mode="aspectFill" src="{{item.image}}" aria-label="{{item.title}}" />
           <view class="banner-overlay"></view>
           <view class="bubble b1"></view>
           <view class="bubble b2"></view>
@@ -33,6 +33,20 @@
     <button class="btn-secondary" bindtap="callUs">电话联系我们</button>
   </view>
 
+  <!-- 进行中的预约 -->
+  <view class="active-booking" wx:if="{{activeBooking}}" bindtap="goToActiveBooking">
+    <view class="active-head">
+      <text class="active-label">进行中的服务</text>
+      <view class="active-status">{{activeBooking.statusLabel}}</view>
+    </view>
+    <text class="active-title">{{activeBooking.itemType}} · {{activeBooking.addressName || activeBooking.location}}</text>
+    <text class="active-meta">预约 #{{activeBooking._id}} · {{activeBooking.itemTimeText}}</text>
+    <view class="active-footer">
+      <text class="active-link">查看进度 ›</text>
+      <text class="active-link" catchtap="goToMyBookings">全部预约</text>
+    </view>
+  </view>
+
   <!-- 数据卡片 -->
   <view class="stats-section">
     <view class="stats-card" wx:for="{{statsList}}" wx:key="label" wx:for-index="si">
@@ -48,7 +62,7 @@
       <text class="case-title">推荐案例</text>
     </view>
     <view class="case-content">
-      <image class="case-image" mode="aspectFill" src="{{caseStudy.image}}" />
+      <image class="case-image" mode="aspectFill" src="{{caseStudy.image}}" lazy-load aria-label="推荐案例图片" />
       <view class="case-info">
         <text class="case-name">{{caseStudy.title}}</text>
         <text class="case-desc">{{caseStudy.desc}}</text>
@@ -62,9 +76,9 @@
       <text class="media-title">媒体报道</text>
     </view>
     <view class="media-cover" bindtap="previewMediaImage">
-      <image class="media-cover-image" mode="aspectFill" src="{{mediaReport.coverImage}}" />
+      <image class="media-cover-image" mode="aspectFill" src="{{mediaReport.coverImage}}" lazy-load aria-label="媒体报道截图" />
       <view class="media-cover-mask">
-        <text class="media-cover-text">点击查看大图</text>
+        <text class="media-cover-text">查看报道截图</text>
       </view>
     </view>
     <view class="media-info">

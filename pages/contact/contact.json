@@ -1,6 +1,3 @@
 {
-  "usingComponents": {
-    "cs-float": "../../components/cs-float/cs-float"
-  },
   "navigationBarTitleText": "联系我们"
 }

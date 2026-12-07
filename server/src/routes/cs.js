@@ -1,14 +1,22 @@
 const express = require('express');
 const { query } = require('../db');
 const { requireAuth, requireAdmin, isAdmin } = require('../middleware/auth');
-const { toSignedUrl } = require('../utils/media');
+const { rateLimit } = require('../middleware/rateLimit');
+const { toSignedUrl, normalizeMediaPath } = require('../utils/media');
 const { checkText } = require('../utils/wechat');
+const config = require('../config');
 
 const router = express.Router();
 
 function sanitize(str, max = 500) {
   if (typeof str !== 'string') return '';
   return str.replace(/[<>'"&]/g, '').substring(0, max);
+}
+
+function isValidMediaUrl(value) {
+  if (typeof value !== 'string' || value.length > 512) return false;
+  const uploadPrefix = config.publicBaseUrl + '/uploads/';
+  return value.startsWith(uploadPrefix) || value.startsWith('/uploads/') || value.startsWith('cloud://');
 }
 
 function getAutoReply(content) {
@@ -52,7 +60,12 @@ function toMessage(row) {
     _id: String(row.id),
     conversationId: row.conversation_id,
     from: row.from_role,
-    content: row.content,
+    type: row.message_type || 'text',
+    content: row.content || '',
+    mediaUrl: toSignedUrl(row.media_url || ''),
+    latitude: row.latitude === null || row.latitude === undefined ? null : Number(row.latitude),
+    longitude: row.longitude === null || row.longitude === undefined ? null : Number(row.longitude),
+    address: row.address || '',
     avatarUrl: toSignedUrl(row.avatar_url || ''),
     userNickName: row.user_nickname || '',
     egg: !!row.is_egg,
@@ -60,17 +73,37 @@ function toMessage(row) {
   };
 }
 
+function previewOf(type, content, address) {
+  if (type === 'image') return '[图片]';
+  if (type === 'location') return '[位置] ' + (address || '');
+  return content || '';
+}
+
 // 会话列表（管理员）
 router.get('/conversations', requireAuth, requireAdmin, async (req, res, next) => {
   try {
+    const onlyUnread = req.query.onlyUnread === '1' || req.query.onlyUnread === 'true';
+    const keyword = sanitize(req.query.keyword, 50);
+    const where = [];
+    const params = [];
+    if (onlyUnread) where.push('c.unread_admin > 0');
+    if (keyword) {
+      where.push('(c.user_nickname LIKE ? OR u.nick_name LIKE ? OR c.openid LIKE ?)');
+      const like = `%${keyword}%`;
+      params.push(like, like, like);
+    }
+    const whereSql = where.length ? 'WHERE ' + where.join(' AND ') : '';
+
     const rows = await query(
       `SELECT c.openid, c.user_avatar, c.user_nickname, c.last_message, c.last_time,
               c.unread_user, c.unread_admin, c.created_at, c.updated_at,
               u.avatar_url AS account_avatar, u.nick_name AS account_nickname
        FROM cs_conversations c
        LEFT JOIN users u ON u.openid = c.openid
+       ${whereSql}
        ORDER BY c.last_time DESC
-       LIMIT 50`
+       LIMIT 50`,
+      params
     );
 
     const list = rows.map((r) => ({
@@ -92,7 +125,7 @@ router.get('/conversations', requireAuth, requireAdmin, async (req, res, next) =
       const latest = await query(
         `SELECT avatar_url, user_nickname FROM cs_messages
          WHERE conversation_id = ? AND from_role = 'user'
-         ORDER BY created_at DESC LIMIT 1`,
+         ORDER BY id DESC LIMIT 1`,
         [c._id]
       );
       if (latest[0]) {
@@ -107,24 +140,59 @@ router.get('/conversations', requireAuth, requireAdmin, async (req, res, next) =
   }
 });
 
-// 拉取消息：普通用户只能看自己的会话，管理员可指定会话
+// 拉取消息：支持首屏、增量(afterId)和加载更早(beforeId)
 router.get('/messages', requireAuth, async (req, res, next) => {
   try {
     const admin = isAdmin(req.openid);
-    const convId = admin ? String(req.query.conversationId || '') : req.openid;
+    const requestedConv = String(req.query.conversationId || '');
+    // 管理员带 conversationId 时才是管理端视角；否则按普通用户处理自己的会话
+    const actingAdmin = admin && !!requestedConv;
+    const convId = actingAdmin ? requestedConv : req.openid;
     if (!convId) {
       return res.status(400).json({ success: false, message: '缺少会话ID' });
     }
 
-    const rows = await query(
-      `SELECT id, conversation_id, from_role, content, avatar_url, user_nickname, is_egg, created_at
-       FROM cs_messages WHERE conversation_id = ?
-       ORDER BY created_at DESC LIMIT 100`,
-      [convId]
-    );
-    rows.reverse();
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 30));
+    const afterId = /^\d+$/.test(String(req.query.afterId || '')) ? Number(req.query.afterId) : null;
+    const beforeId = /^\d+$/.test(String(req.query.beforeId || '')) ? Number(req.query.beforeId) : null;
 
-    const unreadField = admin ? 'unread_admin' : 'unread_user';
+    let rows;
+    let hasMore = false;
+    if (afterId) {
+      rows = await query(
+        `SELECT id, conversation_id, from_role, message_type, content, media_url,
+                latitude, longitude, address, avatar_url, user_nickname, is_egg, created_at
+         FROM cs_messages
+         WHERE conversation_id = ? AND id > ?
+         ORDER BY id ASC LIMIT ${limit}`,
+        [convId, afterId]
+      );
+      hasMore = rows.length === limit;
+    } else if (beforeId) {
+      rows = await query(
+        `SELECT id, conversation_id, from_role, message_type, content, media_url,
+                latitude, longitude, address, avatar_url, user_nickname, is_egg, created_at
+         FROM cs_messages
+         WHERE conversation_id = ? AND id < ?
+         ORDER BY id DESC LIMIT ${limit}`,
+        [convId, beforeId]
+      );
+      hasMore = rows.length === limit;
+      rows.reverse();
+    } else {
+      rows = await query(
+        `SELECT id, conversation_id, from_role, message_type, content, media_url,
+                latitude, longitude, address, avatar_url, user_nickname, is_egg, created_at
+         FROM cs_messages
+         WHERE conversation_id = ?
+         ORDER BY id DESC LIMIT ${limit}`,
+        [convId]
+      );
+      hasMore = rows.length === limit;
+      rows.reverse();
+    }
+
+    const unreadField = actingAdmin ? 'unread_admin' : 'unread_user';
     await query(`UPDATE cs_conversations SET ${unreadField} = 0 WHERE openid = ?`, [convId]);
 
     const presence = await getPresence();
@@ -140,7 +208,7 @@ router.get('/messages', requireAuth, async (req, res, next) => {
       const latest = await query(
         `SELECT avatar_url, user_nickname FROM cs_messages
          WHERE conversation_id = ? AND from_role = 'user'
-         ORDER BY created_at DESC LIMIT 1`,
+         ORDER BY id DESC LIMIT 1`,
         [convId]
       );
       if (latest[0]) {
@@ -153,6 +221,7 @@ router.get('/messages', requireAuth, async (req, res, next) => {
       success: true,
       data: {
         messages: rows.map(toMessage),
+        hasMore,
         adminOnline: presence.online,
         adminLastActiveAt: presence.lastActive ? new Date(presence.lastActive).toISOString() : '',
         userAvatar,
@@ -164,44 +233,78 @@ router.get('/messages', requireAuth, async (req, res, next) => {
   }
 });
 
-// 发送消息：角色由服务端根据管理员白名单判定，客户端传的 role 不再生效
-router.post('/messages', requireAuth, async (req, res, next) => {
+// 发送消息：支持文本、图片、位置
+router.post('/messages', requireAuth, rateLimit({ windowMs: 60 * 1000, max: 30, keyPrefix: 'cs-send' }), async (req, res, next) => {
   try {
     const admin = isAdmin(req.openid);
-    const role = admin ? 'admin' : 'user';
-    const text = sanitize(req.body && req.body.content, 500);
-    if (!text) {
-      return res.status(400).json({ success: false, message: '消息内容不能为空' });
-    }
+    const requestedConv = String((req.body && req.body.conversationId) || '');
+    // 管理员带 conversationId 时才是管理端；否则以普通用户身份发送自己的会话
+    const actingAdmin = admin && !!requestedConv;
+    const role = actingAdmin ? 'admin' : 'user';
+    const rawType = String((req.body && req.body.type) || 'text');
+    const type = ['text', 'image', 'location'].includes(rawType) ? rawType : 'text';
 
-    const textCheck = await checkText(text, req.openid);
-    if (!textCheck.pass) {
-      return res.status(400).json({ success: false, message: '消息包含违规内容，请修改后重试' });
-    }
-
-    const convId = admin ? String((req.body && req.body.conversationId) || '') : req.openid;
+    const convId = actingAdmin ? requestedConv : req.openid;
     if (!convId) {
       return res.status(400).json({ success: false, message: '缺少会话ID' });
     }
-
-    if (admin) {
+    if (actingAdmin) {
       const exists = await query('SELECT openid FROM cs_conversations WHERE openid = ?', [convId]);
       if (!exists.length) {
         return res.status(404).json({ success: false, message: '会话不存在' });
       }
     }
 
+    let content = '';
+    let mediaUrl = '';
+    let latitude = null;
+    let longitude = null;
+    let address = '';
+
+    if (type === 'text') {
+      content = sanitize(req.body && req.body.content, 500);
+      if (!content) {
+        return res.status(400).json({ success: false, message: '消息内容不能为空' });
+      }
+      const textCheck = await checkText(content, req.openid);
+      if (!textCheck.pass) {
+        return res.status(400).json({ success: false, message: '消息包含违规内容，请修改后重试' });
+      }
+    } else if (type === 'image') {
+      const rawMedia = req.body && req.body.mediaUrl;
+      if (!isValidMediaUrl(rawMedia)) {
+        return res.status(400).json({ success: false, message: '图片地址无效' });
+      }
+      mediaUrl = normalizeMediaPath(rawMedia);
+      content = '[图片]';
+    } else {
+      latitude = Number(req.body && req.body.latitude);
+      longitude = Number(req.body && req.body.longitude);
+      address = sanitize(req.body && (req.body.address || req.body.name), 255);
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)
+        || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+        return res.status(400).json({ success: false, message: '位置信息无效' });
+      }
+      const addressCheck = await checkText(address, req.openid);
+      if (!addressCheck.pass) {
+        return res.status(400).json({ success: false, message: '位置名称包含违规内容' });
+      }
+      content = address || '[位置]';
+    }
+
     const avatarUrl = role === 'user' ? String((req.body && req.body.avatarUrl) || '').substring(0, 512) : '';
     const nickName = role === 'user' ? sanitize(req.body && req.body.nickName, 64) : '';
 
     await query(
-      `INSERT INTO cs_messages (conversation_id, from_role, content, avatar_url, user_nickname)
-       VALUES (?, ?, ?, ?, ?)`,
-      [convId, role, text, avatarUrl, nickName]
+      `INSERT INTO cs_messages
+        (conversation_id, from_role, message_type, content, media_url, latitude, longitude, address, avatar_url, user_nickname)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [convId, role, type, content, mediaUrl, latitude, longitude, address, avatarUrl, nickName]
     );
 
     const unreadUser = role === 'admin' ? 1 : 0;
     const unreadAdmin = role === 'user' ? 1 : 0;
+    const preview = previewOf(type, content, address);
     await query(
       `INSERT INTO cs_conversations
         (openid, user_avatar, user_nickname, last_message, last_time, unread_user, unread_admin)
@@ -213,14 +316,14 @@ router.post('/messages', requireAuth, async (req, res, next) => {
          unread_admin = unread_admin + VALUES(unread_admin),
          user_avatar = IF(VALUES(user_avatar) <> '', VALUES(user_avatar), user_avatar),
          user_nickname = IF(VALUES(user_nickname) <> '', VALUES(user_nickname), user_nickname)`,
-      [convId, avatarUrl, nickName, text, unreadUser, unreadAdmin]
+      [convId, avatarUrl, nickName, preview, unreadUser, unreadAdmin]
     );
 
     let adminOnline = false;
     let autoReply = '';
 
     if (role === 'user') {
-      const eggReply = getEggReply(text);
+      const eggReply = type === 'text' ? getEggReply(content) : '';
       if (eggReply) {
         await query(
           "INSERT INTO cs_messages (conversation_id, from_role, content, is_egg) VALUES (?, 'system', ?, 1)",
@@ -231,7 +334,9 @@ router.post('/messages', requireAuth, async (req, res, next) => {
         const presence = await getPresence();
         adminOnline = presence.online;
         if (!adminOnline) {
-          autoReply = getAutoReply(text);
+          if (type === 'image') autoReply = '已收到图片，客服上线后会第一时间查看。';
+          else if (type === 'location') autoReply = '已收到位置，客服上线后会第一时间确认。';
+          else autoReply = getAutoReply(content);
           await query(
             "INSERT INTO cs_messages (conversation_id, from_role, content) VALUES (?, 'system', ?)",
             [convId, autoReply]

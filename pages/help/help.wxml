@@ -36,7 +36,7 @@
         <text class="contact-icon">✉️</text>
         <view class="contact-info">
           <text class="contact-label">电子邮箱</text>
-          <text class="contact-value">{{contactInfo.email}}</text>
+          <text class="contact-value" bindtap="copyEmail">{{contactInfo.email}}</text>
         </view>
       </view>
       <view class="contact-item">
@@ -48,5 +48,6 @@
       </view>
     </view>
     <button class="book-btn" bindtap="goToBooking">立即预约服务</button>
+    <button class="chat-btn" bindtap="goToCsChat">在线咨询客服</button>
   </view>
 </view>

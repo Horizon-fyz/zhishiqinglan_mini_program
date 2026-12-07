@@ -1,55 +1,58 @@
 const api = require('../../utils/api.js');
+const { ACTIVE_STATUSES, decorateList } = require('../../utils/constants.js');
+const { withTimeout } = require('../../utils/util.js');
 
-function maskPhone(phone) {
-  if (!phone || typeof phone !== 'string' || phone.length !== 11) {
-    return '****';
-  }
-  return phone.substring(0, 3) + '****' + phone.substring(7);
-}
+const CLOUD_INFO_TTL = 60000;
+let cloudInfoFetchedAt = 0;
 
 Page({
   data: {
     userInfo: null,
-    hasUserInfo: false,
     isAdmin: false,
-    bookingList: []
+    bookingList: [],
+    activeBooking: null,
+    bookingLoading: true,
+    bookingError: ''
   },
   onShow() {
-    this.loadMyBookings();
     const app = getApp();
     const userInfo = app.globalData.userInfo;
-    this.setData({
-      userInfo: userInfo,
-      hasUserInfo: !!userInfo,
-      isAdmin: app.globalData.isAdmin
-    });
-    app.waitForOpenid().then(() => {
-      this.setData({ isAdmin: app.globalData.isAdmin });
-    }).catch(() => {});
-    // 从云端同步头像昵称（跨设备一致）
+    const isAdmin = app.globalData.isAdmin;
+    if (userInfo !== this.data.userInfo || isAdmin !== this.data.isAdmin) {
+      this.setData({ userInfo, isAdmin });
+    }
+    app.waitForOpenid()
+      .then(() => {
+        if (app.globalData.isAdmin !== this.data.isAdmin) {
+          this.setData({ isAdmin: app.globalData.isAdmin });
+        }
+      })
+      .catch(() => {});
+    this.loadMyBookings();
+    // 从云端同步头像昵称（跨设备一致，60 秒内不重复请求）
     this.loadCloudUserInfo();
   },
   // 读取云端用户信息并覆盖本地显示
   loadCloudUserInfo() {
-    const withTimeout = (p, ms) => Promise.race([
-      p,
-      new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), ms))
-    ]);
+    if (Date.now() - cloudInfoFetchedAt < CLOUD_INFO_TTL) return;
+    cloudInfoFetchedAt = Date.now();
     withTimeout(api.get('/user/profile'), 8000)
       .then((res) => {
-        if (res && res.success) {
-          const c = res.data;
-          if (c.avatarUrl || c.nickName) {
-            const userInfo = Object.assign({}, this.data.userInfo || {}, {
-              avatarUrl: c.avatarUrl || (this.data.userInfo || {}).avatarUrl || '',
-              nickName: c.nickName || (this.data.userInfo || {}).nickName || ''
-            });
-            getApp().saveUserInfo(userInfo);
-            this.setData({ userInfo, hasUserInfo: true });
-          }
-        }
+        if (!res || !res.success) return;
+        const c = res.data || {};
+        if (!c.avatarUrl && !c.nickName) return;
+        const current = this.data.userInfo || {};
+        const userInfo = Object.assign({}, current, {
+          avatarUrl: c.avatarUrl || current.avatarUrl || '',
+          nickName: c.nickName || current.nickName || ''
+        });
+        // 数据没变化时不触发渲染
+        if (userInfo.avatarUrl === current.avatarUrl && userInfo.nickName === current.nickName) return;
+        getApp().saveUserInfo(userInfo);
+        this.setData({ userInfo });
       })
       .catch((err) => {
+        cloudInfoFetchedAt = 0;
         console.error('读取云端用户信息失败', err);
       });
   },
@@ -64,7 +67,7 @@ Page({
       this._avatarPath = uploaded.path;
       const userInfo = Object.assign({}, this.data.userInfo || {}, { avatarUrl });
       getApp().saveUserInfo(userInfo);
-      this.setData({ userInfo, hasUserInfo: true });
+      this.setData({ userInfo });
       // 同步云端，保证任意设备看到一致头像
       this.syncCsUserInfo(userInfo, uploaded.path);
       wx.hideLoading();
@@ -80,15 +83,11 @@ Page({
     if (!nickName) return;
     const userInfo = Object.assign({}, this.data.userInfo || {}, { nickName });
     getApp().saveUserInfo(userInfo);
-    this.setData({ userInfo, hasUserInfo: true });
+    this.setData({ userInfo });
     this.syncCsUserInfo(userInfo, this._avatarPath);
   },
   // 同步头像昵称到云端（cs_users，按 openid 区分）
   syncCsUserInfo(userInfo, avatarPath) {
-    const withTimeout = (p, ms) => Promise.race([
-      p,
-      new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), ms))
-    ]);
     withTimeout(api.put('/user/profile', {
       avatarUrl: avatarPath || (userInfo && userInfo.avatarUrl) || '',
       nickName: (userInfo && userInfo.nickName) || ''
@@ -97,20 +96,32 @@ Page({
     });
   },
   async loadMyBookings() {
+    this.setData({ bookingLoading: true, bookingError: '' });
     try {
       const result = await api.get('/bookings/mine');
-
-      if (result.success) {
-        const maskedList = result.data.map(item => ({
-          ...item,
-          phone: maskPhone(item.phone)
-        }));
-        this.setData({
-          bookingList: maskedList
-        });
+      if (!result || !result.success) {
+        throw new Error((result && result.message) || '加载失败');
       }
+      const list = decorateList(result.data || []).map((item) => Object.assign({}, item, {
+        itemTimeText: String(item.itemTime || '').slice(0, 10)
+      }));
+      const activeBooking = list.find((item) => ACTIVE_STATUSES.includes(item.status)) || null;
+      this._bookingErrorShown = false;
+      this.setData({
+        bookingList: list,
+        activeBooking,
+        bookingLoading: false
+      });
     } catch (err) {
       console.error('加载预约记录失败', err);
+      this.setData({
+        bookingLoading: false,
+        bookingError: '预约记录加载失败，请稍后重试'
+      });
+      if (!this._bookingErrorShown) {
+        this._bookingErrorShown = true;
+        wx.showToast({ title: '预约记录加载失败', icon: 'none' });
+      }
     }
   },
   goToContact() {
@@ -118,8 +129,18 @@ Page({
       url: '/pages/contact/contact'
     });
   },
+  goToCsChat() {
+    wx.navigateTo({
+      url: '/pages/csChat/csChat?mode=user'
+    });
+  },
+  goToBooking() {
+    wx.navigateTo({
+      url: '/pages/booking/booking'
+    });
+  },
   goToAbout() {
-    wx.switchTab({
+    wx.navigateTo({
       url: '/pages/about/about'
     });
   },
@@ -162,10 +183,11 @@ Page({
             api.request('/user/profile', { method: 'DELETE' })
               .then(() => {
                 wx.hideLoading();
+                cloudInfoFetchedAt = 0;
+                this._avatarPath = '';
                 getApp().logout();
                 this.setData({
                   userInfo: null,
-                  hasUserInfo: false,
                   isAdmin: false,
                   bookingList: []
                 });
@@ -187,12 +209,12 @@ Page({
     });
   },
   viewBookingDetail(e) {
-    const index = e.currentTarget.dataset.index;
-    const booking = this.data.bookingList[index];
+    const id = e.currentTarget.dataset.id;
+    const booking = this.data.bookingList.find((item) => item._id === String(id));
     if (!booking) return;
     wx.setStorageSync('currentBooking', booking);
     wx.navigateTo({
-      url: '/pages/bookingDetail/bookingDetail?mode=user'
+      url: '/pages/bookingDetail/bookingDetail?mode=user&id=' + id
     });
   },
   logout() {
@@ -201,10 +223,11 @@ Page({
       content: '将清除本机保存的登录状态，下次打开小程序会自动重新登录。确定继续吗？',
       success: (res) => {
         if (res.confirm) {
+          cloudInfoFetchedAt = 0;
+          this._avatarPath = '';
           getApp().logout();
           this.setData({
             userInfo: null,
-            hasUserInfo: false,
             isAdmin: false,
             bookingList: []
           });

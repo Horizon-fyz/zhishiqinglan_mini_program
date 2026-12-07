@@ -9,6 +9,7 @@
     "pages/admin/admin",
     "pages/privacy/privacy",
     "pages/case/case",
+    "pages/caseDetail/caseDetail",
     "pages/help/help",
     "pages/paper/paper",
     "pages/media/media",
@@ -32,7 +33,7 @@
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
-    "color": "#999999",
+    "color": "#7A8FA3",
     "selectedColor": "#0E6E9E",
     "backgroundColor": "#ffffff",
     "borderStyle": "black",
@@ -50,10 +51,10 @@
         "selectedIconPath": "pages/icons/service-active.png"
       },
       {
-        "pagePath": "pages/about/about",
-        "text": "关于我们",
-        "iconPath": "pages/icons/user.png",
-        "selectedIconPath": "pages/icons/user-active.png"
+        "pagePath": "pages/case/case",
+        "text": "案例",
+        "iconPath": "pages/icons/case.png",
+        "selectedIconPath": "pages/icons/case-active.png"
       },
       {
         "pagePath": "pages/profile/profile",
@@ -64,5 +65,12 @@
     ]
   },
   "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "networkTimeout": {
+    "request": 15000,
+    "connectSocket": 15000,
+    "uploadFile": 300000,
+    "downloadFile": 15000
+  },
   "sitemapLocation": "sitemap.json"
 }

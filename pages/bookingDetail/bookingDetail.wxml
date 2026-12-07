@@ -1,102 +1,168 @@
 <view class="container">
-  <!-- 状态横幅 -->
-  <view class="status-banner" wx:if="{{booking}}">
-    <view class="banner-left">
-      <text class="banner-label">当前状态</text>
-      <view class="status-badge {{booking.status === '已完成' ? 'status-done' : (booking.status === '已处理' ? 'status-processed' : 'status-pending')}}">
-        {{booking.status}}
-      </view>
-    </view>
-    <view class="banner-icon">
-      <text class="banner-icon-text">{{booking.status === '已完成' ? '✓' : (booking.status === '已处理' ? '↻' : '⏳')}}</text>
-    </view>
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
   </view>
 
-  <!-- 预约信息 -->
-  <view class="section" wx:if="{{booking}}">
-    <view class="section-header">
-      <text class="section-title">预约信息</text>
-    </view>
-    <view class="info-card">
-      <view class="info-row">
-        <text class="info-label">姓名</text>
-        <text class="info-value">{{booking.name}}</text>
-      </view>
-      <view class="info-row">
-        <text class="info-label">电话</text>
-        <text class="info-value {{mode === 'admin' ? 'clickable' : ''}}" bindtap="callCustomer">{{booking.phone}}</text>
-      </view>
-      <view class="info-row">
-        <text class="info-label">落水地点</text>
-        <text class="info-value">{{booking.location}}</text>
-      </view>
-      <view class="info-row">
-        <text class="info-label">物品类型</text>
-        <text class="info-value">{{booking.itemType}}</text>
-      </view>
-      <view class="info-row">
-        <text class="info-label">落水时间</text>
-        <text class="info-value">{{booking.itemTime}}</text>
-      </view>
-      <view class="info-row" wx:if="{{booking.itemDesc}}">
-        <text class="info-label">物品描述</text>
-        <text class="info-value">{{booking.itemDesc}}</text>
-      </view>
-      <view class="info-row" wx:if="{{booking.remark}}">
-        <text class="info-label">备注</text>
-        <text class="info-value">{{booking.remark}}</text>
-      </view>
-    </view>
+  <view class="error-state" wx:elif="{{errorText}}">
+    <text class="error-text">{{errorText}}</text>
+    <button class="error-btn" wx:if="{{booking}}" bindtap="retry">重新加载</button>
   </view>
 
-  <!-- 用户上传内容 -->
-  <view class="section" wx:if="{{booking && (booking.images.length > 0 || booking.video)}}">
-    <view class="section-header">
-      <text class="section-title">用户上传内容</text>
+  <block wx:else>
+    <!-- 状态横幅 -->
+    <view class="status-banner" wx:if="{{booking}}">
+      <view class="banner-left">
+        <text class="banner-label">当前状态</text>
+        <view class="status-badge {{booking.statusClass}}">{{booking.statusLabel}}</view>
+      </view>
+      <view class="banner-meta">
+        <text class="banner-no">预约编号 #{{booking._id}}</text>
+        <text class="banner-time">提交于 {{booking.createTimeText || '—'}}</text>
+      </view>
     </view>
-    <view class="upload-card">
-      <view class="upload-label" wx:if="{{booking.images.length > 0}}">现场照片</view>
-      <view class="image-grid" wx:if="{{booking.images.length > 0}}">
-        <view class="image-item" wx:for="{{booking.images}}" wx:key="*this">
-          <image class="image-thumb" src="{{item}}" mode="aspectFill"
-                 bindtap="previewImages" data-index="{{index}}" />
+
+    <!-- 服务进度 -->
+    <view class="section" wx:if="{{booking && timeline.length}}">
+      <view class="section-header">
+        <text class="section-title">服务进度</text>
+      </view>
+      <view class="timeline-card">
+        <view class="timeline-item {{item.done ? 'done' : ''}} {{item.active ? 'active' : ''}} {{item.danger ? 'danger' : ''}}"
+              wx:for="{{timeline}}" wx:key="key">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-top">
+              <text class="timeline-label">{{item.label}}</text>
+              <text class="timeline-time">{{item.time}}</text>
+            </view>
+            <text class="timeline-desc">{{item.desc}}</text>
+          </view>
         </view>
       </view>
-      <view class="upload-label" wx:if="{{booking.video}}">现场视频</view>
-      <video wx:if="{{booking.video && tempVideoUrl}}" id="bookingVideo"
-             class="upload-video" src="{{tempVideoUrl}}" controls
-             object-fit="contain" bindtap="playVideoFullscreen" />
-      <view class="video-hint" wx:if="{{booking.video && tempVideoUrl}}">
-        <text>点击视频可全屏播放</text>
+    </view>
+
+    <!-- 预约信息 -->
+    <view class="section" wx:if="{{booking}}">
+      <view class="section-header">
+        <text class="section-title">预约信息</text>
       </view>
-      <view class="video-loading" wx:if="{{booking.video && !tempVideoUrl}}">
-        <text>视频加载中...</text>
+      <view class="info-card">
+        <view class="info-row">
+          <text class="info-label">姓名</text>
+          <text class="info-value">{{booking.name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">电话</text>
+          <text class="info-value {{mode === 'admin' ? 'clickable' : ''}}" bindtap="callCustomer">{{booking.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">落水地点</text>
+          <view class="info-value-group">
+            <text class="info-value">{{booking.addressName || booking.location}}</text>
+            <view class="inline-actions">
+              <text class="inline-link" bindtap="copyAddress">复制</text>
+              <text class="inline-link" bindtap="openMap">导航</text>
+            </view>
+          </view>
+        </view>
+        <view class="info-row">
+          <text class="info-label">物品类型</text>
+          <text class="info-value">{{booking.itemType}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">落水时间</text>
+          <text class="info-value">{{booking.itemTimeText || booking.itemTime}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">紧急程度</text>
+          <text class="info-value">{{booking.urgencyLabel}}</text>
+        </view>
+        <view class="info-row" wx:if="{{booking.itemDesc}}">
+          <text class="info-label">物品描述</text>
+          <text class="info-value">{{booking.itemDesc}}</text>
+        </view>
+        <view class="info-row" wx:if="{{booking.cancelReason}}">
+          <text class="info-label">取消原因</text>
+          <text class="info-value">{{booking.cancelReason}}</text>
+        </view>
       </view>
     </view>
-  </view>
 
-  <!-- 管理操作 -->
-  <view class="action-section" wx:if="{{mode === 'admin' && booking}}">
-    <button class="btn-primary" bindtap="openStatusPicker">修改状态</button>
-    <button class="btn-secondary" bindtap="callCustomer">拨打电话</button>
-  </view>
+    <!-- 管理员备注 -->
+    <view class="section" wx:if="{{mode === 'admin' && booking}}">
+      <view class="section-header">
+        <text class="section-title">内部备注</text>
+        <text class="section-action" bindtap="editRemark">{{booking.adminRemark ? '编辑' : '添加'}}</text>
+      </view>
+      <view class="remark-card">
+        <text class="remark-text" wx:if="{{booking.adminRemark}}">{{booking.adminRemark}}</text>
+        <text class="remark-empty" wx:else>暂无备注，可记录电话沟通、报价或约定时间</text>
+      </view>
+    </view>
 
-  <view class="footer-tip" wx:if="{{!booking}}">
-    <text>暂无预约信息</text>
-  </view>
+    <!-- 用户上传内容 -->
+    <view class="section" wx:if="{{booking && (booking.images.length > 0 || booking.video)}}">
+      <view class="section-header">
+        <text class="section-title">用户上传内容</text>
+      </view>
+      <view class="upload-card">
+        <view class="upload-label" wx:if="{{booking.images.length > 0}}">现场照片</view>
+        <view class="image-grid" wx:if="{{booking.images.length > 0}}">
+          <view class="image-item" wx:for="{{booking.images}}" wx:key="*this">
+            <image class="image-thumb" src="{{item}}" mode="aspectFill" lazy-load aria-label="现场照片"
+                   bindtap="previewImages" data-index="{{index}}" />
+          </view>
+        </view>
+        <view class="upload-label" wx:if="{{booking.video}}">现场视频</view>
+        <video wx:if="{{booking.video && tempVideoUrl}}" id="bookingVideo"
+               class="upload-video" src="{{tempVideoUrl}}" controls
+               object-fit="contain" bindtap="playVideoFullscreen" />
+        <view class="video-hint" wx:if="{{booking.video && tempVideoUrl}}">
+          <text>点击视频可全屏播放</text>
+        </view>
+        <view class="video-loading" wx:if="{{booking.video && !tempVideoUrl}}">
+          <text>视频加载中...</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 用户操作 -->
+    <view class="action-section" wx:if="{{mode !== 'admin' && booking}}">
+      <button class="btn-primary" bindtap="contactService">联系客服</button>
+      <button class="btn-secondary danger-outline" wx:if="{{canCancel}}" bindtap="cancelBooking">取消预约</button>
+    </view>
+
+    <!-- 管理操作 -->
+    <view class="action-section" wx:if="{{mode === 'admin' && booking}}">
+      <view class="quick-status" wx:if="{{nextStatuses.length}}">
+        <text class="quick-title">快速推进状态</text>
+        <view class="quick-list">
+          <view class="quick-btn {{item.danger ? 'danger' : ''}}"
+                wx:for="{{nextStatuses}}" wx:key="code"
+                bindtap="quickStatus" data-code="{{item.code}}">{{item.label}}</view>
+        </view>
+      </view>
+      <button class="btn-primary" bindtap="openStatusPicker">修改状态</button>
+      <button class="btn-secondary" bindtap="callCustomer">拨打电话</button>
+    </view>
+
+    <view class="footer-tip" wx:if="{{!booking}}">
+      <text>暂无预约信息</text>
+    </view>
+  </block>
 
   <!-- 修改状态弹窗 -->
   <view class="modal" wx:if="{{showStatusPicker}}" bindtap="closeStatusPicker">
-    <view class="modal-content" catchtap="closeStatusPicker">
+    <view class="modal-content" catchtap="noop">
       <view class="modal-header">
         <text class="modal-title">修改状态</text>
-        <text class="close-btn" bindtap="closeStatusPicker">×</text>
+        <text class="close-btn" bindtap="closeStatusPicker" aria-label="关闭">×</text>
       </view>
       <view class="modal-body">
-        <picker mode="selector" range="{{statusOptions}}" bindchange="onStatusChange">
+        <picker mode="selector" range="{{statusLabels}}" bindchange="onStatusChange">
           <view class="status-picker">
-            <text>选择新状态：</text>
-            <text class="current-status">{{currentStatus}}</text>
+            <text>选择新状态</text>
+            <text class="current-status">{{currentStatusLabel}}</text>
           </view>
         </picker>
       </view>

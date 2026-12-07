@@ -1,6 +1,6 @@
 <view class="container">
   <view class="team-section">
-    <image class="team-image" mode="aspectFill" src="{{teamImage}}" />
+    <image class="team-image" mode="aspectFill" src="{{teamImage}}" aria-label="团队合影" />
     <view class="team-info">
       <text class="team-intro">我们是深圳市第二高级中学创客团队，15人学生团队，专注于用科技解决水域安全问题。</text>
     </view>
@@ -54,7 +54,7 @@
       <view class="gen-photos" wx:if="{{gen.photos.length > 0}}">
         <view class="gen-photo" wx:for="{{gen.photos}}" wx:key="src" wx:for-item="photo" wx:for-index="pi"
               bindtap="previewJourneyPhoto" data-gen="{{gi}}" data-index="{{pi}}">
-          <image class="gen-photo-img" src="{{photo.src}}" mode="widthFix" bindload="onGenPhotoLoad" />
+          <image class="gen-photo-img" src="{{photo.src}}" mode="widthFix" lazy-load aria-label="{{photo.caption}}" />
           <text class="gen-photo-caption">{{photo.caption}}</text>
         </view>
       </view>

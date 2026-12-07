@@ -2,7 +2,7 @@
   <view class="user-section">
     <view class="user-info">
       <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-        <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" aria-label="头像" />
         <view wx:else class="avatar avatar-placeholder">👤</view>
         <view class="avatar-edit">更换头像</view>
       </button>
@@ -12,54 +12,88 @@
     </view>
   </view>
 
+  <!-- 进行中的服务 -->
+  <view class="active-card" wx:if="{{activeBooking}}" bindtap="viewBookingDetail" data-id="{{activeBooking._id}}">
+    <view class="active-top">
+      <text class="active-label">进行中的服务</text>
+      <view class="status-badge {{activeBooking.statusClass}}">{{activeBooking.statusLabel}}</view>
+    </view>
+    <text class="active-title">{{activeBooking.itemType}} · {{activeBooking.addressName || activeBooking.location}}</text>
+    <text class="active-desc">预约编号 #{{activeBooking._id}} · {{activeBooking.itemTimeText}}</text>
+    <view class="active-actions">
+      <button class="active-btn" catchtap="goToCsChat">联系客服</button>
+      <button class="active-btn ghost" catchtap="viewBookingDetail" data-id="{{activeBooking._id}}">查看进度</button>
+    </view>
+  </view>
+
   <view class="booking-section">
     <view class="section-header">
       <text class="section-title">我的预约</text>
     </view>
-    <view class="booking-list" wx:if="{{bookingList.length > 0}}">
-      <view class="booking-item" wx:for="{{bookingList}}" wx:key="_id" bindtap="viewBookingDetail" data-index="{{index}}">
+
+    <view class="booking-loading" wx:if="{{bookingLoading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="booking-error" wx:elif="{{bookingError}}">
+      <text>{{bookingError}}</text>
+      <text class="booking-retry" bindtap="loadMyBookings">重试</text>
+    </view>
+
+    <view class="booking-list" wx:elif="{{bookingList.length > 0}}">
+      <view class="booking-item" wx:for="{{bookingList}}" wx:key="_id"
+            bindtap="viewBookingDetail" data-id="{{item._id}}">
         <view class="booking-info">
-          <text class="booking-location">{{item.location}}</text>
-          <text class="booking-time">{{item.itemTime}}</text>
+          <view class="booking-top">
+            <text class="booking-location">{{item.itemType}} · {{item.addressName || item.location}}</text>
+            <view class="booking-status {{item.statusClass}}">{{item.statusLabel}}</view>
+          </view>
+          <text class="booking-time">#{{item._id}} · {{item.itemTimeText}}</text>
         </view>
-        <view class="booking-status {{item.status === '已完成' ? 'status-done' : (item.status === '已处理' ? 'status-processed' : 'status-pending')}}">
-          {{item.status}}
-        </view>
+        <text class="menu-arrow">›</text>
       </view>
     </view>
+
     <view class="empty-state" wx:else>
-      <text>暂无预约记录</text>
+      <text class="empty-title">暂无预约记录</text>
+      <text class="empty-desc">预约打捞服务后，可在这里查看进度</text>
+      <button class="empty-btn" bindtap="goToBooking">立即预约</button>
     </view>
   </view>
 
   <view class="menu-section">
     <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goToAdmin">
-      <text class="menu-icon">📊</text>
+      <view class="menu-icon mi-admin"></view>
       <text class="menu-text">管理后台</text>
       <text class="menu-arrow">›</text>
     </view>
+    <view class="menu-item" bindtap="goToCsChat">
+      <view class="menu-icon mi-contact"></view>
+      <text class="menu-text">在线客服 / 我的咨询</text>
+      <text class="menu-arrow">›</text>
+    </view>
     <view class="menu-item" bindtap="goToContact">
-      <text class="menu-icon">📞</text>
-      <text class="menu-text">联系客服</text>
+      <view class="menu-icon mi-phone"></view>
+      <text class="menu-text">联系方式</text>
       <text class="menu-arrow">›</text>
     </view>
     <view class="menu-item" bindtap="goToHelp">
-      <text class="menu-icon">❓</text>
+      <view class="menu-icon mi-help"></view>
       <text class="menu-text">帮助中心</text>
       <text class="menu-arrow">›</text>
     </view>
     <view class="menu-item" bindtap="goToPrivacy">
-      <text class="menu-icon">🔒</text>
+      <view class="menu-icon mi-privacy"></view>
       <text class="menu-text">隐私政策</text>
       <text class="menu-arrow">›</text>
     </view>
     <view class="menu-item" bindtap="goToAgreement">
-      <text class="menu-icon">📄</text>
+      <view class="menu-icon mi-agreement"></view>
       <text class="menu-text">用户服务协议</text>
       <text class="menu-arrow">›</text>
     </view>
     <view class="menu-item" bindtap="goToAbout">
-      <text class="menu-icon">ℹ️</text>
+      <view class="menu-icon mi-about"></view>
       <text class="menu-text">关于我们</text>
       <text class="menu-arrow">›</text>
     </view>
@@ -67,10 +101,9 @@
 
   <view class="logout-section">
     <button class="logout-btn" bindtap="logout">清除本地登录状态</button>
-    <button class="openid-btn" bindtap="showOpenid">查看OpenID</button>
+    <button class="openid-btn" wx:if="{{isAdmin}}" bindtap="showOpenid">查看OpenID</button>
     <button class="delete-btn" bindtap="deleteAccount">注销账号并删除我的数据</button>
   </view>
 
   <privacy-popup />
-  <cs-float />
 </view>

@@ -1,9 +1,26 @@
 page {
+  /* 品牌色 */
   --primary-color: #0A3D7A;
+  --primary-mid: #0E6E9E;
+  --accent-color: #00E0C6;
+  --ocean-deep: #0A3D7A;
+  --ocean-mid: #0E6E9E;
+  --ocean-cyan: #00E0C6;
+  --ocean-bg: #EAF5F8;
   --bg-color: #EAF5F8;
-  --text-color: #333333;
-  --text-gray: #999999;
-  --border-radius: 12rpx;
+  /* 文字色 */
+  --text-color: #233a52;
+  --text-secondary: #5c7486;
+  --text-muted: #6b8798;
+  --text-gray: #6b8798;
+  /* 圆角与阴影 */
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+  --radius-btn: 20rpx;
+  --border-radius: 24rpx;
+  --card-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.08);
+  --card-shadow-lg: 0 12rpx 36rpx rgba(7, 43, 92, 0.18);
   --safe-bottom: env(safe-area-inset-bottom);
 }
 
@@ -16,7 +33,7 @@ page {
 .btn-primary {
   background-color: var(--primary-color);
   color: #ffffff;
-  border-radius: var(--border-radius);
+  border-radius: var(--radius-btn);
   font-size: 28rpx;
   padding: 24rpx 48rpx;
   border: none;
@@ -31,7 +48,7 @@ page {
   background-color: #ffffff;
   color: var(--primary-color);
   border: 2rpx solid var(--primary-color);
-  border-radius: var(--border-radius);
+  border-radius: var(--radius-btn);
   font-size: 28rpx;
   padding: 24rpx 48rpx;
   text-align: center;
@@ -42,5 +59,5 @@ page {
   border-radius: var(--border-radius);
   padding: 32rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: var(--card-shadow);
 }

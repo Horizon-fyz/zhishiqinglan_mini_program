@@ -5,7 +5,8 @@
   </view>
 
   <movable-view class="cs-ball" direction="all" x="{{x}}" y="{{y}}"
-                bindchange="onMove" bindtouchend="onTouchEnd" catchtap="onTap">
+                bindchange="onMove" bindtouchend="onTouchEnd" catchtap="onTap"
+                aria-role="button" aria-label="在线客服">
     <view class="cs-glow"></view>
     <view class="cs-ball-inner">
       <view class="cs-shine"></view>

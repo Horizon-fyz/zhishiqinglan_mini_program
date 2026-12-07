@@ -9,7 +9,7 @@ page {
 
 .container {
   background: var(--ocean-bg);
-  padding-bottom: 60rpx;
+  padding-bottom: 200rpx;
 }
 
 /* ===== 顶部轮播 ===== */
@@ -67,8 +67,8 @@ page {
 .bubble {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  border: 2rpx solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
   animation: floatUp 7s ease-in-out infinite;
   pointer-events: none;
 }
@@ -90,10 +90,10 @@ page {
 }
 
 .b3 {
-  width: 60rpx;
-  height: 60rpx;
-  left: 84%;
-  bottom: 10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  left: 82%;
+  bottom: 6rpx;
   animation-delay: 4s;
 }
 
@@ -103,10 +103,10 @@ page {
     opacity: 0;
   }
   15% {
-    opacity: 0.9;
+    opacity: 0.7;
   }
   100% {
-    transform: translateY(-380rpx);
+    transform: translateY(-240rpx);
     opacity: 0;
   }
 }
@@ -340,7 +340,7 @@ page {
 .slogan-team {
   display: block;
   font-size: 22rpx;
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 /* ===== 操作按钮 ===== */
@@ -380,6 +380,64 @@ page {
 
 .action-section .btn-secondary::after {
   border: none;
+}
+
+/* ===== 进行中的预约 ===== */
+.active-booking {
+  margin: 24rpx 24rpx 0;
+  background: linear-gradient(135deg, #072B5C 0%, #0A3D7A 55%, #0E6E9E 100%);
+  border-radius: 28rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 14rpx 36rpx rgba(7, 43, 92, 0.28);
+}
+
+.active-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.active-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.active-status {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 22rpx;
+}
+
+.active-title {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.active-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.active-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 36rpx;
+  margin-top: 20rpx;
+  padding-right: 100rpx;
+}
+
+.active-link {
+  font-size: 24rpx;
+  color: #7DFFE9;
 }
 
 /* ===== 数据卡片 ===== */

@@ -10,7 +10,7 @@
 
   <!-- 会议现场照片 -->
   <view class="photo-card">
-    <image class="photo" mode="aspectFill" src="{{photo}}" bindtap="previewPhoto" />
+    <image class="photo" mode="aspectFill" src="{{photo}}" bindtap="previewPhoto" aria-label="团队合影" />
     <view class="photo-caption">
       <text class="photo-caption-text">ICACR 2026 会议现场 · 东南大学</text>
     </view>

@@ -4,6 +4,7 @@ const path = require('path');
 const multer = require('multer');
 const config = require('../config');
 const { requireAuth } = require('../middleware/auth');
+const { rateLimit } = require('../middleware/rateLimit');
 const { signPath } = require('../utils/media');
 const { checkImage } = require('../utils/wechat');
 
@@ -55,7 +56,7 @@ const upload = multer({
   }
 });
 
-router.post('/', requireAuth, (req, res, next) => {
+router.post('/', requireAuth, rateLimit({ windowMs: 10 * 60 * 1000, max: 30, keyPrefix: 'upload' }), (req, res, next) => {
   upload.single('file')(req, res, async (err) => {
     if (err) {
       const message = err.code === 'LIMIT_FILE_SIZE' ? '文件不能超过 100MB' : err.message;

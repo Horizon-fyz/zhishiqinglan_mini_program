@@ -3,7 +3,7 @@
   "appid": "wx891b193ac9fab269",
   "projectname": "智拾清澜",
   "compileType": "miniprogram",
-  "libVersion": "2.14.0",
+  "libVersion": "3.18.1",
   "setting": {
     "urlCheck": false,
     "es6": true,
@@ -20,7 +20,7 @@
     "uglifyFileName": false,
     "checkInvalidKey": true,
     "checkSiteMap": true,
-    "uploadWithSourceMap": true,
+    "uploadWithSourceMap": false,
     "compileHotReLoad": false,
     "lazyloadPlaceholderEnable": false,
     "useMultiFrameRuntime": true,
@@ -63,6 +63,18 @@
       {
         "value": "cloudfunctions",
         "type": "folder"
+      },
+      {
+        "value": ".trae",
+        "type": "folder"
+      },
+      {
+        "value": "LICENSE",
+        "type": "file"
+      },
+      {
+        "value": "project.private.config.json",
+        "type": "file"
       }
     ],
     "include": []

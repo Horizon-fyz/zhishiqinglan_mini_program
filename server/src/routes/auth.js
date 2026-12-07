@@ -1,13 +1,14 @@
 const express = require('express');
 const { query } = require('../db');
 const { requireAuth, isAdmin } = require('../middleware/auth');
+const { rateLimit } = require('../middleware/rateLimit');
 const { code2Session } = require('../utils/wechat');
 const jwt = require('jsonwebtoken');
 const config = require('../config');
 
 const router = express.Router();
 
-router.post('/login', async (req, res, next) => {
+router.post('/login', rateLimit({ windowMs: 60 * 1000, max: 20, keyPrefix: 'login' }), async (req, res, next) => {
   try {
     const code = req.body && req.body.code;
     if (!code || typeof code !== 'string') {

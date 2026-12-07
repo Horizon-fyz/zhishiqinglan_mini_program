@@ -5,32 +5,57 @@
       <text class="form-tip">我们会在24小时内联系您，请填写准确信息</text>
     </view>
 
-    <view class="weather-section" wx:if="{{!weatherChecked}}">
-      <view class="weather-card prompt" bindtap="onGetWeather">
+    <view class="weather-section">
+      <view class="weather-card prompt" wx:if="{{!weatherChecked}}" bindtap="onGetWeather">
         <view class="weather-icon">🌤️</view>
         <view class="weather-content">
-          <text class="weather-title">获取当地天气与作业预警</text>
-          <text class="weather-desc">点击获取当前位置天气，用于判断是否适合下水作业</text>
+          <text class="weather-title">{{weatherLoading ? '正在获取天气...' : '获取当地天气与作业预警'}}</text>
+          <text class="weather-desc">用于判断是否适合下水；也可以跳过，勾选下方自行确认安全</text>
         </view>
         <text class="weather-arrow">›</text>
       </view>
-    </view>
 
-    <view class="weather-section" wx:if="{{weatherChecked && weatherInfo}}">
-      <view class="weather-card" wx:if="{{weatherWarning}}" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);">
-        <view class="weather-icon">⚠️</view>
-        <view class="weather-content">
-          <text class="weather-title">天气预警</text>
-          <text class="weather-desc">{{weatherWarning}}</text>
+      <block wx:if="{{weatherChecked}}">
+        <view class="weather-card danger" wx:if="{{weatherState === 'danger'}}">
+          <view class="weather-icon">⚠️</view>
+          <view class="weather-content">
+            <text class="weather-title">天气预警</text>
+            <text class="weather-desc">{{weatherWarning}}</text>
+          </view>
         </view>
+        <view class="weather-card unknown" wx:elif="{{weatherState === 'unknown'}}">
+          <view class="weather-icon">🌥️</view>
+          <view class="weather-content">
+            <text class="weather-title">暂未获取实时天气</text>
+            <text class="weather-desc">请自行确认现场天气；客服也会在联系时再次确认</text>
+            <text class="weather-retry" catchtap="onGetWeather">重新获取</text>
+          </view>
+        </view>
+        <view class="weather-card safe" wx:else>
+          <view class="weather-icon">✅</view>
+          <view class="weather-content">
+            <text class="weather-title">天气条件正常</text>
+            <text class="weather-desc">{{weatherInfo.city}} · {{weatherInfo.temperature}}°C · {{weatherInfo.weather}} · {{weatherInfo.windLevel}}级{{weatherInfo.windDirection}}</text>
+          </view>
+        </view>
+      </block>
+
+      <view class="weather-confirm" wx:if="{{weatherState === 'unknown'}}">
+        <checkbox-group bindchange="onWeatherAcknowledgeChange">
+          <label class="weather-confirm-label">
+            <checkbox value="ack" checked="{{weatherAcknowledged}}" color="#0E6E9E" />
+            <text>我已知晓无法获取实时天气，并已自行确认现场安全</text>
+          </label>
+        </checkbox-group>
       </view>
-      <view class="weather-card safe" wx:else>
-        <view class="weather-icon">✅</view>
-        <view class="weather-content">
-          <text class="weather-title">{{weatherInfo.fallback ? '暂未获取实时天气' : '天气条件正常'}}</text>
-          <text class="weather-desc" wx:if="{{weatherInfo.fallback}}">未能获取当前位置的天气，请自行确认现场天气情况</text>
-          <text class="weather-desc" wx:else>{{weatherInfo.city}} · {{weatherInfo.temperature}}°C · {{weatherInfo.weather}} · {{weatherInfo.windLevel}}级{{weatherInfo.windDirection}}</text>
-        </view>
+
+      <view class="weather-confirm danger" wx:if="{{weatherState === 'danger'}}">
+        <checkbox-group bindchange="onWeatherOverrideChange">
+          <label class="weather-confirm-label">
+            <checkbox value="override" checked="{{weatherOverride}}" color="#E64340" />
+            <text>仍要提交，等待人工确认后再安排作业</text>
+          </label>
+        </checkbox-group>
       </view>
     </view>
 
@@ -50,13 +75,15 @@
         <input class="form-input location-input" placeholder="请输入或选择位置" value="{{location}}" bindinput="onLocationChange" />
         <button class="location-btn" bindtap="chooseLocation">选择地址</button>
       </view>
+      <text class="location-hint" wx:if="{{latitude}}">已获取坐标，客服可直接导航到落水点</text>
     </view>
 
     <view class="form-group">
       <view class="form-label">掉落物品类型 <text class="required">*</text></view>
       <picker class="picker-field" mode="selector" range="{{itemTypes}}" bindchange="onItemTypeChange">
         <view class="picker-value {{itemType ? '' : 'placeholder'}}">
-          {{itemType || '请选择物品类型'}}
+          <text>{{itemType || '请选择物品类型'}}</text>
+          <text class="picker-arrow">›</text>
         </view>
       </picker>
     </view>
@@ -65,9 +92,22 @@
       <view class="form-label">落水时间 <text class="required">*</text></view>
       <picker class="picker-field" mode="date" start="{{minDate}}" bindchange="onItemTimeChange">
         <view class="picker-value {{itemTime ? '' : 'placeholder'}}">
-          {{itemTime || '请选择落水时间'}}
+          <text>{{itemTime || '请选择落水日期'}}</text>
+          <text class="picker-arrow">›</text>
         </view>
       </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">紧急程度 <text class="required">*</text></view>
+      <view class="urgency-list">
+        <view class="urgency-item {{urgency === item.value ? 'active' : ''}}"
+              wx:for="{{urgencyOptions}}" wx:key="value"
+              bindtap="onUrgencyChange" data-value="{{item.value}}">
+          <text class="urgency-label">{{item.label}}</text>
+          <text class="urgency-desc">{{item.desc}}</text>
+        </view>
+      </view>
     </view>
 
     <view class="form-group">
@@ -78,11 +118,15 @@
     <view class="form-group">
       <view class="form-label">现场照片</view>
       <view class="image-list">
-        <view class="image-item" wx:for="{{images}}" wx:key="*this">
-          <image src="{{item}}" mode="aspectFill" />
-          <view class="image-remove" bindtap="removeImage" data-index="{{index}}">×</view>
+        <view class="image-item" wx:for="{{images}}" wx:key="id">
+          <image src="{{item.url}}" mode="aspectFill" aria-label="已选照片"
+                 bindtap="previewImages" data-id="{{item.id}}" />
+          <view class="image-status" wx:if="{{item.status === 'uploading'}}">上传中...</view>
+          <view class="image-status failed" wx:if="{{item.status === 'failed'}}"
+                catchtap="retryImage" data-id="{{item.id}}">上传失败，点击重试</view>
+          <view class="image-remove" catchtap="removeImage" data-id="{{item.id}}" aria-label="删除照片">×</view>
         </view>
-        <view class="image-add" bindtap="chooseImage" wx:if="{{images.length < 3}}">
+        <view class="image-add" bindtap="chooseImage" wx:if="{{images.length < 3}}" aria-label="添加照片">
           <text>+</text>
           <text class="image-tip">添加照片</text>
         </view>
@@ -93,10 +137,13 @@
       <view class="form-label">现场视频 <text class="tip">(限100MB以内)</text></view>
       <view class="video-section">
         <view class="video-item" wx:if="{{video}}">
-          <video src="{{video}}" class="video-preview" show-center-play-btn controls />
-          <view class="video-remove" bindtap="removeVideo">×</view>
+          <video src="{{video.tempPath}}" class="video-preview" show-center-play-btn controls />
+          <view class="video-status" wx:if="{{video.status === 'uploading'}}">视频上传中...</view>
+          <view class="video-status failed" wx:if="{{video.status === 'failed'}}"
+                catchtap="retryVideo">上传失败，点击重试</view>
+          <view class="video-remove" catchtap="removeVideo" aria-label="删除视频">×</view>
         </view>
-        <view class="video-add" bindtap="chooseVideo" wx:if="{{!video}}">
+        <view class="video-add" bindtap="chooseVideo" wx:if="{{!video}}" aria-label="添加视频">
           <text>+</text>
           <text class="video-tip">添加视频</text>
         </view>
@@ -104,20 +151,27 @@
     </view>
 
     <view class="privacy-section">
-      <view class="privacy-row">
+      <view class="privacy-check-line">
         <checkbox-group class="privacy-checkbox-group" bindchange="onPrivacyChange">
           <label class="privacy-label">
             <checkbox value="agree" color="#0E6E9E" />
             <text class="privacy-text">我已阅读并同意</text>
           </label>
         </checkbox-group>
+      </view>
+      <view class="privacy-links">
         <text class="privacy-link" catchtap="openAgreement">《用户服务协议》</text>
         <text class="privacy-text">和</text>
         <text class="privacy-link" catchtap="openPrivacy">《隐私政策》</text>
       </view>
     </view>
 
-    <button class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="submitForm">提交预约</button>
+    <view class="submit-bar">
+      <text class="submit-hint" wx:if="{{!canSubmit}}">{{submitHint}}</text>
+      <button class="submit-btn {{canSubmit ? '' : 'disabled'}}"
+              disabled="{{!canSubmit || submitting}}"
+              bindtap="submitForm">提交预约</button>
+    </view>
   </view>
 
   <!-- 彩蛋：预约成功水泡庆祝 -->
@@ -130,14 +184,18 @@
     <view class="bk-bubble bk6"></view>
     <view class="bk-bubble bk7"></view>
     <view class="bk-sub"></view>
-    <view class="bk-text-wrap">
+    <view class="bk-text-wrap" catchtap="noop">
       <text class="bk-title">🎉 预约成功！</text>
-      <text class="bk-subtitle">我们将在24小时内联系您</text>
+      <text class="bk-subtitle">我们将在 24 小时内联系您</text>
       <view class="bk-badge">
-        <text class="bk-badge-text">已收到您的打捞需求</text>
+        <text class="bk-badge-text">预约编号 {{successBooking.bookingNo}}</text>
+      </view>
+      <view class="bk-actions">
+        <button class="bk-btn primary" bindtap="viewMyBookings">查看我的预约</button>
+        <button class="bk-btn ghost" bindtap="goHome">返回首页</button>
       </view>
     </view>
-    <view class="bk-hint">点击任意处返回</view>
+    <view class="bk-hint">点击空白处关闭</view>
   </view>
 
   <privacy-popup />

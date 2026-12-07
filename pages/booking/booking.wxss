@@ -3,6 +3,7 @@
   background: #ffffff;
   margin: 24rpx;
   padding: 32rpx;
+  padding-bottom: 280rpx;
   border-radius: 28rpx;
   box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.08);
 }
@@ -36,7 +37,7 @@
 .form-tip {
   display: block;
   font-size: 26rpx;
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 .weather-section {
@@ -56,9 +57,69 @@
   box-shadow: 0 10rpx 24rpx rgba(0, 194, 178, 0.25);
 }
 
+.weather-card.danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+  box-shadow: 0 10rpx 24rpx rgba(238, 90, 90, 0.28);
+}
+
 .weather-card.prompt {
-  background: linear-gradient(135deg, #0A3D7A 0%, #0E6E9E 100%);
-  box-shadow: 0 10rpx 24rpx rgba(10, 61, 122, 0.22);
+  background: #f2fafc;
+  border: 2rpx solid rgba(0, 194, 178, 0.25);
+  box-shadow: none;
+}
+
+.weather-card.prompt .weather-title {
+  color: #0A3D7A;
+}
+
+.weather-card.prompt .weather-desc {
+  color: #5c7486;
+}
+
+.weather-card.prompt .weather-arrow {
+  color: #0E6E9E;
+}
+
+.weather-card.unknown {
+  background: #f2fafc;
+  border: 2rpx solid rgba(250, 140, 22, 0.35);
+}
+
+.weather-card.unknown .weather-title {
+  color: #b45309;
+}
+
+.weather-card.unknown .weather-desc {
+  color: #5c7486;
+}
+
+.weather-retry {
+  display: inline-block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #0E6E9E;
+  text-decoration: underline;
+}
+
+.weather-confirm {
+  background: #ffffff;
+  border: 2rpx dashed rgba(14, 110, 158, 0.35);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+}
+
+.weather-confirm.danger {
+  border-color: rgba(230, 67, 64, 0.5);
+  background: #fff8f8;
+}
+
+.weather-confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #5c7486;
+  line-height: 1.5;
 }
 
 .weather-arrow {
@@ -127,6 +188,52 @@
   flex: 1;
 }
 
+.location-hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #00A88A;
+}
+
+.urgency-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.urgency-item {
+  width: calc(50% - 8rpx);
+  box-sizing: border-box;
+  padding: 18rpx 20rpx;
+  background: #f2fafc;
+  border: 2rpx solid rgba(0, 194, 178, 0.25);
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.urgency-item.active {
+  background: rgba(0, 224, 198, 0.12);
+  border-color: #00C2B2;
+  box-shadow: 0 6rpx 16rpx rgba(0, 194, 178, 0.18);
+}
+
+.urgency-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #233a52;
+}
+
+.urgency-item.active .urgency-label {
+  color: #0A3D7A;
+}
+
+.urgency-desc {
+  font-size: 20rpx;
+  color: #6b8798;
+}
+
 .location-btn {
   width: 160rpx;
   height: 88rpx;
@@ -154,12 +261,23 @@
 }
 
 .picker-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 28rpx;
   color: #3d5568;
 }
 
+.picker-arrow {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #8aa3b5;
+  margin-left: 12rpx;
+}
+
 .picker-value.placeholder {
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 .form-textarea {
@@ -181,8 +299,8 @@
 }
 
 .image-item {
-  width: 200rpx;
-  height: 200rpx;
+  width: 160rpx;
+  height: 160rpx;
   position: relative;
   border-radius: 16rpx;
   overflow: hidden;
@@ -191,6 +309,22 @@
 .image-item image {
   width: 100%;
   height: 100%;
+}
+
+.image-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6rpx 0;
+  text-align: center;
+  font-size: 20rpx;
+  color: #ffffff;
+  background: rgba(7, 43, 92, 0.65);
+}
+
+.image-status.failed {
+  background: rgba(230, 67, 64, 0.85);
 }
 
 .image-remove {
@@ -208,8 +342,8 @@
 }
 
 .image-add {
-  width: 200rpx;
-  height: 200rpx;
+  width: 160rpx;
+  height: 160rpx;
   background: #f2fafc;
   border: 2rpx dashed rgba(0, 194, 178, 0.45);
   border-radius: 16rpx;
@@ -217,28 +351,34 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8rpx;
+  gap: 6rpx;
   box-sizing: border-box;
 }
 
 .image-add text:first-child {
-  font-size: 64rpx;
+  font-size: 52rpx;
   color: #0E6E9E;
 }
 
 .image-tip {
   font-size: 24rpx;
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 .privacy-section {
-  margin: 40rpx 0;
+  margin: 40rpx 0 24rpx;
 }
 
-.privacy-row {
+.privacy-check-line {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+}
+
+.privacy-links {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+  padding-left: 40rpx;
 }
 
 .privacy-checkbox-group {
@@ -265,6 +405,26 @@
   text-decoration: underline;
 }
 
+.submit-bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 200;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 16rpx 20rpx 20rpx;
+  box-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.18);
+}
+
+.submit-hint {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: #6b8798;
+  margin-bottom: 8rpx;
+}
+
 .submit-btn {
   width: 100%;
   height: 96rpx;
@@ -289,7 +449,7 @@
 
 .tip {
   font-size: 24rpx;
-  color: #9db4c4;
+  color: #6b8798;
   font-weight: normal;
 }
 
@@ -323,28 +483,45 @@
   z-index: 1;
 }
 
+.video-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: #ffffff;
+  background: rgba(7, 43, 92, 0.65);
+  z-index: 1;
+}
+
+.video-status.failed {
+  background: rgba(230, 67, 64, 0.85);
+}
+
 .video-add {
   width: 100%;
-  height: 400rpx;
+  height: 120rpx;
   background: #f2fafc;
   border: 2rpx dashed rgba(0, 194, 178, 0.45);
   border-radius: 16rpx;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 8rpx;
+  gap: 16rpx;
   box-sizing: border-box;
 }
 
 .video-add text:first-child {
-  font-size: 64rpx;
+  font-size: 48rpx;
   color: #0E6E9E;
 }
 
 .video-tip {
   font-size: 24rpx;
-  color: #9db4c4;
+  color: #6b8798;
 }
 
 /* ===== 彩蛋：预约成功水泡庆祝 ===== */
@@ -497,6 +674,39 @@
   color: #7DFFE9;
   font-size: 24rpx;
   letter-spacing: 2rpx;
+}
+
+.bk-actions {
+  margin-top: 40rpx;
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.bk-btn {
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 42rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.bk-btn::after {
+  border: none;
+}
+
+.bk-btn.primary {
+  background: linear-gradient(135deg, #00E0C6 0%, #12A5C8 100%);
+  color: #06305F;
+}
+
+.bk-btn.ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 2rpx solid rgba(255, 255, 255, 0.35);
 }
 
 .bk-hint {
