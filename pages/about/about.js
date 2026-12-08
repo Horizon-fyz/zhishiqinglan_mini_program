@@ -1,6 +1,8 @@
+const { MEDIA_BASE } = require('../../utils/config.js');
+
 Page({
   data: {
-    teamImage: '/pages/images/team.jpg',
+    teamImage: MEDIA_BASE + '/team.jpg',
     teachers: ['秦峰', '周茂华'],
     leaders: ['汤镕彰', '张昊然'],
     timeline: [
@@ -26,9 +28,9 @@ Page({
           '后续搭载树莓派处理摄像头画面，成功通过摄像头观测并夹取目标，完成实验流程；但发现摄像头防水有问题、画面有延迟，决定升级防水工艺、换用更好的图传模块。'
         ],
         photos: [
-          { src: '/pages/images/doclog/gen1_circuit.png', caption: '电路搭建草图' },
-          { src: '/pages/images/doclog/gen1_assembly.jpg', caption: '组员认真组装第一代船体' },
-          { src: '/pages/images/doclog/gen1_hull.jpg', caption: '第一代双瓶船体雏形' }
+          { src: MEDIA_BASE + '/doclog/gen1_circuit.png', caption: '电路搭建草图' },
+          { src: MEDIA_BASE + '/doclog/gen1_assembly.jpg', caption: '组员认真组装第一代船体' },
+          { src: MEDIA_BASE + '/doclog/gen1_hull.jpg', caption: '第一代双瓶船体雏形' }
         ]
       },
       {
@@ -40,9 +42,9 @@ Page({
           '但下水验证时发现重大问题：船体设计过短，航行中极易侧翻，为保障安全放弃该版本。期间还解决了遥控读取问题 —— 接收机用的是 SBUS 协议而非传统 UART，加入电平反转宏后成功读到连续数据。'
         ],
         photos: [
-          { src: '/pages/images/doclog/gen2_pvc1.jpg', caption: '组员使用 PVC 管材搭建框架' },
-          { src: '/pages/images/doclog/gen2_pvc2.jpg', caption: 'PVC 框架与 3D 打印件' },
-          { src: '/pages/images/doclog/gen2_pvc3.jpg', caption: '协作搭建第二代装置' }
+          { src: MEDIA_BASE + '/doclog/gen2_pvc1.jpg', caption: '组员使用 PVC 管材搭建框架' },
+          { src: MEDIA_BASE + '/doclog/gen2_pvc2.jpg', caption: 'PVC 框架与 3D 打印件' },
+          { src: MEDIA_BASE + '/doclog/gen2_pvc3.jpg', caption: '协作搭建第二代装置' }
         ]
       },
       {
@@ -57,8 +59,8 @@ Page({
           '初代滚筒靠 3 个滚轮固定，提拉与承重功能混杂，常出现卡齿。后改为亚克力板承重结构、电机独立安装，新滚筒不再卡齿，速度更快更灵活。'
         ],
         photos: [
-          { src: '/pages/images/doclog/gen3_hull.jpg', caption: '第三代双体船原型' },
-          { src: '/pages/images/doclog/gen3_solder.jpg', caption: '摄像头封装与焊接调试' }
+          { src: MEDIA_BASE + '/doclog/gen3_hull.jpg', caption: '第三代双体船原型' },
+          { src: MEDIA_BASE + '/doclog/gen3_solder.jpg', caption: '摄像头封装与焊接调试' }
         ]
       },
       {
@@ -71,9 +73,9 @@ Page({
           '目前第四代已进入测试阶段：YOLOv8 辅助识别完成真实水下环境验证，水下识别手机置信度达 92%；团队在校园水池持续开展实地测试。2026 年 9 月，深圳卫视《第一现场》对项目进行了采访报道，并在泳池完成了真实打捞演示。'
         ],
         photos: [
-          { src: '/pages/images/doclog/gen4_ai.jpg', caption: 'AI 辅助识别 · 真实水下识别手机（置信度 92%）' },
-          { src: '/pages/images/doclog/gen4_test.jpg', caption: '团队在校园水域开展实地测试' },
-          { src: '/pages/images/doclog/gen4_news.jpg', caption: '深圳卫视《第一现场》泳池打捞演示画面' }
+          { src: MEDIA_BASE + '/doclog/gen4_ai.jpg', caption: 'AI 辅助识别 · 真实水下识别手机（置信度 92%）' },
+          { src: MEDIA_BASE + '/doclog/gen4_test.jpg', caption: '团队在校园水域开展实地测试' },
+          { src: MEDIA_BASE + '/doclog/gen4_news.jpg', caption: '深圳卫视《第一现场》泳池打捞演示画面' }
         ]
       }
     ],
@@ -139,7 +141,7 @@ Page({
   onShareTimeline() {
     return {
       title: '智拾清澜 - 了解我们',
-      imageUrl: '/pages/images/team.jpg',
+      imageUrl: MEDIA_BASE + '/team.jpg',
       query: ''
     };
   }

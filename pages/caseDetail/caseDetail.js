@@ -1,4 +1,5 @@
 const { findCase, CASE_STEPS } = require('../../utils/cases.js');
+const { MEDIA_BASE } = require('../../utils/config.js');
 
 Page({
   data: {
@@ -26,7 +27,7 @@ Page({
     const item = this.data.caseData;
     return {
       title: item ? item.title : '智拾清澜 - 服务案例',
-      imageUrl: item ? item.image : '/pages/images/case.jpg',
+      imageUrl: item ? item.image : MEDIA_BASE + '/case.jpg',
       query: item ? 'id=' + item.id : ''
     };
   }

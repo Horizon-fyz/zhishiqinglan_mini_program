@@ -10,7 +10,7 @@ const { checkImage } = require('../utils/wechat');
 
 const router = express.Router();
 
-const ALLOWED_TYPES = new Set(['avatars', 'booking-images', 'booking-videos']);
+const ALLOWED_TYPES = new Set(['avatars', 'booking-images', 'booking-videos', 'cs-images']);
 const EXT_MAP = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -46,7 +46,8 @@ const upload = multer({
   limits: { fileSize: 100 * 1024 * 1024 },
   fileFilter(req, file, cb) {
     const type = resolveType(req);
-    const ok = type === 'avatars'
+    const imageOnly = type === 'avatars' || type === 'cs-images';
+    const ok = imageOnly
       ? file.mimetype.startsWith('image/')
       : (file.mimetype.startsWith('image/') || file.mimetype.startsWith('video/'));
     if (!ok) {

@@ -19,7 +19,7 @@
       <view class="status-badge {{activeBooking.statusClass}}">{{activeBooking.statusLabel}}</view>
     </view>
     <text class="active-title">{{activeBooking.itemType}} · {{activeBooking.addressName || activeBooking.location}}</text>
-    <text class="active-desc">预约编号 #{{activeBooking._id}} · {{activeBooking.itemTimeText}}</text>
+    <text class="active-desc">预约编号 #{{activeBooking.shortId || activeBooking._id}} · {{activeBooking.itemTimeText}}</text>
     <view class="active-actions">
       <button class="active-btn" catchtap="goToCsChat">联系客服</button>
       <button class="active-btn ghost" catchtap="viewBookingDetail" data-id="{{activeBooking._id}}">查看进度</button>
@@ -48,7 +48,7 @@
             <text class="booking-location">{{item.itemType}} · {{item.addressName || item.location}}</text>
             <view class="booking-status {{item.statusClass}}">{{item.statusLabel}}</view>
           </view>
-          <text class="booking-time">#{{item._id}} · {{item.itemTimeText}}</text>
+          <text class="booking-time">#{{item.shortId || item._id}} · {{item.itemTimeText}}</text>
         </view>
         <text class="menu-arrow">›</text>
       </view>

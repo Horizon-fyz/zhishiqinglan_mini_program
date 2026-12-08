@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { pool, query } = require('../src/db');
+const { normalizeStatus } = require('../src/constants');
 
 const exportDir = process.argv[2] || path.join(__dirname, '..', 'exports');
 
@@ -98,12 +99,20 @@ async function importBookings() {
     if (!r.name || !r.phone || !r.location || !r.itemType || !r.itemTime) continue;
     const itemTime = toDateString(r.itemTime);
     if (!itemTime) continue;
+    const openid = r.openid || r._openid || '';
+    // 源数据没有稳定唯一 ID，按业务关键字段去重，避免重复执行时重复插入
+    const exists = await query(
+      `SELECT id FROM bookings
+       WHERE openid = ? AND phone = ? AND location = ? AND item_time = ? LIMIT 1`,
+      [openid, r.phone, r.location, itemTime]
+    );
+    if (exists.length) continue;
     await query(
       `INSERT INTO bookings
         (openid, name, phone, location, item_type, item_time, item_desc, images, video, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, NOW()), COALESCE(?, NOW()))`,
       [
-        r.openid || r._openid || '',
+        openid,
         r.name,
         r.phone,
         r.location,
@@ -112,7 +121,7 @@ async function importBookings() {
         r.itemDesc || '',
         JSON.stringify(normalizeImages(r.images)),
         r.video || '',
-        r.status || '待联系',
+        normalizeStatus(r.status),
         toDate(r.createTime),
         toDate(r.updateTime)
       ]

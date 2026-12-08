@@ -40,6 +40,7 @@ Page({
     this.setData({ mode });
 
     if (options.id) {
+      this._bookingId = options.id;
       this.loadBooking(options.id, mode);
       return;
     }
@@ -54,6 +55,7 @@ Page({
   },
 
   async loadBooking(id, mode) {
+    this._bookingId = id;
     this.setData({ loading: true, errorText: '' });
     try {
       const result = await api.get('/bookings/' + id);
@@ -100,14 +102,18 @@ Page({
 
     if (fromCache) wx.setStorageSync('currentBooking', raw);
 
-    if ((mode === 'admin' || this.data.mode === 'admin') && !getApp().globalData.isAdmin) {
-      // 管理端入口被普通用户打开时，降级为用户视图
+    if (mode === 'admin' || this.data.mode === 'admin') {
+      // 管理端入口需等待登录态就绪后再判断，避免冷启动时误判为普通用户并脱敏手机号
       const app = getApp();
       app.waitForOpenid().then(() => {
         if (app.globalData.isAdmin) return;
+        const current = this.data.booking;
         this.setData({
           mode: 'user',
-          booking: Object.assign({}, this.data.booking, { phone: maskPhone(this.data.booking.phone) })
+          booking: current
+            ? Object.assign({}, current, { phone: maskPhone(current.phone) })
+            : current,
+          canCancel: current ? ACTIVE_STATUSES.includes(current.status) : false
         });
       }).catch(() => {});
     }
@@ -265,6 +271,7 @@ Page({
           history: updated.history || [],
           timeline: this.buildTimeline(updated, updated.history || []),
           nextStatuses: this.buildNextStatuses(updated.status),
+          canCancel: this.data.mode === 'user' && ACTIVE_STATUSES.includes(updated.status),
           showStatusPicker: false
         });
         wx.setStorageSync('currentBooking', updated);
@@ -320,7 +327,10 @@ Page({
           booking: updated,
           history: updated.history || [],
           timeline: this.buildTimeline(updated, updated.history || []),
-          nextStatuses: this.buildNextStatuses(updated.status)
+          nextStatuses: this.buildNextStatuses(updated.status),
+          currentStatus: updated.status,
+          currentStatusLabel: STATUS[updated.status].label,
+          canCancel: this.data.mode === 'user' && ACTIVE_STATUSES.includes(updated.status)
         });
         wx.setStorageSync('currentBooking', updated);
         wx.showToast({ title: '预约已取消', icon: 'none' });
@@ -361,9 +371,12 @@ Page({
   },
 
   retry() {
-    if (this.data.booking && this.data.booking._id) {
-      this.loadBooking(this.data.booking._id, this.data.mode);
+    const id = (this.data.booking && this.data.booking._id) || this._bookingId;
+    if (!id) {
+      wx.showToast({ title: '请返回重新进入', icon: 'none' });
+      return;
     }
+    this.loadBooking(id, this.data.mode);
   },
 
   onShareAppMessage() {

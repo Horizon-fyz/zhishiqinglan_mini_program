@@ -97,9 +97,14 @@ router.get('/conversations', requireAuth, requireAdmin, async (req, res, next) =
     const rows = await query(
       `SELECT c.openid, c.user_avatar, c.user_nickname, c.last_message, c.last_time,
               c.unread_user, c.unread_admin, c.created_at, c.updated_at,
-              u.avatar_url AS account_avatar, u.nick_name AS account_nickname
+              u.avatar_url AS account_avatar, u.nick_name AS account_nickname,
+              lm.avatar_url AS msg_avatar, lm.user_nickname AS msg_nickname
        FROM cs_conversations c
        LEFT JOIN users u ON u.openid = c.openid
+       LEFT JOIN cs_messages lm ON lm.id = (
+         SELECT MAX(m2.id) FROM cs_messages m2
+         WHERE m2.conversation_id = c.openid AND m2.from_role = 'user'
+       )
        ${whereSql}
        ORDER BY c.last_time DESC
        LIMIT 50`,
@@ -115,23 +120,9 @@ router.get('/conversations', requireAuth, requireAdmin, async (req, res, next) =
       unreadAdmin: r.unread_admin,
       createTime: r.created_at,
       updateTime: r.updated_at,
-      userAvatar: toSignedUrl(r.account_avatar || r.user_avatar || ''),
-      userNickName: r.account_nickname || r.user_nickname || ''
-    }));
-
-    // 云端无头像昵称时，回退取最近一条用户消息携带的信息
-    await Promise.all(list.map(async (c) => {
-      if (c.userAvatar || c.userNickName) return;
-      const latest = await query(
-        `SELECT avatar_url, user_nickname FROM cs_messages
-         WHERE conversation_id = ? AND from_role = 'user'
-         ORDER BY id DESC LIMIT 1`,
-        [c._id]
-      );
-      if (latest[0]) {
-        c.userAvatar = toSignedUrl(latest[0].avatar_url || '');
-        c.userNickName = latest[0].user_nickname || '';
-      }
+      // 云端无头像昵称时，回退取最近一条用户消息携带的信息
+      userAvatar: toSignedUrl(r.account_avatar || r.user_avatar || r.msg_avatar || ''),
+      userNickName: r.account_nickname || r.user_nickname || r.msg_nickname || ''
     }));
 
     res.json({ success: true, data: list });

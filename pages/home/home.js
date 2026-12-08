@@ -1,14 +1,15 @@
 const api = require('../../utils/api.js');
 const { ACTIVE_STATUSES, decorateList, CONTACT } = require('../../utils/constants.js');
+const { MEDIA_BASE } = require('../../utils/config.js');
 
 Page({
   data: {
     activeBooking: null,
-    activeLoading: false,
+    eggVideoUrl: MEDIA_BASE + '/egg-video.mp4',
     bannerList: [
-      { id: 1, image: '/pages/images/banner1.jpeg', title: '产品实拍图' },
-      { id: 2, image: '/pages/images/banner2.jpg', title: '团队测试图' },
-      { id: 3, image: '/pages/images/team.jpg', title: '项目宣传图' }
+      { id: 1, image: MEDIA_BASE + '/banner1.jpeg', title: '产品实拍图' },
+      { id: 2, image: MEDIA_BASE + '/banner2.jpg', title: '团队测试图' },
+      { id: 3, image: MEDIA_BASE + '/team.jpg', title: '项目宣传图' }
     ],
     currentBanner: 0,
     videoShow: false,
@@ -28,13 +29,13 @@ Page({
     caseStudy: {
       title: '深圳湾公园手机打捞',
       desc: '游客手机不慎落入水中，团队接到预约后30分钟内完成打捞，手机完好无损归还失主。',
-      image: '/pages/images/case.jpg'
+      image: MEDIA_BASE + '/case.jpg'
     },
     mediaReport: {
       source: '深圳卫视 · 第一现场',
       title: '深圳高中生自创"水下打捞神器" 千元破局水域打捞难题',
       desc: '近日，深圳都市频道《第一现场》栏目对智拾清澜创客团队进行了专题采访报道。团队成员汤镕彰、张昊然向记者介绍了水下打捞机器人的一键返航、一键定位等核心功能，以及通过低成本方案破解水域打捞难题的创新思路。',
-      coverImage: '/pages/images/media_anchor.jpg',
+      coverImage: MEDIA_BASE + '/media_anchor.jpg',
       url: 'https://www.sztv.com.cn/ysz/dsdb/dspd/dyxc/83894266.shtml'
     },
     paperEntry: {
@@ -52,21 +53,21 @@ Page({
     this.loadActiveBooking();
   },
   async loadActiveBooking() {
-    this.setData({ activeLoading: true });
+    // 30 秒内不重复请求，避免每次切回首页都打网络
+    if (this._activeFetchedAt && Date.now() - this._activeFetchedAt < 30000) return;
     try {
       const result = await api.get('/bookings/mine');
+      this._activeFetchedAt = Date.now();
       if (result && result.success) {
         const list = decorateList(result.data || []);
         const activeBooking = list.find((item) => ACTIVE_STATUSES.includes(item.status)) || null;
         if (activeBooking) {
           activeBooking.itemTimeText = String(activeBooking.itemTime || '').slice(0, 10);
         }
-        this.setData({ activeBooking, activeLoading: false });
-        return;
+        this.setData({ activeBooking });
       }
-      this.setData({ activeLoading: false });
     } catch (err) {
-      this.setData({ activeLoading: false });
+      this._activeFetchedAt = Date.now();
     }
   },
   goToActiveBooking() {
@@ -193,7 +194,7 @@ Page({
   onShareTimeline() {
     return {
       title: '智拾清澜 - 专业水下打捞服务',
-      imageUrl: '/pages/images/banner1.jpeg',
+      imageUrl: MEDIA_BASE + '/banner1.jpeg',
       query: ''
     };
   }

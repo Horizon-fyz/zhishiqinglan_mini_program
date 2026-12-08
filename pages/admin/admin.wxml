@@ -1,6 +1,11 @@
 <view class="container">
+  <!-- 权限校验中 -->
+  <view class="loading" wx:if="{{!permissionReady}}">
+    <text>加载中...</text>
+  </view>
+
   <!-- 无权限提示 -->
-  <view class="auth-box" wx:if="{{!hasPermission}}">
+  <view class="auth-box" wx:if="{{permissionReady && !hasPermission}}">
     <view class="auth-card">
       <view class="auth-icon">
         <text>🔒</text>
@@ -17,7 +22,8 @@
       <view class="search-row">
         <text class="search-icon">⌕</text>
         <input class="search-input" placeholder="搜索姓名 / 电话 / 地点"
-               value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" />
+               value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm"
+               confirm-type="search" />
         <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</text>
       </view>
       <view class="date-row">
@@ -75,7 +81,7 @@
         <view class="card-header">
           <view class="name-group">
             <text class="booking-name">{{item.name}}</text>
-            <text class="booking-no">#{{item._id}}</text>
+            <text class="booking-no">#{{item.shortId || item._id}}</text>
           </view>
           <view class="status-badge {{item.statusClass}}">{{item.statusLabel}}</view>
         </view>

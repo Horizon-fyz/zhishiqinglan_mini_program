@@ -40,7 +40,8 @@
         </view>
         <view class="msg-body">
           <image class="msg-image" wx:if="{{item.type === 'image'}}" src="{{item.mediaUrl}}"
-                 mode="widthFix" bindtap="previewMessageImage" data-url="{{item.mediaUrl}}" />
+                 mode="widthFix" lazy-load aria-label="聊天图片"
+                 bindtap="previewMessageImage" data-url="{{item.mediaUrl}}" />
           <view class="msg-location" wx:elif="{{item.type === 'location'}}"
                 bindtap="openMessageLocation"
                 data-lat="{{item.latitude}}" data-lng="{{item.longitude}}"

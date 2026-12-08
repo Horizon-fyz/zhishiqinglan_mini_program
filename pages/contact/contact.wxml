@@ -33,13 +33,13 @@
   </view>
 
   <view class="chat-section">
-    <button class="chat-btn" bindtap="goToCsChat">
+    <view class="chat-btn" bindtap="goToCsChat">
       <view class="chat-btn-main">
         <text class="chat-btn-title">在线咨询</text>
         <text class="chat-btn-desc">客服在线时优先回复，也可以直接留言</text>
       </view>
       <text class="chat-btn-arrow">›</text>
-    </button>
+    </view>
   </view>
 
   <view class="qrcode-section">

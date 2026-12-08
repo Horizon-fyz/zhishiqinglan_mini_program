@@ -1,4 +1,0 @@
-{
-  "read": "auth.openid == doc.openid",
-  "write": true
-}

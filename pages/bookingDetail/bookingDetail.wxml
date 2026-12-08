@@ -5,7 +5,7 @@
 
   <view class="error-state" wx:elif="{{errorText}}">
     <text class="error-text">{{errorText}}</text>
-    <button class="error-btn" wx:if="{{booking}}" bindtap="retry">重新加载</button>
+    <button class="error-btn" bindtap="retry">重新加载</button>
   </view>
 
   <block wx:else>
@@ -16,7 +16,7 @@
         <view class="status-badge {{booking.statusClass}}">{{booking.statusLabel}}</view>
       </view>
       <view class="banner-meta">
-        <text class="banner-no">预约编号 #{{booking._id}}</text>
+        <text class="banner-no">预约编号 #{{booking.shortId || booking._id}}</text>
         <text class="banner-time">提交于 {{booking.createTimeText || '—'}}</text>
       </view>
     </view>

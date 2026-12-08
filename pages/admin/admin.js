@@ -13,7 +13,8 @@ Page({
     bookingList: [],
     loading: false,
     loadingMore: false,
-    hasPermission: false,
+    hasPermission: null,
+    permissionReady: false,
     statusTabs: [],
     activeStatus: 'all',
     keyword: '',
@@ -44,13 +45,13 @@ Page({
     try {
       await app.waitForOpenid();
       const isAdmin = !!app.globalData.isAdmin;
-      this.setData({ hasPermission: isAdmin });
+      this.setData({ hasPermission: isAdmin, permissionReady: true });
       if (isAdmin) {
         this.loadBookings(true);
         this.loadCsUnread();
       }
     } catch (err) {
-      this.setData({ hasPermission: false });
+      this.setData({ hasPermission: false, permissionReady: true });
     }
   },
 
@@ -68,6 +69,10 @@ Page({
 
   async loadBookings(reset) {
     if (!this.data.hasPermission) return;
+    // reset 与加载更多互斥，避免同一时刻叠加请求
+    if (!reset && (this.data.loading || this.data.loadingMore)) return;
+    const seq = (this._loadSeq || 0) + 1;
+    this._loadSeq = seq;
     const page = reset ? 1 : this.data.page + 1;
     if (reset) this.setData({ loading: true });
     else this.setData({ loadingMore: true });
@@ -81,6 +86,8 @@ Page({
         page,
         pageSize: this.data.pageSize
       });
+      // 已有更新的请求时丢弃过期响应，避免旧结果覆盖新筛选
+      if (seq !== this._loadSeq) return;
       const list = decorateList(result.data || []).map((item) => {
         const next = ADVANCE[item.status];
         return Object.assign({}, item, {
@@ -101,6 +108,7 @@ Page({
         loadingMore: false
       });
     } catch (err) {
+      if (seq !== this._loadSeq) return;
       this.setData({ loading: false, loadingMore: false });
       wx.showToast({
         title: err.statusCode === 403 ? '无管理员权限' : (err.message || '加载失败'),
@@ -140,16 +148,30 @@ Page({
     if (this._searchTimer) clearTimeout(this._searchTimer);
     this._searchTimer = setTimeout(() => this.loadBookings(true), 400);
   },
+  onSearchConfirm() {
+    if (this._searchTimer) clearTimeout(this._searchTimer);
+    this.loadBookings(true);
+  },
   clearSearch() {
     this.setData({ keyword: '' });
     this.loadBookings(true);
   },
   onDateFromChange(e) {
-    this.setData({ dateFrom: e.detail.value });
+    const value = e.detail.value;
+    if (value && this.data.dateTo && value > this.data.dateTo) {
+      wx.showToast({ title: '开始日期不能晚于结束日期', icon: 'none' });
+      return;
+    }
+    this.setData({ dateFrom: value });
     this.loadBookings(true);
   },
   onDateToChange(e) {
-    this.setData({ dateTo: e.detail.value });
+    const value = e.detail.value;
+    if (value && this.data.dateFrom && value < this.data.dateFrom) {
+      wx.showToast({ title: '结束日期不能早于开始日期', icon: 'none' });
+      return;
+    }
+    this.setData({ dateTo: value });
     this.loadBookings(true);
   },
   clearDates() {

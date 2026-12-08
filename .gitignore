@@ -23,6 +23,9 @@ server/exports/*
 !server/exports/files/.gitkeep
 server/media/*
 !server/media/.gitkeep
+# 小程序静态资源（部署时随服务端一起发布）
+!server/media/app/
+!server/media/app/**
 server/*.log
 *.log
 

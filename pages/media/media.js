@@ -1,10 +1,12 @@
+const { MEDIA_BASE } = require('../../utils/config.js');
+
 Page({
   data: {
     report: {
       source: '深圳卫视 · 第一现场',
       date: '2026 年 9 月',
       title: '深圳高中生自创"水下打捞神器" 千元破局水域打捞难题',
-      cover: '/pages/images/media_anchor.jpg',
+      cover: MEDIA_BASE + '/media_anchor.jpg',
       desc: '近日，深圳都市频道《第一现场》栏目对智拾清澜创客团队进行了专题采访报道。团队成员汤镕彰、张昊然向记者介绍了水下打捞机器人的一键返航、一键定位等核心功能，以及通过低成本方案破解水域打捞难题的创新思路。',
       highlights: [
         '一键返航：水下失联自动浮出水面，杜绝"打捞神器变沉没神器"',

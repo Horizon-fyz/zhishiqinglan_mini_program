@@ -4,3 +4,5 @@ uploads/**
 !uploads/.gitkeep
 media/*
 !media/.gitkeep
+!media/app/
+!media/app/**

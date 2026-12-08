@@ -1,5 +1,6 @@
 const api = require('../../utils/api.js');
 const { ACTIVE_STATUSES, decorateList } = require('../../utils/constants.js');
+const { MEDIA_BASE } = require('../../utils/config.js');
 const { withTimeout } = require('../../utils/util.js');
 
 const CLOUD_INFO_TTL = 60000;
@@ -96,7 +97,9 @@ Page({
     });
   },
   async loadMyBookings() {
-    this.setData({ bookingLoading: true, bookingError: '' });
+    const hasList = this.data.bookingList.length > 0;
+    // 已有列表时静默刷新，避免每次切 Tab 都闪“加载中”
+    if (!hasList) this.setData({ bookingLoading: true, bookingError: '' });
     try {
       const result = await api.get('/bookings/mine');
       if (!result || !result.success) {
@@ -110,14 +113,19 @@ Page({
       this.setData({
         bookingList: list,
         activeBooking,
-        bookingLoading: false
+        bookingLoading: false,
+        bookingError: ''
       });
     } catch (err) {
       console.error('加载预约记录失败', err);
-      this.setData({
-        bookingLoading: false,
-        bookingError: '预约记录加载失败，请稍后重试'
-      });
+      if (hasList) {
+        this.setData({ bookingLoading: false });
+      } else {
+        this.setData({
+          bookingLoading: false,
+          bookingError: '预约记录加载失败，请稍后重试'
+        });
+      }
       if (!this._bookingErrorShown) {
         this._bookingErrorShown = true;
         wx.showToast({ title: '预约记录加载失败', icon: 'none' });
@@ -282,7 +290,7 @@ Page({
   onShareTimeline() {
     return {
       title: '智拾清澜 - 专业水下打捞服务',
-      imageUrl: '/pages/images/banner1.jpeg',
+      imageUrl: MEDIA_BASE + '/banner1.jpeg',
       query: ''
     };
   }

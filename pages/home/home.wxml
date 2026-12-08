@@ -40,7 +40,7 @@
       <view class="active-status">{{activeBooking.statusLabel}}</view>
     </view>
     <text class="active-title">{{activeBooking.itemType}} · {{activeBooking.addressName || activeBooking.location}}</text>
-    <text class="active-meta">预约 #{{activeBooking._id}} · {{activeBooking.itemTimeText}}</text>
+    <text class="active-meta">预约 #{{activeBooking.shortId || activeBooking._id}} · {{activeBooking.itemTimeText}}</text>
     <view class="active-footer">
       <text class="active-link">查看进度 ›</text>
       <text class="active-link" catchtap="goToMyBookings">全部预约</text>
@@ -111,7 +111,7 @@
 
   <!-- 彩蛋：按住标语 3 秒弹出隐藏视频，播放完自动退出 -->
   <view class="video-overlay" wx:if="{{videoShow}}" catchtap="closeEggVideo">
-    <video class="egg-video" src="/pages/images/egg-video.mp4" autoplay controls
+    <video class="egg-video" src="{{eggVideoUrl}}" autoplay controls
            bindended="closeEggVideo" binderror="onEggVideoError" object-fit="contain" />
   </view>
 

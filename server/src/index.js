@@ -20,6 +20,7 @@ function ensureDirs() {
     path.join(config.uploadDir, 'avatars'),
     path.join(config.uploadDir, 'booking-images'),
     path.join(config.uploadDir, 'booking-videos'),
+    path.join(config.uploadDir, 'cs-images'),
     path.join(config.uploadDir, 'cloud'),
     config.mediaDir
   ];

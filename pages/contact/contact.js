@@ -1,9 +1,10 @@
 const { CONTACT } = require('../../utils/constants.js');
+const { MEDIA_BASE } = require('../../utils/config.js');
 
 Page({
   data: {
     contactInfo: CONTACT,
-    qrCode: '/pages/images/erweima.png'
+    qrCode: MEDIA_BASE + '/erweima.png'
   },
   callLeader() {
     wx.makePhoneCall({

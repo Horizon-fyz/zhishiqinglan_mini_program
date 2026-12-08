@@ -1,4 +1,5 @@
 const { CASES, findCase } = require('../../utils/cases.js');
+const { MEDIA_BASE } = require('../../utils/config.js');
 
 Page({
   data: {
@@ -7,6 +8,10 @@ Page({
   goToDetail(e) {
     const id = e.currentTarget.dataset.id;
     const item = findCase(id);
+    if (!item) {
+      wx.showToast({ title: '案例不存在', icon: 'none' });
+      return;
+    }
     wx.navigateTo({ url: '/pages/caseDetail/caseDetail?id=' + item.id });
   },
   goToBooking() {
@@ -22,7 +27,7 @@ Page({
   onShareTimeline() {
     return {
       title: '智拾清澜 - 真实打捞服务案例',
-      imageUrl: '/pages/images/case.jpg',
+      imageUrl: MEDIA_BASE + '/case.jpg',
       query: ''
     };
   }

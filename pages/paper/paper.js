@@ -1,3 +1,5 @@
+const { MEDIA_BASE } = require('../../utils/config.js');
+
 Page({
   data: {
     paper: {
@@ -21,7 +23,7 @@ Page({
       { name: 'EI Compendex', desc: '工程索引收录' },
       { name: 'Scopus', desc: '全球学术文摘索引' }
     ],
-    photo: '/pages/images/icacr_team.jpg'
+    photo: MEDIA_BASE + '/icacr_team.jpg'
   },
   copyWebsite() {
     wx.setClipboardData({
@@ -51,7 +53,7 @@ Page({
   onShareTimeline() {
     return {
       title: '智拾清澜团队论文获 IEEE ICACR 2026 录用',
-      imageUrl: '/pages/images/icacr_team.jpg',
+      imageUrl: MEDIA_BASE + '/icacr_team.jpg',
       query: ''
     };
   }

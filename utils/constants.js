@@ -58,13 +58,9 @@ function normalizeStatus(status) {
   return LEGACY_STATUS[status] || 'pending';
 }
 
-function statusMeta(status) {
-  return STATUS[normalizeStatus(status)];
-}
-
 function urgencyLabel(value) {
   const item = URGENCY_OPTIONS.find((u) => u.value === value);
-  return item ? item.label : '今天';
+  return item ? item.label : '未填写';
 }
 
 function decorateBooking(booking) {
@@ -77,6 +73,8 @@ function decorateBooking(booking) {
     statusClass: 'status-' + code,
     statusColor: meta.color,
     statusBg: meta.bg,
+    // 列表/详情展示用短编号，避免完整自增 ID 过长
+    shortId: String(booking._id || '').slice(-6),
     urgencyLabel: urgencyLabel(booking.urgency)
   });
 }
@@ -95,7 +93,6 @@ module.exports = {
   CONTACT,
   SERVICE,
   normalizeStatus,
-  statusMeta,
   urgencyLabel,
   decorateBooking,
   decorateList

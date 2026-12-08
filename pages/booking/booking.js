@@ -39,36 +39,37 @@ Page({
   },
 
   onLoad() {
-    this.setMinDate();
-    this.restoreDraft();
-    this.checkCanSubmit();
+    const patch = Object.assign({ minDate: this.getMinDate() }, this.getDraftPatch());
+    const next = Object.assign({}, this.data, patch);
+    this.setData(Object.assign(patch, this.computeSubmitState(next)));
   },
 
   onUnload() {
     if (this._draftTimer) clearTimeout(this._draftTimer);
   },
 
-  setMinDate() {
+  getMinDate() {
     const today = new Date();
     const year = today.getFullYear();
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
-    this.setData({ minDate: `${year}-${month}-${day}` });
+    return `${year}-${month}-${day}`;
   },
 
   // ===== 草稿 =====
-  restoreDraft() {
+  getDraftPatch() {
     const draft = wx.getStorageSync(DRAFT_KEY);
-    if (!draft || typeof draft !== 'object') return;
+    if (!draft || typeof draft !== 'object') return {};
+    // 隐私协议勾选不持久化，避免用户不知情地沿用上次授权
     const fields = [
       'name', 'phone', 'location', 'latitude', 'longitude', 'addressName',
-      'itemType', 'itemTime', 'urgency', 'itemDesc', 'agreedPrivacy'
+      'itemType', 'itemTime', 'urgency', 'itemDesc'
     ];
     const patch = {};
     fields.forEach((key) => {
       if (draft[key] !== undefined) patch[key] = draft[key];
     });
-    if (Object.keys(patch).length) this.setData(patch);
+    return patch;
   },
 
   saveDraft() {
@@ -76,60 +77,45 @@ Page({
     this._draftTimer = setTimeout(() => {
       const {
         name, phone, location, latitude, longitude, addressName,
-        itemType, itemTime, urgency, itemDesc, agreedPrivacy
+        itemType, itemTime, urgency, itemDesc
       } = this.data;
       wx.setStorageSync(DRAFT_KEY, {
         name, phone, location, latitude, longitude, addressName,
-        itemType, itemTime, urgency, itemDesc, agreedPrivacy
+        itemType, itemTime, urgency, itemDesc
       });
     }, 300);
   },
 
   // ===== 基础字段 =====
   onNameChange(e) {
-    this.setData({ name: e.detail.value.trim() });
-    this.saveDraft();
-    this.checkCanSubmit();
+    this.syncForm({ name: e.detail.value.trim() });
   },
   onPhoneChange(e) {
-    this.setData({ phone: e.detail.value });
-    this.saveDraft();
-    this.checkCanSubmit();
+    this.syncForm({ phone: e.detail.value });
   },
   onLocationChange(e) {
     // 手动修改地址后，之前选择的坐标不再可信，清空坐标避免导航到错误位置
-    this.setData({
+    this.syncForm({
       location: e.detail.value.trim(),
       latitude: null,
       longitude: null,
       addressName: ''
     });
-    this.saveDraft();
-    this.checkCanSubmit();
   },
   onItemTypeChange(e) {
-    this.setData({ itemType: this.data.itemTypes[e.detail.value] });
-    this.saveDraft();
-    this.checkCanSubmit();
+    this.syncForm({ itemType: this.data.itemTypes[e.detail.value] });
   },
   onItemTimeChange(e) {
-    this.setData({ itemTime: e.detail.value });
-    this.saveDraft();
-    this.checkCanSubmit();
+    this.syncForm({ itemTime: e.detail.value });
   },
   onUrgencyChange(e) {
-    this.setData({ urgency: e.currentTarget.dataset.value });
-    this.saveDraft();
-    this.checkCanSubmit();
+    this.syncForm({ urgency: e.currentTarget.dataset.value });
   },
   onItemDescChange(e) {
-    this.setData({ itemDesc: e.detail.value });
-    this.saveDraft();
+    this.syncForm({ itemDesc: e.detail.value });
   },
   onPrivacyChange(e) {
-    this.setData({ agreedPrivacy: e.detail.value.length > 0 });
-    this.saveDraft();
-    this.checkCanSubmit();
+    this.syncForm({ agreedPrivacy: e.detail.value.length > 0 });
   },
   openAgreement() {
     wx.navigateTo({ url: '/pages/privacy/privacy?type=agreement' });
@@ -145,14 +131,11 @@ Page({
       success: (res) => {
         wx.hideLoading();
         const name = res.name || res.address || '';
-        this.setData({
+        this.syncForm({
           location: name,
           addressName: name,
           latitude: res.latitude || null,
           longitude: res.longitude || null
-        }, () => {
-          this.saveDraft();
-          this.checkCanSubmit();
         });
         if (res.latitude && res.longitude) {
           this.updateWeatherByLocation(res.latitude, res.longitude);
@@ -256,12 +239,10 @@ Page({
   },
 
   onWeatherAcknowledgeChange(e) {
-    this.setData({ weatherAcknowledged: e.detail.value.length > 0 });
-    this.checkCanSubmit();
+    this.syncForm({ weatherAcknowledged: e.detail.value.length > 0 });
   },
   onWeatherOverrideChange(e) {
-    this.setData({ weatherOverride: e.detail.value.length > 0 });
-    this.checkCanSubmit();
+    this.syncForm({ weatherOverride: e.detail.value.length > 0 });
   },
 
   // ===== 图片与视频：选中即上传 =====
@@ -274,18 +255,20 @@ Page({
       wx.showToast({ title: '最多上传3张图片', icon: 'none' });
       return;
     }
-    wx.chooseImage({
+    wx.chooseMedia({
       count: 3 - this.data.images.length,
+      mediaType: ['image'],
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: (res) => {
-        const items = res.tempFilePaths.map((tempPath) => ({
+        const items = (res.tempFiles || []).map((file) => ({
           id: this.uid(),
-          tempPath,
-          url: tempPath,
+          tempPath: file.tempFilePath,
+          url: file.tempFilePath,
           path: '',
           status: 'uploading'
         }));
+        if (!items.length) return;
         this.setData({ images: [...this.data.images, ...items] }, () => {
           items.forEach((item) => this.uploadImageItem(item));
           this.checkCanSubmit();
@@ -343,19 +326,23 @@ Page({
   },
 
   chooseVideo() {
-    wx.chooseVideo({
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['video'],
       sourceType: ['album', 'camera'],
       maxDuration: 60,
       camera: 'back',
       success: (res) => {
-        const sizeMB = res.size / (1024 * 1024);
+        const file = res.tempFiles && res.tempFiles[0];
+        if (!file) return;
+        const sizeMB = file.size / (1024 * 1024);
         if (sizeMB > 100) {
           wx.showToast({ title: '视频不能超过100MB', icon: 'none' });
           return;
         }
         const item = {
           id: this.uid(),
-          tempPath: res.tempFilePath,
+          tempPath: file.tempFilePath,
           path: '',
           status: 'uploading'
         };
@@ -368,8 +355,11 @@ Page({
   },
 
   uploadVideoItem(item) {
+    // 上传期间用户可能已删除或替换视频，回调时校验 id，避免写回坏节点
+    const isCurrent = () => this.data.video && this.data.video.id === item.id;
     api.uploadFile('booking-videos', item.tempPath)
       .then((uploaded) => {
+        if (!isCurrent()) return;
         this.setData({
           video: Object.assign({}, this.data.video, {
             path: uploaded.path || '',
@@ -379,6 +369,7 @@ Page({
       })
       .catch((err) => {
         console.error('视频上传失败', err);
+        if (!isCurrent()) return;
         this.setData({
           video: Object.assign({}, this.data.video, { status: 'failed' })
         }, () => this.checkCanSubmit());
@@ -399,11 +390,11 @@ Page({
   },
 
   // ===== 提交 =====
-  checkCanSubmit() {
+  computeSubmitState(data) {
     const {
       name, phone, location, itemType, itemTime, agreedPrivacy,
       submitting, images, video, weatherState, weatherAcknowledged, weatherOverride
-    } = this.data;
+    } = data;
 
     const uploadsOk = images.every((item) => item.status === 'done')
       && (!video || video.status === 'done');
@@ -439,7 +430,18 @@ Page({
       submitHint = '请获取天气，或勾选自行确认现场安全';
     }
 
-    this.setData({ canSubmit, submitHint });
+    return { canSubmit, submitHint };
+  },
+
+  checkCanSubmit() {
+    this.setData(this.computeSubmitState(this.data));
+  },
+
+  // 表单输入统一入口：一次 setData 完成字段、可提交状态与草稿保存
+  syncForm(patch) {
+    const next = Object.assign({}, this.data, patch);
+    this.setData(Object.assign({}, patch, this.computeSubmitState(next)));
+    this.saveDraft();
   },
 
   async submitForm() {
@@ -481,6 +483,11 @@ Page({
       this.setData({ submitting: false });
 
       if (result.success) {
+        // 先停掉草稿定时器，避免删除后又被延迟写回
+        if (this._draftTimer) {
+          clearTimeout(this._draftTimer);
+          this._draftTimer = null;
+        }
         wx.removeStorageSync(DRAFT_KEY);
         this.setData({
           celebrate: true,
@@ -489,6 +496,7 @@ Page({
             bookingNo: (result.data && result.data.bookingNo) || result.data._id
           }
         });
+        this.resetForm();
       } else {
         wx.showToast({ title: result.message || '提交失败', icon: 'none' });
       }
@@ -505,6 +513,16 @@ Page({
 
   closeCelebrate() {
     this.setData({ celebrate: false });
+  },
+  // 提交成功后清空表单，避免返回页面时重复提交
+  resetForm() {
+    this.setData({
+      name: '', phone: '', location: '', latitude: null, longitude: null, addressName: '',
+      itemType: '', itemTime: '', urgency: 'just_now', itemDesc: '', images: [], video: null,
+      agreedPrivacy: false, weatherState: 'unknown', weatherWarning: null, weatherInfo: null,
+      weatherChecked: false, weatherAcknowledged: false, weatherOverride: false,
+      canSubmit: false, submitHint: ''
+    });
   },
   noop() {},
   viewMyBookings() {

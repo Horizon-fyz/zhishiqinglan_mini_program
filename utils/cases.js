@@ -1,4 +1,6 @@
 // 服务案例数据：列表页与详情页共用
+const { MEDIA_BASE } = require('./config.js');
+
 const CASES = [
   {
     id: 'shenzhen-bay',
@@ -6,7 +8,7 @@ const CASES = [
     location: '深圳湾公园',
     date: '2025 年 5 月',
     tag: '手机',
-    image: '/pages/images/case.jpg',
+    image: MEDIA_BASE + '/case.jpg',
     desc: '游客手机不慎落入水中，团队接到预约后 30 分钟内完成打捞，手机完好无损归还失主。'
   },
   {
@@ -15,7 +17,7 @@ const CASES = [
     location: '莲花山公园',
     date: '2025 年 6 月',
     tag: '无人机',
-    image: '/pages/images/banner1.jpeg',
+    image: MEDIA_BASE + '/banner1.jpeg',
     desc: '无人机失控落入湖中，团队使用分体式潜航器完成水下搜索，协助用户找回设备。'
   },
   {
@@ -24,7 +26,7 @@ const CASES = [
     location: '笔架山公园',
     date: '2025 年 7 月',
     tag: '车钥匙',
-    image: '/pages/images/banner2.jpg',
+    image: MEDIA_BASE + '/banner2.jpg',
     desc: '游客车钥匙落入河道，团队通过定位与水下影像确认位置，完成打捞并现场归还。'
   }
 ];
@@ -37,7 +39,7 @@ const CASE_STEPS = [
 ];
 
 function findCase(id) {
-  return CASES.find((item) => item.id === id) || CASES[0];
+  return CASES.find((item) => item.id === id) || null;
 }
 
 module.exports = { CASES, CASE_STEPS, findCase };

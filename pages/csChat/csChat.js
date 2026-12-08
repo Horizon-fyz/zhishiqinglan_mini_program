@@ -157,6 +157,7 @@ Page({
       .map((m) => Number(m._id))
       .filter((n) => Number.isFinite(n));
     if (!ids.length) return Promise.resolve();
+    const anchorId = this.data.messages[0]._id;
     const beforeId = Math.min.apply(null, ids);
     this.setData({ loadingOlder: true });
     return withTimeout(api.get('/cs/messages', {
@@ -173,6 +174,9 @@ Page({
         messages: unique.concat(this.data.messages),
         hasMoreOlder: !!data.hasMore,
         loadingOlder: false
+      }, () => {
+        // 前插历史后定位到原来的首条消息，保持阅读位置不跳到底部
+        if (anchorId) this.setData({ scrollIntoView: 'msg-' + anchorId });
       });
     }).catch(() => {
       this.setData({ loadingOlder: false });
@@ -282,22 +286,27 @@ Page({
 
   sendImage() {
     if (this.data.sendingMedia) return;
-    wx.chooseImage({
+    wx.chooseMedia({
       count: 1,
+      mediaType: ['image'],
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: async (res) => {
-        const tempPath = res.tempFilePaths && res.tempFilePaths[0];
+        const file = res.tempFiles && res.tempFiles[0];
+        const tempPath = file && file.tempFilePath;
         if (!tempPath) return;
         this.setData({ sendingMedia: true, showActions: false });
         wx.showLoading({ title: '上传中...', mask: true });
         try {
-          const uploaded = await api.uploadFile('booking-images', tempPath);
+          const uploaded = await api.uploadFile('cs-images', tempPath);
           wx.hideLoading();
+          const userInfo = getApp().globalData.userInfo || {};
           const result = await api.post('/cs/messages', {
             type: 'image',
             mediaUrl: uploaded.path,
-            conversationId: this.data.conversationId
+            conversationId: this.data.conversationId,
+            avatarUrl: userInfo.avatarUrl || '',
+            nickName: userInfo.nickName || ''
           });
           if (result && result.success) {
             this._nearBottom = true;
@@ -322,13 +331,16 @@ Page({
         this.setData({ showActions: false });
         wx.showLoading({ title: '发送中...', mask: true });
         try {
+          const userInfo = getApp().globalData.userInfo || {};
           const result = await api.post('/cs/messages', {
             type: 'location',
             latitude: res.latitude,
             longitude: res.longitude,
             address: res.name || res.address,
             name: res.name || res.address,
-            conversationId: this.data.conversationId
+            conversationId: this.data.conversationId,
+            avatarUrl: userInfo.avatarUrl || '',
+            nickName: userInfo.nickName || ''
           });
           wx.hideLoading();
           if (result && result.success) {

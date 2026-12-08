@@ -1,9 +1,10 @@
 const { SERVICE } = require('../../utils/constants.js');
+const { MEDIA_BASE } = require('../../utils/config.js');
 
 Page({
   data: {
     promise: SERVICE,
-    productImage: '/pages/images/product.png',
+    productImage: MEDIA_BASE + '/product.png',
     advantages: [
       { icon: 'safe', title: '安全无忧', desc: '人员无需下水，从源头规避溺水风险' },
       { icon: 'efficient', title: '高效精准', desc: 'AI辅助识别，15-30分钟完成打捞' },
@@ -32,7 +33,7 @@ Page({
   onShareTimeline() {
     return {
       title: '智拾清澜 - 专业水下打捞服务',
-      imageUrl: '/pages/images/product.png',
+      imageUrl: MEDIA_BASE + '/product.png',
       query: ''
     };
   }

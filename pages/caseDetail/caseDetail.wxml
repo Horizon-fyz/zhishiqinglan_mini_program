@@ -37,3 +37,11 @@
     <button class="book-btn" bindtap="goToBooking">立即预约服务</button>
   </view>
 </view>
+
+<view class="container" wx:else>
+  <view class="case-info" style="margin-top: 60rpx;">
+    <view class="case-title">未找到该案例</view>
+    <text class="section-content">案例可能已下架，您可以查看其他服务案例，或直接预约打捞服务。</text>
+    <button class="book-btn" bindtap="goToBooking">立即预约服务</button>
+  </view>
+</view>
