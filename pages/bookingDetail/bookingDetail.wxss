@@ -399,6 +399,56 @@ page {
   border-color: rgba(230, 67, 64, 0.4) !important;
 }
 
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.status-banner {
+  background: var(--primary-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.section-title::before {
+  background: var(--accent-color);
+}
+
+.info-card,
+.timeline-card,
+.remark-card {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  border-color: var(--line-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.timeline-item.active .timeline-dot {
+  background: var(--accent-color);
+  box-shadow: 0 0 0 4rpx rgba(15, 118, 110, 0.15);
+}
+
+.quick-btn {
+  border-color: var(--line-color);
+  border-radius: 10rpx;
+}
+
+.remark-card {
+  border-style: solid;
+}
+
+.modal-content {
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow-lg);
+}
+
 /* 管理操作 */
 .action-section {
   display: flex;

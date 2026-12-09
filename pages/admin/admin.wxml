@@ -8,7 +8,7 @@
   <view class="auth-box" wx:if="{{permissionReady && !hasPermission}}">
     <view class="auth-card">
       <view class="auth-icon">
-        <text>🔒</text>
+        <view class="auth-lock"></view>
       </view>
       <text class="auth-title">无访问权限</text>
       <text class="auth-desc">当前微信账号不是管理员</text>

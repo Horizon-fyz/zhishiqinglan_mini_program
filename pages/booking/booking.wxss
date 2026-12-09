@@ -709,6 +709,180 @@
   border: 2rpx solid rgba(255, 255, 255, 0.35);
 }
 
+/* ===== 去 AI 味：天气与成功页收敛 ===== */
+.weather-card {
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.weather-mark {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 10rpx;
+}
+
+.mark-unknown {
+  background: #B45309;
+}
+
+.mark-danger {
+  background: #B91C1C;
+}
+
+.mark-safe {
+  background: #0F766E;
+}
+
+.weather-card.prompt {
+  background: #F7FAFB;
+  border: 1rpx solid var(--line-color);
+}
+
+.weather-card.prompt .weather-title {
+  color: var(--primary-color);
+}
+
+.weather-card.prompt .weather-desc {
+  color: var(--text-secondary);
+}
+
+.weather-card.unknown {
+  background: #FFFBEB;
+  border: 1rpx solid #FDE68A;
+}
+
+.weather-card.unknown .weather-title {
+  color: #92400E;
+}
+
+.weather-card.unknown .weather-desc {
+  color: #78350F;
+}
+
+.weather-card.danger {
+  background: #FEF2F2;
+  border: 1rpx solid #F2C6C6;
+}
+
+.weather-card.danger .weather-title {
+  color: #991B1B;
+}
+
+.weather-card.danger .weather-desc {
+  color: #7F1D1D;
+}
+
+.weather-card.safe {
+  background: #F0FDFA;
+  border: 1rpx solid #CCFBF1;
+}
+
+.weather-card.safe .weather-title {
+  color: #0F766E;
+}
+
+.weather-card.safe .weather-desc {
+  color: #115E59;
+}
+
+.weather-confirm {
+  border-style: solid;
+  border-color: var(--line-color);
+  border-radius: 12rpx;
+}
+
+.bk-check {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.bk-check::after {
+  content: '';
+  position: absolute;
+  left: 20rpx;
+  top: 10rpx;
+  width: 16rpx;
+  height: 30rpx;
+  border-right: 4rpx solid #FFFFFF;
+  border-bottom: 4rpx solid #FFFFFF;
+  transform: rotate(45deg);
+}
+
+.bk-title {
+  letter-spacing: 0;
+}
+
+.bk-btn.primary {
+  background: #FFFFFF;
+  color: var(--primary-color);
+}
+
+.bk-btn.ghost {
+  background: transparent;
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+}
+
+/* ===== 去 AI 味：提交栏与成功页 ===== */
+.submit-bar {
+  border-radius: 16rpx;
+  box-shadow: 0 -2rpx 8rpx rgba(11, 31, 51, 0.05);
+}
+
+.submit-btn {
+  background: var(--primary-color);
+  border-radius: 12rpx;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+.form-tip {
+  color: var(--text-muted);
+}
+
+.celebrate-overlay {
+  background: var(--primary-color);
+}
+
+.bk-subtitle {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.bk-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.bk-badge-text {
+  color: #DDEDEA;
+  letter-spacing: 0;
+}
+
+.bk-hint {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.weather-card {
+  align-items: flex-start;
+}
+
+.weather-mark {
+  margin-top: 8rpx;
+}
+
+.location-btn {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 8rpx;
+  color: var(--primary-color);
+  box-shadow: none;
+}
+
 .bk-hint {
   position: absolute;
   bottom: 120rpx;

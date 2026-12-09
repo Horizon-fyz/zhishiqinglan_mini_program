@@ -1,7 +1,6 @@
 <view class="container">
   <view class="faq-section">
     <view class="section-title">
-      <text class="title-icon">❓</text>
       <text>常见问题</text>
     </view>
     <view class="faq-list">
@@ -21,26 +20,22 @@
 
   <view class="contact-section">
     <view class="section-title">
-      <text class="title-icon">📞</text>
       <text>联系我们</text>
     </view>
     <view class="contact-card">
       <view class="contact-item">
-        <text class="contact-icon">📱</text>
         <view class="contact-info">
           <text class="contact-label">服务热线</text>
           <text class="contact-value" bindtap="callUs">{{contactInfo.phone}}</text>
         </view>
       </view>
       <view class="contact-item">
-        <text class="contact-icon">✉️</text>
         <view class="contact-info">
           <text class="contact-label">电子邮箱</text>
           <text class="contact-value" bindtap="copyEmail">{{contactInfo.email}}</text>
         </view>
       </view>
       <view class="contact-item">
-        <text class="contact-icon">⏰</text>
         <view class="contact-info">
           <text class="contact-label">服务时间</text>
           <text class="contact-value">{{contactInfo.workingHours}}</text>

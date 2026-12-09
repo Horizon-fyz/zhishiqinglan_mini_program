@@ -46,6 +46,34 @@ page {
   background: linear-gradient(90deg, #0A3D7A, #00E0C6);
 }
 
+/* ===== 去 AI 味：文档化排版 ===== */
+page {
+  --ocean-deep: #0B1F33;
+  --ocean-mid: #163A52;
+  --ocean-cyan: #0F766E;
+  --ocean-bg: #F5F8FA;
+}
+
+.policy {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.title {
+  color: var(--primary-color);
+  font-size: 32rpx;
+  text-align: left;
+  letter-spacing: 0;
+}
+
+.title::after {
+  left: 0;
+  transform: none;
+  width: 48rpx;
+  background: var(--accent-color);
+}
+
 .section {
   margin-bottom: 36rpx;
 }

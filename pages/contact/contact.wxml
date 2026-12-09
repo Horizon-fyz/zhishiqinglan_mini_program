@@ -52,7 +52,6 @@
 
   <view class="map-section">
     <button class="map-btn" bindtap="openMap">
-      <text class="map-icon">📍</text>
       <text>查看位置</text>
     </button>
   </view>

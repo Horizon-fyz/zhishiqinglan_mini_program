@@ -149,3 +149,26 @@
 .book-btn::after {
   border: none;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.case-info {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.case-image {
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.section-title::before {
+  background: var(--accent-color);
+}
+
+.book-btn {
+  background: var(--primary-color);
+  border-radius: 12rpx;
+  letter-spacing: 0;
+  box-shadow: none;
+}

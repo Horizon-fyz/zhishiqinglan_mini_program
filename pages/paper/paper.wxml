@@ -40,7 +40,6 @@
     </view>
     <view class="info-card">
       <view class="info-row">
-        <text class="info-icon">🏛️</text>
         <view class="info-body">
           <text class="info-label">会议名称</text>
           <text class="info-value">{{conference.nameEn}}</text>
@@ -48,21 +47,18 @@
         </view>
       </view>
       <view class="info-row">
-        <text class="info-icon">🗓️</text>
         <view class="info-body">
           <text class="info-label">会议时间</text>
           <text class="info-value">{{conference.date}}</text>
         </view>
       </view>
       <view class="info-row">
-        <text class="info-icon">📍</text>
         <view class="info-body">
           <text class="info-label">会议地点</text>
           <text class="info-value">{{conference.location}}</text>
         </view>
       </view>
       <view class="info-row">
-        <text class="info-icon">🤝</text>
         <view class="info-body">
           <text class="info-label">主办单位</text>
           <text class="info-value">{{conference.sponsors}}</text>
@@ -99,6 +95,6 @@
   </view>
 
   <view class="footer-tip">
-    <text>—— 智拾清澜 · 用科技守护水域安全 ——</text>
+    <text>智拾清澜 · IEEE ICACR 2026</text>
   </view>
 </view>

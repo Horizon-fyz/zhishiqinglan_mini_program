@@ -25,8 +25,29 @@
 
 .privacy-icon {
   text-align: center;
-  font-size: 56rpx;
+  font-size: 0;
   line-height: 1;
+}
+
+.privacy-lock {
+  width: 44rpx;
+  height: 36rpx;
+  border: 4rpx solid #0B1F33;
+  border-radius: 6rpx;
+  position: relative;
+  margin: 0 auto;
+}
+
+.privacy-lock::before {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: -20rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border: 4rpx solid #0B1F33;
+  border-bottom: none;
+  border-radius: 12rpx 12rpx 0 0;
 }
 
 .privacy-title {
@@ -34,7 +55,7 @@
   text-align: center;
   font-size: 34rpx;
   font-weight: bold;
-  color: #0A3D7A;
+  color: #0B1F33;
 }
 
 .privacy-text {

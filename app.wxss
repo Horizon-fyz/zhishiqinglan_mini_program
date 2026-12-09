@@ -1,26 +1,29 @@
 page {
-  /* 品牌色 */
-  --primary-color: #0A3D7A;
-  --primary-mid: #0E6E9E;
-  --accent-color: #00E0C6;
-  --ocean-deep: #0A3D7A;
-  --ocean-mid: #0E6E9E;
-  --ocean-cyan: #00E0C6;
-  --ocean-bg: #EAF5F8;
-  --bg-color: #EAF5F8;
+  /* 克制版品牌色：深墨蓝 + 白 + 一个青绿色强调 */
+  --primary-color: #0B1F33;
+  --primary-mid: #163A52;
+  --accent-color: #0F766E;
+  --ocean-deep: #0B1F33;
+  --ocean-mid: #163A52;
+  --ocean-cyan: #0F766E;
+  --ocean-bg: #F5F8FA;
+  --bg-color: #F5F8FA;
+  --surface-color: #FFFFFF;
+  --line-color: #E3EBF0;
+  --accent-soft: #E8F3F1;
   /* 文字色 */
-  --text-color: #233a52;
-  --text-secondary: #5c7486;
-  --text-muted: #6b8798;
-  --text-gray: #6b8798;
+  --text-color: #1F2E3D;
+  --text-secondary: #4E6273;
+  --text-muted: #6B7C8C;
+  --text-gray: #6B7C8C;
   /* 圆角与阴影 */
-  --radius-sm: 16rpx;
-  --radius-md: 24rpx;
-  --radius-lg: 32rpx;
-  --radius-btn: 20rpx;
-  --border-radius: 24rpx;
-  --card-shadow: 0 12rpx 36rpx rgba(7, 43, 92, 0.08);
-  --card-shadow-lg: 0 12rpx 36rpx rgba(7, 43, 92, 0.18);
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 20rpx;
+  --radius-btn: 12rpx;
+  --border-radius: 16rpx;
+  --card-shadow: 0 2rpx 8rpx rgba(11, 31, 51, 0.05);
+  --card-shadow-lg: 0 6rpx 20rpx rgba(11, 31, 51, 0.08);
   --safe-bottom: env(safe-area-inset-bottom);
 }
 
@@ -38,24 +41,27 @@ page {
   padding: 24rpx 48rpx;
   border: none;
   text-align: center;
+  box-shadow: none;
 }
 
 .btn-primary:active {
-  opacity: 0.8;
+  opacity: 0.82;
 }
 
 .btn-secondary {
   background-color: #ffffff;
   color: var(--primary-color);
-  border: 2rpx solid var(--primary-color);
+  border: 2rpx solid var(--line-color);
   border-radius: var(--radius-btn);
   font-size: 28rpx;
   padding: 24rpx 48rpx;
   text-align: center;
+  box-shadow: none;
 }
 
 .card {
   background-color: #ffffff;
+  border: 1rpx solid var(--line-color);
   border-radius: var(--border-radius);
   padding: 32rpx;
   margin-bottom: 24rpx;

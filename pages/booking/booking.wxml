@@ -7,7 +7,7 @@
 
     <view class="weather-section">
       <view class="weather-card prompt" wx:if="{{!weatherChecked}}" bindtap="onGetWeather">
-        <view class="weather-icon">🌤️</view>
+        <view class="weather-mark mark-unknown"></view>
         <view class="weather-content">
           <text class="weather-title">{{weatherLoading ? '正在获取天气...' : '获取当地天气与作业预警'}}</text>
           <text class="weather-desc">用于判断是否适合下水；也可以跳过，勾选下方自行确认安全</text>
@@ -17,14 +17,14 @@
 
       <block wx:if="{{weatherChecked}}">
         <view class="weather-card danger" wx:if="{{weatherState === 'danger'}}">
-          <view class="weather-icon">⚠️</view>
+          <view class="weather-mark mark-danger"></view>
           <view class="weather-content">
             <text class="weather-title">天气预警</text>
             <text class="weather-desc">{{weatherWarning}}</text>
           </view>
         </view>
         <view class="weather-card unknown" wx:elif="{{weatherState === 'unknown'}}">
-          <view class="weather-icon">🌥️</view>
+          <view class="weather-mark mark-unknown"></view>
           <view class="weather-content">
             <text class="weather-title">暂未获取实时天气</text>
             <text class="weather-desc">请自行确认现场天气；客服也会在联系时再次确认</text>
@@ -32,7 +32,7 @@
           </view>
         </view>
         <view class="weather-card safe" wx:else>
-          <view class="weather-icon">✅</view>
+          <view class="weather-mark mark-safe"></view>
           <view class="weather-content">
             <text class="weather-title">天气条件正常</text>
             <text class="weather-desc">{{weatherInfo.city}} · {{weatherInfo.temperature}}°C · {{weatherInfo.weather}} · {{weatherInfo.windLevel}}级{{weatherInfo.windDirection}}</text>
@@ -176,16 +176,9 @@
 
   <!-- 彩蛋：预约成功水泡庆祝 -->
   <view class="celebrate-overlay" wx:if="{{celebrate}}" catchtap="closeCelebrate">
-    <view class="bk-bubble bk1"></view>
-    <view class="bk-bubble bk2"></view>
-    <view class="bk-bubble bk3"></view>
-    <view class="bk-bubble bk4"></view>
-    <view class="bk-bubble bk5"></view>
-    <view class="bk-bubble bk6"></view>
-    <view class="bk-bubble bk7"></view>
-    <view class="bk-sub"></view>
     <view class="bk-text-wrap" catchtap="noop">
-      <text class="bk-title">🎉 预约成功！</text>
+      <view class="bk-check"></view>
+      <text class="bk-title">预约成功</text>
       <text class="bk-subtitle">我们将在 24 小时内联系您</text>
       <view class="bk-badge">
         <text class="bk-badge-text">预约编号 {{successBooking.bookingNo}}</text>

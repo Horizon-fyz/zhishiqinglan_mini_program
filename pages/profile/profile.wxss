@@ -596,3 +596,70 @@ page {
 .delete-btn::after {
   border: none;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.user-section {
+  background: var(--primary-color);
+  border-radius: 0 0 24rpx 24rpx;
+  padding: 56rpx 32rpx 48rpx;
+}
+
+.user-section::before,
+.user-section::after {
+  display: none;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+.booking-section,
+.menu-section {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.section-title {
+  color: var(--primary-color);
+}
+
+.section-title::before {
+  background: var(--accent-color);
+  width: 4rpx;
+}
+
+.active-card {
+  background: var(--primary-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.booking-item {
+  border: 1rpx solid var(--line-color);
+  border-radius: 12rpx;
+}
+
+.menu-item {
+  border-bottom-color: var(--line-color);
+}
+
+.logout-btn {
+  border-color: var(--line-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.delete-btn {
+  border-radius: 12rpx;
+}
+
+page {
+  --ocean-deep: #0B1F33;
+  --ocean-mid: #163A52;
+  --ocean-cyan: #0F766E;
+  --ocean-bg: #F5F8FA;
+}

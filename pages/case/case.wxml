@@ -1,7 +1,7 @@
 <view class="case-page">
   <view class="case-hero">
-    <text class="hero-title">真实服务案例</text>
-    <text class="hero-desc">景区、公园、河道水域的物品打捞记录</text>
+    <text class="hero-title">服务与测试记录</text>
+    <text class="hero-desc">景区、公园、河道水域的打捞与设备测试记录</text>
   </view>
 
   <view class="case-list">

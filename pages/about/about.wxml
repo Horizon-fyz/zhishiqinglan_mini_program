@@ -1,8 +1,8 @@
 <view class="container">
   <view class="team-section">
-    <image class="team-image" mode="aspectFill" src="{{teamImage}}" aria-label="团队合影" />
+    <image class="team-image" mode="aspectFill" src="{{teamImage}}" aria-label="团队测试现场" />
     <view class="team-info">
-      <text class="team-intro">我们是深圳市第二高级中学创客团队，15人学生团队，专注于用科技解决水域安全问题。</text>
+      <text class="team-intro">我们是深圳市第二高级中学创客团队，15 人学生团队，做水下打捞设备，帮深圳公园水域找回手机、钥匙和无人机。</text>
     </view>
   </view>
 
@@ -62,7 +62,7 @@
   </view>
 
   <view class="achieve-card" bindtap="goToPaper">
-    <view class="achieve-icon">🎓</view>
+    <view class="achieve-icon">论文</view>
     <view class="achieve-info">
       <text class="achieve-title">论文成果 · IEEE ICACR 2026</text>
       <text class="achieve-desc">团队论文《无人水下打捞机器人》获国际会议录用，收录于 IEEE Xplore</text>
@@ -72,7 +72,7 @@
 
   <view class="mission-section">
     <view class="mission-card">
-      <view class="mission-icon">🎯</view>
+      <view class="mission-icon">使命</view>
       <view class="mission-label">我们的使命</view>
       <text class="mission-text">{{mission}}</text>
     </view>

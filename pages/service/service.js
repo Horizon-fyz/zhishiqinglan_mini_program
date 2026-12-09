@@ -4,7 +4,7 @@ const { MEDIA_BASE } = require('../../utils/config.js');
 Page({
   data: {
     promise: SERVICE,
-    productImage: MEDIA_BASE + '/product.png',
+    productImage: MEDIA_BASE + '/banner1.jpeg',
     advantages: [
       { icon: 'safe', title: '安全无忧', desc: '人员无需下水，从源头规避溺水风险' },
       { icon: 'efficient', title: '高效精准', desc: 'AI辅助识别，15-30分钟完成打捞' },

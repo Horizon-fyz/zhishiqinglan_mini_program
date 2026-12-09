@@ -2,7 +2,7 @@ const { MEDIA_BASE } = require('../../utils/config.js');
 
 Page({
   data: {
-    teamImage: MEDIA_BASE + '/team.jpg',
+    teamImage: MEDIA_BASE + '/banner2.jpg',
     teachers: ['秦峰', '周茂华'],
     leaders: ['汤镕彰', '张昊然'],
     timeline: [
@@ -79,7 +79,7 @@ Page({
         ]
       }
     ],
-    mission: '用科技守护水域安全，让每一次落水都不再是赌命。',
+    mission: '让掉进水里的东西有更大机会被找回来，也让打捞这件事更安全、更便宜。',
     // 发明历程卡片渐入状态（key 为卡片索引）
     genVisible: {}
   },
@@ -134,7 +134,7 @@ Page({
   onShareAppMessage() {
     return {
       title: '智拾清澜 - 了解我们',
-      desc: '致力于用科技创新守护水域安全',
+      desc: '深圳高中生做水下打捞设备，帮公园水域找回落水物品',
       path: '/pages/about/about'
     };
   },

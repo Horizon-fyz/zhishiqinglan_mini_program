@@ -231,3 +231,74 @@ page {
 .chat-btn::after {
   border: none;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.container {
+  background: #F5F8FA;
+}
+
+.section-title {
+  color: var(--primary-color);
+  border-bottom-color: var(--line-color);
+}
+
+.section-title::before {
+  background: var(--accent-color);
+  width: 4rpx;
+  border-radius: 1rpx;
+}
+
+.faq-item {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.contact-item {
+  border-bottom-color: var(--line-color);
+}
+
+.contact-label {
+  color: var(--text-muted);
+}
+
+.contact-value {
+  color: var(--primary-color);
+}
+
+.book-btn {
+  background: var(--primary-color);
+  border-radius: 12rpx;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+.chat-btn {
+  border-color: var(--line-color);
+  border-radius: 12rpx;
+  letter-spacing: 0;
+  color: var(--primary-color);
+}
+
+.question-icon,
+.answer-icon {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-color);
+  font-size: 24rpx;
+  font-weight: 700;
+  padding: 0;
+  margin-right: 12rpx;
+  line-height: 1.5;
+}
+
+.faq-question {
+  background: transparent;
+}
+
+.faq-item.faq-open {
+  border-color: rgba(15, 118, 110, 0.3);
+}

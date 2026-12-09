@@ -273,3 +273,40 @@
 .empty-btn::after {
   border: none;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.list-page {
+  background: #F5F8FA;
+}
+
+.conversation-item {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.conv-avatar {
+  background: var(--primary-color);
+}
+
+.unread-toggle.active {
+  background: var(--primary-color);
+}
+
+.empty-icon {
+  background: var(--accent-soft);
+}
+
+.empty-icon::before {
+  border-color: var(--accent-color);
+}
+
+.empty-icon::after {
+  border-top-color: var(--accent-color);
+}
+
+.empty-btn {
+  border-color: var(--line-color);
+  border-radius: 10rpx;
+  color: var(--primary-color);
+}

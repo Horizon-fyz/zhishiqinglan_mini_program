@@ -13,12 +13,12 @@ const CASES = [
   },
   {
     id: 'lianhuashan-drone',
-    title: '公园湖泊无人机打捞',
+    title: '潜航器湖试记录',
     location: '莲花山公园',
     date: '2025 年 6 月',
-    tag: '无人机',
+    tag: '设备测试',
     image: MEDIA_BASE + '/banner1.jpeg',
-    desc: '无人机失控落入湖中，团队使用分体式潜航器完成水下搜索，协助用户找回设备。'
+    desc: '团队在公园湖泊对 4.0 样机进行水下搜寻、悬停与操控测试，记录不同水深下的设备表现。'
   },
   {
     id: 'bijiashan-key',

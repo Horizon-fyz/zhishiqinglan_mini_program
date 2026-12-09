@@ -6,9 +6,6 @@
         <view class="banner-item">
           <image mode="aspectFill" src="{{item.image}}" aria-label="{{item.title}}" />
           <view class="banner-overlay"></view>
-          <view class="bubble b1"></view>
-          <view class="bubble b2"></view>
-          <view class="bubble b3"></view>
           <text class="banner-title">{{item.title}}</text>
         </view>
       </swiper-item>
@@ -23,8 +20,8 @@
   <!-- 标语（长按3秒=彩蛋视频；连点5次=水下世界） -->
   <view class="slogan-card" bindtouchstart="triggerSonarStart" bindtouchend="triggerSonarEnd" bindtouchcancel="triggerSonarEnd" bindtap="onSloganTap">
     <text class="slogan-main">智拾清澜</text>
-    <text class="slogan-sub">低成本、低风险、全水域，让水下打捞不再难</text>
-    <text class="slogan-team">深圳市第二高级中学创客团队</text>
+    <text class="slogan-sub">手机、钥匙、无人机掉进水里，15-30 分钟完成打捞</text>
+    <text class="slogan-team">深圳市第二高级中学创客团队 · 深圳公园水域</text>
   </view>
 
   <!-- 操作按钮 -->
@@ -88,7 +85,6 @@
       <text class="media-name">{{mediaReport.title}}</text>
       <text class="media-desc">{{mediaReport.desc}}</text>
       <view class="media-link-row" bindtap="openMediaReport">
-        <text class="media-link-icon">📺</text>
         <text class="media-link-text">观看完整报道</text>
         <text class="media-link-arrow">›</text>
       </view>
@@ -97,8 +93,7 @@
 
   <!-- 学术成果入口 -->
   <view class="paper-entry" bindtap="goToPaper">
-    <view class="paper-entry-glow"></view>
-    <view class="paper-entry-icon">🎓</view>
+    <view class="paper-entry-icon">论文</view>
     <view class="paper-entry-info">
       <view class="paper-entry-title-row">
         <text class="paper-entry-title">{{paperEntry.title}}</text>
@@ -125,10 +120,9 @@
     <view class="ub-bubble ub6"></view>
     <view class="ub-sub"></view>
     <view class="ub-text-wrap">
-      <text class="ub-title">🌊 智拾清澜</text>
-      <text class="ub-subtitle">科技赋能打捞，清澜守护心安</text>
+      <text class="ub-title">智拾清澜</text>
+      <text class="ub-subtitle">让落水的东西，有机会回家</text>
     </view>
   </view>
 
-  <cs-float />
 </view>

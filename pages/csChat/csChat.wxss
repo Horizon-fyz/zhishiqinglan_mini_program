@@ -434,3 +434,41 @@ page {
   font-size: 22rpx;
   color: #5c7486;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.chat-page {
+  background: #F5F8FA;
+}
+
+.chat-header {
+  background: var(--primary-color);
+}
+
+.send-btn {
+  background: var(--primary-color);
+}
+
+.bubble-mine {
+  background: var(--primary-color);
+}
+
+.quick-chip,
+.quick-reply {
+  background: var(--accent-soft);
+  border-color: rgba(15, 118, 110, 0.18);
+  color: var(--accent-color);
+}
+
+.new-msg-pill {
+  background: var(--primary-color);
+  box-shadow: var(--card-shadow);
+}
+
+.msg-location {
+  border-color: var(--line-color);
+}
+
+.action-icon {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+}

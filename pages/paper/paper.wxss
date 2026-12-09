@@ -280,6 +280,84 @@ page {
   flex: 1;
 }
 
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.container {
+  background: #F5F8FA;
+}
+
+.info-card {
+  border-radius: 16rpx;
+  border: 1rpx solid var(--line-color);
+  box-shadow: var(--card-shadow);
+}
+
+.info-row {
+  border-bottom-color: var(--line-color);
+}
+
+.info-label {
+  color: var(--text-muted);
+}
+
+.info-value {
+  color: var(--primary-color);
+}
+
+.info-sub {
+  color: var(--text-secondary);
+}
+
+.indexed-dot {
+  background: var(--accent-color);
+}
+
+.website-card {
+  background: var(--primary-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.section-title::before {
+  background: var(--accent-color);
+}
+
+/* ===== 去 AI 味：顶部与照片卡片 ===== */
+page {
+  --paper-bg: #F5F8FA;
+  --paper-primary: #0B1F33;
+  --paper-accent: #0F766E;
+}
+
+.hero {
+  background: var(--primary-color);
+  border-radius: 0 0 24rpx 24rpx;
+}
+
+.hero::after {
+  display: none;
+}
+
+.hero-title {
+  font-size: 44rpx;
+  letter-spacing: 0;
+}
+
+.hero-accepted {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-accepted-text {
+  color: #FFFFFF;
+  letter-spacing: 0;
+}
+
+.photo-card {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
 .website-label {
   font-size: 22rpx;
   color: rgba(255, 255, 255, 0.7);

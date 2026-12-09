@@ -9,7 +9,7 @@ Page({
     bannerList: [
       { id: 1, image: MEDIA_BASE + '/banner1.jpeg', title: '产品实拍图' },
       { id: 2, image: MEDIA_BASE + '/banner2.jpg', title: '团队测试图' },
-      { id: 3, image: MEDIA_BASE + '/team.jpg', title: '项目宣传图' }
+      { id: 3, image: MEDIA_BASE + '/case.jpg', title: '水下作业实拍' }
     ],
     currentBanner: 0,
     videoShow: false,

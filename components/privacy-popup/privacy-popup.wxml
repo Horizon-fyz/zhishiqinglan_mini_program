@@ -1,6 +1,8 @@
 <view class="privacy-mask" wx:if="{{show}}" catchtouchmove="noop">
   <view class="privacy-card">
-    <view class="privacy-icon">🔒</view>
+    <view class="privacy-icon">
+      <view class="privacy-lock"></view>
+    </view>
     <view class="privacy-title">用户隐私保护提示</view>
     <view class="privacy-text">
       在使用位置、相册、头像昵称等功能前，请阅读并同意

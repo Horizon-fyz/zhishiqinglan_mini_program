@@ -135,3 +135,31 @@
 .case-cta .btn-primary::after {
   border: none;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.case-page {
+  background: #F5F8FA;
+}
+
+.case-hero {
+  background: var(--primary-color);
+  border-radius: 0 0 24rpx 24rpx;
+}
+
+.case-card {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.case-tag {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+}
+
+.case-cta .btn-primary {
+  background: var(--primary-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+  letter-spacing: 0;
+}

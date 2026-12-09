@@ -19,14 +19,14 @@ Page({
   },
   onShareAppMessage() {
     return {
-      title: '智拾清澜 - 真实打捞服务案例',
-      desc: '景区、公园、河道水域打捞案例',
+      title: '智拾清澜 - 服务与测试记录',
+      desc: '景区、公园、河道水域打捞与设备测试记录',
       path: '/pages/case/case'
     };
   },
   onShareTimeline() {
     return {
-      title: '智拾清澜 - 真实打捞服务案例',
+      title: '智拾清澜 - 服务与测试记录',
       imageUrl: MEDIA_BASE + '/case.jpg',
       query: ''
     };

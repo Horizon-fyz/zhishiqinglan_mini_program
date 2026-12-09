@@ -373,3 +373,118 @@ page {
   font-weight: bold;
   line-height: 1.6;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.container {
+  background: #F5F8FA;
+}
+
+.team-image {
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.section-title {
+  color: var(--primary-color);
+}
+
+.section-title::before {
+  background: var(--accent-color);
+  width: 4rpx;
+  border-radius: 1rpx;
+}
+
+.member-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 12rpx;
+}
+
+.member-type {
+  color: var(--accent-color);
+}
+
+.timeline-dot {
+  background: var(--accent-color);
+  box-shadow: none;
+}
+
+.gen-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.achieve-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.achieve-card::before {
+  display: none;
+}
+
+.achieve-icon {
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--accent-color);
+  background: var(--accent-soft);
+  border-radius: 8rpx;
+  padding: 10rpx 14rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.achieve-title {
+  color: var(--primary-color);
+}
+
+.achieve-desc {
+  color: var(--text-secondary);
+}
+
+.achieve-arrow {
+  color: var(--text-muted);
+}
+
+.mission-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  color: var(--primary-color);
+  box-shadow: var(--card-shadow);
+  text-align: left;
+}
+
+.mission-card::before {
+  display: none;
+}
+
+.mission-icon {
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--accent-color);
+  background: var(--accent-soft);
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx;
+  display: inline-block;
+  margin-bottom: 16rpx;
+}
+
+.mission-label {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.mission-text {
+  color: var(--primary-color);
+  font-size: 28rpx;
+  font-weight: 500;
+}

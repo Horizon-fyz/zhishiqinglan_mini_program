@@ -697,3 +697,62 @@ page {
   font-size: 24rpx;
   color: #8a94a6;
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.container {
+  background: #F5F8FA;
+}
+
+.auth-icon {
+  font-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-lock {
+  width: 48rpx;
+  height: 40rpx;
+  border: 4rpx solid var(--primary-color);
+  border-radius: 6rpx;
+  position: relative;
+}
+
+.auth-lock::before {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: -24rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border: 4rpx solid var(--primary-color);
+  border-bottom: none;
+  border-radius: 14rpx 14rpx 0 0;
+}
+
+.toolbar,
+.skeleton-card,
+.booking-card,
+.cs-entry {
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.status-tab {
+  box-shadow: none;
+}
+
+.status-tab.active {
+  background: var(--primary-color);
+}
+
+.mini-btn.primary {
+  background: var(--primary-color);
+}
+
+.auth-btn {
+  border-color: var(--line-color);
+  border-radius: 12rpx;
+  color: var(--primary-color);
+}

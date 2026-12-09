@@ -770,3 +770,233 @@ page {
 .btn-secondary:active {
   transform: scale(0.95);
 }
+
+/* ===== 去 AI 味：克制版覆盖 ===== */
+page {
+  --ocean-deep: #0B1F33;
+  --ocean-mid: #163A52;
+  --ocean-cyan: #0F766E;
+  --ocean-bg: #F5F8FA;
+}
+
+.container {
+  background: #F5F8FA;
+}
+
+.banner-item image {
+  opacity: 1;
+}
+
+.banner {
+  height: 360rpx;
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.banner-title {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.45);
+}
+
+.dot.active {
+  background: #0F766E;
+  width: 28rpx;
+  box-shadow: none;
+}
+
+.slogan-card {
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+  border: 1rpx solid var(--line-color);
+  padding: 32rpx 28rpx;
+}
+
+.slogan-card::before {
+  display: none;
+}
+
+.slogan-main {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary-color);
+  animation: none;
+  font-size: 48rpx;
+  letter-spacing: 0;
+}
+
+.slogan-sub {
+  color: var(--text-secondary);
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.slogan-team {
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.action-section .btn-primary {
+  background: var(--primary-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+  letter-spacing: 0;
+}
+
+.action-section .btn-secondary {
+  background: #FFFFFF;
+  border: 2rpx solid var(--line-color);
+  border-radius: 12rpx;
+  box-shadow: none;
+  letter-spacing: 0;
+  color: var(--primary-color);
+}
+
+.active-booking {
+  background: var(--primary-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.active-status {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.active-link {
+  color: #B8E3DD;
+}
+
+.stats-section {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.stats-value {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary-color);
+  font-size: 44rpx;
+}
+
+.stats-unit {
+  color: var(--text-secondary);
+}
+
+.stats-label {
+  color: var(--text-muted);
+}
+
+.stats-card:not(:last-child)::after {
+  background: var(--line-color);
+}
+
+.card {
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+  border: 1rpx solid var(--line-color);
+}
+
+.case-title::before,
+.media-title::before {
+  background: var(--accent-color);
+  border-radius: 1rpx;
+}
+
+.case-image {
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.media-cover {
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.media-source-tag {
+  background: var(--accent-soft);
+  border: 1rpx solid rgba(15, 118, 110, 0.18);
+}
+
+.media-source {
+  color: var(--accent-color);
+}
+
+.media-link-row {
+  background: var(--accent-soft);
+  border: 1rpx solid rgba(15, 118, 110, 0.18);
+  border-radius: 12rpx;
+  box-shadow: none;
+}
+
+.media-link-text {
+  color: var(--accent-color);
+  letter-spacing: 0;
+}
+
+.media-link-arrow {
+  color: var(--accent-color);
+}
+
+.paper-entry {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 16rpx;
+  box-shadow: var(--card-shadow);
+}
+
+.paper-entry::before,
+.paper-entry-glow {
+  display: none;
+}
+
+.paper-entry-icon {
+  width: auto;
+  height: auto;
+  border-radius: 8rpx;
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  padding: 10rpx 14rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-entry-title {
+  color: var(--primary-color);
+  letter-spacing: 0;
+}
+
+.paper-entry-badge {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  border: 1rpx solid rgba(15, 118, 110, 0.18);
+}
+
+.paper-entry-desc {
+  color: var(--text-secondary);
+}
+
+.paper-entry-arrow {
+  color: var(--text-muted);
+}
+
+.btn-primary:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary:active {
+  transform: none;
+}

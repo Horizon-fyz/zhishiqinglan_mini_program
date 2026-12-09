@@ -136,6 +136,26 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* ===== 去 AI 味：克制版覆盖 ===== */
+.qrcode-section {
+  border-radius: 16rpx;
+  border: 1rpx solid var(--line-color);
+  box-shadow: var(--card-shadow);
+}
+
+.chat-btn {
+  background: var(--primary-color);
+  box-shadow: var(--card-shadow);
+}
+
+.map-btn {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-color);
+  border-radius: 12rpx;
+  color: var(--primary-color);
+  box-shadow: none;
+}
+
 .qrcode-wrapper {
   display: flex;
   flex-direction: column;
